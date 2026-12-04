@@ -1,0 +1,178 @@
+.TH AUCHAIN "8" "December 2026" "Red Hat" "System Administration Utilities"
+.SH NAME
+auchain \- seal and verify audit log hash chains
+.SH SYNOPSIS
+.B auchain seal
+[
+.BI \-i\  file
+] [
+.BI \-o\  file
+] [
+.BI \-\-start\  sequence
+] [
+.B \-\-no\-anchor
+] [
+.B \-\-sidecar
+]
+.PP
+.B auchain verify
+[
+.B \-\-no\-anchor
+] [
+.B \-\-allow\-unchained
+] [
+.BI \-\-start\  sequence
+] [
+.BI \-\-sidecar\  file
+] [
+.B \-\-no\-sidecar
+]
+.RI [ file ...]
+.SH DESCRIPTION
+.B auchain
+adds a SHA\-256 hash chain to audit logs and verifies that every record was
+read in order.  Each chained log line keeps its original audit text and adds
+three audit-style key=value fields:
+.TP
+.B chain_seq
+The 32-bit sequence number of the record.  The sequence uses unsigned
+modulo 2^32 arithmetic, so
+.B 4294967295
+is followed by
+.BR 0 .
+.TP
+.B chain_prev
+The hexadecimal SHA\-256 chain value of the preceding record.  The genesis
+record uses an empty value, written as
+.BR chain_prev= .
+.TP
+.B chain_hash
+The hexadecimal SHA\-256 value for the current record.  It binds the
+original log payload, sequence number, and previous chain value.
+.PP
+The format remains compatible with ordinary audit parsers because the chain
+data is appended as trailing key=value fields to each existing text record.
+A sealed log also ends with an audit-style
+.B type=AUDIT_CHAIN_END
+anchor containing the final data count and head chain value.  The anchor
+makes removal of a complete tail detectable even when the last data records
+are gone.
+.PP
+Verification is performed one line at a time.  For every record it checks the
+current chain value, the sequence successor, and the previous chain value.
+A sequence jump reports the surviving line number, the expected and found
+sequences, and the number and first sequence of missing records.  A missing
+or incomplete terminal anchor reports possible tail truncation.
+.PP
+For stronger tail localization when the terminal anchor itself is removed,
+.B auchain seal \-\-sidecar
+writes a
+.IR log.chain
+anchor file.  When verifying
+.IR log ,
+.B auchain
+automatically reads
+.IR log.chain
+unless
+.B \-\-no\-sidecar
+is given.  The sidecar records the expected final count, sequence, and head.
+It must be protected with the same ownership and permissions as the audit
+log.
+.SH COMMANDS
+.TP
+.B seal
+Read plain audit records and write a chained copy.  With no
+.B \-i
+option, standard input is read.  With no
+.B \-o
+option, chained records are written to standard output.  Existing chain
+suffixes on input lines are stripped before resealing.
+.TP
+.B verify
+Read and verify one or more chained logs.  With no file arguments, standard
+input is verified.  File arguments may include rotated logs.
+.SH OPTIONS
+.TP
+.BI \-i,\  \-\-input\  file
+Read seal input from
+.IR file .
+.TP
+.BI \-o,\  \-\-output\  file
+Write sealed output to
+.IR file .
+.TP
+.BI \-\-start\  sequence
+Set the first 32-bit sequence.  The default is
+.BR 1 .
+Verification uses the same value when checking the first record.
+.TP
+.B \-\-no\-anchor
+Do not write a terminal anchor when sealing, or do not require one when
+verifying an active log that is still being appended.
+.TP
+.B \-\-sidecar
+Write the tail anchor sidecar
+.IR output.chain
+when sealing to a file.
+.TP
+.BI \-\-sidecar\  file
+Verify against the specified sidecar instead of the default
+.IR file.chain .
+.TP
+.B \-\-allow\-unchained
+Accept a legacy audit log that has no chain records.  Such a log is reported
+as unchained rather than treated as tampered.
+.TP
+.B \-\-no\-sidecar
+Disable automatic lookup of
+.IR file.chain .
+.TP
+.B \-h,\  \-\-help
+Print command-specific help.
+.TP
+.B \-V,\  \-\-version
+Print the program version.
+.SH EXIT STATUS
+.TP
+0
+All requested logs verified successfully, or an unchained log was accepted
+with
+.BR \-\-allow\-unchained .
+.TP
+1
+A chain format, sequence, link, hash, gap, anchor, or truncation problem
+was found.
+.TP
+2
+Invalid arguments or an input/output error occurred.
+.SH EXAMPLES
+Create a chained copy and sidecar:
+.PP
+.nf
+auchain seal \-i /var/log/audit/audit.log \-o /var/log/audit/audit.chain.log \-\-sidecar
+.fi
+.PP
+Verify a log and its automatic sidecar:
+.PP
+.nf
+auchain verify /var/log/audit/audit.chain.log
+.fi
+.PP
+Verify rotated logs:
+.PP
+.nf
+auchain verify /var/log/audit/audit.log*
+.fi
+.PP
+Pipe a log through sealing and immediately verify the result:
+.PP
+.nf
+ausearch \-\-raw \-\-input /tmp/audit.log | auchain seal | auchain verify
+.fi
+.SH SEE ALSO
+.BR ausearch (8),
+.BR aureport (8),
+.BR auditd (8),
+.BR auditd.conf (5)
+.SH AUTHOR
+The audit-userspace project.

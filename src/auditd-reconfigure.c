@@ -213,6 +213,12 @@ static void reconfigure_log_file_options(
 		ctx->need_reopen = 1;
 	}
 
+	/* Chain state is recovered from the current log when it is reopened. */
+	if (oconf->log_chain != nconf->log_chain) {
+		oconf->log_chain = nconf->log_chain;
+		ctx->need_reopen = 1;
+	}
+
 	// log_group
 	if (oconf->log_group != nconf->log_group) {
 		oconf->log_group = nconf->log_group;

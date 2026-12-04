@@ -25,9 +25,9 @@ CONFIG_CLEAN_FILES = *.rej *.orig
 AM_CFLAGS = -fPIC -DPIC -D_GNU_SOURCE -g
 AM_CPPFLAGS = -I${top_srcdir} -I${top_srcdir}/lib
 
-noinst_HEADERS = common.h persistent-queue.h
+noinst_HEADERS = common.h persistent-queue.h audit-chain.h
 libaucommon_la_DEPENDENCIES = ../config.h
-libaucommon_la_SOURCES = strsplit.c common.c message.c
+libaucommon_la_SOURCES = strsplit.c common.c message.c audit-chain.c
 libpersistentqueue_la_SOURCES = persistent-queue.c
 noinst_LTLIBRARIES = libaucommon.la libpersistentqueue.la
 

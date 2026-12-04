@@ -24,9 +24,15 @@
 CONFIG_CLEAN_FILES = *.rej *.orig
 SUBDIRS = test
 AM_CPPFLAGS = -I${top_srcdir} -I${top_srcdir}/lib -I${top_srcdir}/src/libev -I${top_srcdir}/auparse -I${top_srcdir}/audisp -I${top_srcdir}/common
-sbin_PROGRAMS = auditd auditctl aureport ausearch
+sbin_PROGRAMS = auditd auditctl aureport ausearch auchain
 AM_CFLAGS = -D_GNU_SOURCE -Wno-pointer-sign ${WFLAGS}
 noinst_HEADERS = auditd-children.h auditd-config.h auditd-event.h auditd-log.h auditd-reconfigure.h auditd-listen.h ausearch-llist.h ausearch-options.h auditctl-llist.h aureport-options.h ausearch-parse.h aureport-scan.h ausearch-lookup.h ausearch-int.h auditd-dispatch.h ausearch-string.h ausearch-nvpair.h ausearch-common.h ausearch-avc.h ausearch-time.h ausearch-lol.h auditctl-listing.h ausearch-checkpt.h
+
+auchain_SOURCES = auchain.c
+auchain_CFLAGS = -fPIE -DPIE -g -D_GNU_SOURCE -Wno-pointer-sign ${WFLAGS}
+auchain_LDFLAGS = -pie -Wl,-z,relro -Wl,-z,now
+auchain_DEPENDENCIES = ${top_builddir}/common/libaucommon.la
+auchain_LDADD = ${top_builddir}/common/libaucommon.la
 
 auditd_SOURCES = auditd.c auditd-children.c auditd-event.c auditd-log.c \
 	auditd-reconfigure.c auditd-config.c auditd-reconfig.c auditd-sendmail.c \

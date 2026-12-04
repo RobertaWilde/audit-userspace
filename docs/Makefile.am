@@ -72,7 +72,7 @@ ausearch_add_timestamp_item_ex.3 ausearch_clear.3 \
 ausearch_next_event.3 ausearch_cur_event.3 ausearch_set_stop.3 \
 get_auditfail_action.3 \
 libaudit.conf.5 \
-augenrules.8 audit_set_backlog_wait_time.3 \
+augenrules.8 auchain.8 audit_set_backlog_wait_time.3 \
 audit_can_read.3 audit_get_features.3 audit_request_features.3 \
 audit_reset_backlog_wait_time_actual.3 audit_reset_lost.3 \
 audit_set_feature.3 audit_set_loginuid_immutable.3 \

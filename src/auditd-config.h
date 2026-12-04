@@ -61,6 +61,7 @@ struct daemon_conf
 	unsigned int write_logs;
 	const char *log_file;
 	logging_formats log_format;
+	unsigned int log_chain;
 	gid_t log_group;
 	unsigned int priority_boost;
 	flush_technique flush;

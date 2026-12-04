@@ -25,6 +25,27 @@ if not explicitly set.
 This yes/no keyword determines whether or not to write logs to the disk.
 Normally you want this so the default is yes.
 .TP
+.I log_chain
+This yes/no keyword enables the audit-userspace hash chain for records written
+to the active log.  When enabled, every record receives trailing
+.B chain_seq ,
+.B chain_prev ,
+and
+.B chain_hash
+fields using the format described in
+.BR auchain (8).
+The daemon recovers the last chain state when reopening an existing chained
+log and writes a terminal
+.B type=AUDIT_CHAIN_END
+anchor before rotating the file.  The default is
+.BR no
+to preserve the historical on-disk format.  Existing unchained logs should be
+sealed with
+.B auchain seal
+or rotated away before enabling this option for a continuous verified chain.
+Verification and precise gap or truncation reporting are performed by
+.BR auchain verify .
+.TP
 .I log_format
 The log format controls the contents of records stored on disk and delivered
 to audit event plugins. There are two options: raw and enriched. If set to

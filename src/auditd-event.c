@@ -41,6 +41,7 @@
 #include "auparse.h"
 #include "auparse-idata.h"
 #include "common.h"
+#include "audit-chain.h"
 
 /* This is defined in auditd.c */
 #ifdef HAVE_ATOMIC
@@ -100,6 +101,8 @@ static ATOMIC_INT flush;
 static volatile ATOMIC_INT flush;
 #endif
 static auparse_state_t *au = NULL;
+static struct audit_chain_state log_chain_state;
+static int log_chain_ready = 0;
 
 /* Local definitions */
 // The reason 24 was chosen is lost in time. Enriched events start life with
@@ -111,6 +114,90 @@ static auparse_state_t *au = NULL;
 
 static inline int from_network(const struct auditd_event *e)
 { if (e && e->ack_func) return 1; return 0; }
+
+/*
+ * chain_initialize - initialize the per-log hash-chain writer state
+ * @recover_file: nonzero when appending to an existing background log
+ *
+ * Existing chained logs are validated as far as their last complete record
+ * and the writer continues after the final sequence and chain head.  A
+ * missing or unchained file starts a new genesis chain.
+ *
+ * Returns: None.
+ */
+static void chain_initialize(int recover_file)
+{
+	struct audit_chain_verify_options options = {
+		.require_anchor = 0,
+		.allow_unchained = 1,
+		.first_seq_set = 0,
+		.first_seq = 1,
+		.sidecar_path = NULL,
+		.no_default_sidecar = 1
+	};
+	struct audit_chain_report report;
+
+	audit_chain_state_init(&log_chain_state, 1);
+	log_chain_ready = 1;
+	if (!recover_file || config->log_file == NULL)
+		return;
+
+	if (audit_chain_verify_file(config->log_file, &options, &report) ==
+			AUDIT_CHAIN_OK && report.chained) {
+		uint32_t next_sequence = report.last_seq == UINT32_MAX ?
+			0 : report.last_seq + 1;
+
+		audit_chain_state_init(&log_chain_state, next_sequence);
+		log_chain_state.prev_empty = 0;
+		memcpy(log_chain_state.prev, report.head,
+			sizeof(log_chain_state.prev));
+		log_chain_state.count = report.records;
+		log_chain_state.last_seq = report.last_seq;
+		log_chain_state.has_record = report.records != 0;
+	}
+}
+
+/*
+ * chain_seal_message - append the chain tuple to one audit record
+ * @message: formatted audit record without its trailing newline
+ * @chained_message: receives the malloced chained line, or NULL on fallback
+ *
+ * Returns the line to write.  On chain allocation failure the original
+ * message is returned so logging remains available; verification reports the
+ * resulting missing chain link.
+ */
+static const char *chain_seal_message(const char *message,
+		char **chained_message)
+{
+	*chained_message = NULL;
+	if (!config->log_chain)
+		return message;
+	if (!log_chain_ready)
+		chain_initialize(0);
+
+	if (audit_chain_append_suffix(&log_chain_state, message,
+			strlen(message), chained_message) == AUDIT_CHAIN_OK)
+		return *chained_message;
+	audit_msg(LOG_ERR, "Could not append hash-chain record: %s",
+		strerror(errno));
+	return message;
+}
+
+/*
+ * chain_finish_file - write the terminal anchor before log rotation/close
+ *
+ * Returns: None. Anchor failure is logged but does not block rotation.
+ */
+static void chain_finish_file(void)
+{
+	if (!config->log_chain || log_file == NULL || !log_chain_ready)
+		return;
+	if (audit_chain_write_anchor(log_file, &log_chain_state) !=
+			AUDIT_CHAIN_OK)
+		audit_msg(LOG_WARNING,
+			"Could not write audit log chain anchor: %s",
+			strerror(errno));
+}
 
 int dispatch_network_events(void)
 {
@@ -188,6 +275,8 @@ int init_event(struct daemon_conf *conf)
 		}
 		/* Set it to line buffering */
 		setlinebuf(log_file);
+		if (config->log_chain)
+			chain_initialize(0);
 	}
 
 	if (config->daemonize == D_BACKGROUND) {
@@ -755,9 +844,14 @@ static void write_to_log(const struct auditd_event *e)
 	int rc;
 	int ack_type = AUDIT_RMW_TYPE_ACK;
 	const char *msg = "";
+	const char *message = e->reply.message ? e->reply.message : "";
+	char *chained_message = NULL;
+	const char *output_message;
 
 	/* write it to disk */
-	rc = fprintf(log_file, "%s\n", e->reply.message);
+	output_message = chain_seal_message(message, &chained_message);
+	rc = fprintf(log_file, "%s\n", output_message);
+	free(chained_message);
 
 	/* error? Handle it */
 	if (rc < 0) {
@@ -1256,6 +1350,7 @@ static void rotate_logs(unsigned int num_logs, unsigned int keep_logs)
 			"rotating log file (%s)", strerror(errno));
 		}
 	}
+	chain_finish_file();
 	if (log_file) {
 		AUDIT_ATOMIC_STORE(log_fd, -1);
 		fclose(log_file);
@@ -1469,6 +1564,8 @@ retry:
 
 	/* Set it to line buffering */
 	setlinebuf(log_file);
+	if (config->log_chain)
+		chain_initialize(1);
 	return 0;
 }
 

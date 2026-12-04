@@ -31,12 +31,14 @@ check_PROGRAMS = ilist_test slist_test format_event_test \
 	ilist_alloc_test auditd_config_manager_test auditd_log_test \
 	auditd_reconfigure_test \
 	lol_alloc_test auditctl_key_test auditctl_list_alloc_test \
-	delete_all_alloc_test ausearch_time_test auditctl_rule_file_test
+	delete_all_alloc_test ausearch_time_test auditctl_rule_file_test \
+	audit_chain_test
 TESTS = $(check_PROGRAMS) ausearch_options_test.sh ausearch_checkpoint_test.sh \
-	ausearch_avc_short_comm_test.sh
+	ausearch_avc_short_comm_test.sh audit_chain_cli_test.sh
 dist_check_SCRIPTS = ausearch_options_test.sh ausearch_checkpoint_test.sh \
-	ausearch_avc_short_comm_test.sh
-EXTRA_DIST = ausearch_avc_short_comm.log
+	ausearch_avc_short_comm_test.sh audit_chain_cli_test.sh
+EXTRA_DIST = ausearch_avc_short_comm.log audit_chain_cli_test.sh \
+	audit_chain_perf.sh
 ilist_test_LDADD = ${top_builddir}/src/ausearch-int.o
 ilist_test_DEPENDENCIES = ${top_builddir}/src/ausearch-int.o
 ilist_alloc_test_SOURCES = ilist_alloc_test.c
@@ -98,6 +100,9 @@ auditctl_rule_file_test_CFLAGS = ${AM_CFLAGS} -I${top_srcdir}/auparse \
 auditctl_rule_file_test_LDADD = ${top_builddir}/lib/libaudit.la \
 	${top_builddir}/auparse/libauparse.la \
 	${top_builddir}/common/libaucommon.la
+audit_chain_test_SOURCES = audit_chain_test.c \
+	${top_srcdir}/common/audit-chain.c
+audit_chain_test_CFLAGS = ${AM_CFLAGS} -I${top_srcdir}/common
 delete_all_alloc_test_SOURCES = delete_all_alloc_test.c
 if ENABLE_LISTENER
 format_event_test_SOURCES += \

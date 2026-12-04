@@ -169,6 +169,29 @@ static void test_q_depth_parser_rejects_zero(void)
 	assert(config.q_depth == 1);
 }
 
+/*
+ * test_log_chain_parser - verify the new auditd.conf boolean keyword
+ *
+ * Returns: None. Failures abort through assert().
+ */
+static void test_log_chain_parser(void)
+{
+	struct daemon_conf config;
+	struct nv_pair nv = { "log_chain", "yes", NULL };
+
+	memset(&config, 0, sizeof(config));
+	assert(log_chain_parser(&nv, 1, &config) == 0);
+	assert(config.log_chain == 1);
+
+	nv.value = "no";
+	assert(log_chain_parser(&nv, 1, &config) == 0);
+	assert(config.log_chain == 0);
+
+	nv.value = "maybe";
+	assert(log_chain_parser(&nv, 1, &config) == 1);
+	assert(config.log_chain == 0);
+}
+
 #ifdef USE_LISTENER
 /*
  * test_tcp_client_ports_parser - reject multiple range separators
@@ -356,6 +379,7 @@ int main(void)
 	test_log_file_preserves_old_value();
 	test_set_config_dir_preserves_old_value();
 	test_q_depth_parser_rejects_zero();
+	test_log_chain_parser();
 #ifdef USE_LISTENER
 	test_tcp_client_ports_parser();
 #endif

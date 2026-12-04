@@ -91,6 +91,8 @@ static int max_log_size_action_parser(const struct nv_pair *nv, int line,
 		struct daemon_conf *config);
 static int log_format_parser(const struct nv_pair *nv, int line,
 		struct daemon_conf *config);
+static int log_chain_parser(const struct nv_pair *nv, int line,
+		struct daemon_conf *config);
 static int flush_parser(const struct nv_pair *nv, int line,
 		struct daemon_conf *config);
 static int freq_parser(const struct nv_pair *nv, int line,
@@ -202,6 +204,7 @@ static const struct kw_pair keywords[] =
   {"write_logs",               write_logs_parser,		0 },
   {"log_file",                 log_file_parser,			0 },
   {"log_format",               log_format_parser,		0 },
+  {"log_chain",                log_chain_parser,		0 },
   {"log_group",                log_group_parser,		0 },
   {"flush",                    flush_parser,			0 },
   {"freq",                     freq_parser,			0 },
@@ -369,6 +372,7 @@ void clear_config(struct daemon_conf *config)
 	config->sender_pid = 0;
 	config->sender_ctx = NULL;
 	config->write_logs = 1;
+	config->log_chain = 0;
 	config->log_file = strdup("/var/log/audit/audit.log");
 	config->log_format = LF_ENRICHED;
 	config->log_group = 0;
@@ -685,6 +689,30 @@ static int write_logs_parser(const struct nv_pair *nv, int line,
 	for (i=0; yes_no_values[i].name != NULL; i++) {
 		if (strcasecmp(nv->value, yes_no_values[i].name) == 0) {
 			config->write_logs = yes_no_values[i].option;
+			return 0;
+		}
+	}
+	audit_msg(LOG_ERR, "Option %s not found - line %d", nv->value, line);
+	return 1;
+}
+
+/*
+ * log_chain_parser - enable or disable the append-only hash chain
+ * @nv: configuration name/value pair
+ * @line: configuration file line number
+ * @config: daemon configuration to update
+ *
+ * Returns 0 on success and 1 for an unsupported boolean value.
+ */
+static int log_chain_parser(const struct nv_pair *nv, int line,
+	struct daemon_conf *config)
+{
+	unsigned long i;
+
+	audit_msg(LOG_DEBUG, "log_chain_parser called with: %s", nv->value);
+	for (i = 0; yes_no_values[i].name != NULL; i++) {
+		if (strcasecmp(nv->value, yes_no_values[i].name) == 0) {
+			config->log_chain = yes_no_values[i].option;
 			return 0;
 		}
 	}

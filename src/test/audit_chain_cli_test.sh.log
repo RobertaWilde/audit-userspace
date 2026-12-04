@@ -1,0 +1,2 @@
+audit_chain_cli_test: all checks passed
+PASS audit_chain_cli_test.sh (exit status: 0)
