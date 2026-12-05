@@ -24,6 +24,7 @@
 #include "config.h"
 #include <errno.h>
 #include <fcntl.h>
+#include <inttypes.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,17 +42,6 @@
 #include "libaudit.h"
 #include "auplugin.h"
 
-struct filter_rule {
-	char* expr;
-	int lineno;
-	struct filter_rule* next;
-};
-
-struct filter_list {
-	struct filter_rule* head;
-	struct filter_rule* tail;
-};
-
 enum {
 	ALLOWLIST,
 	BLOCKLIST
@@ -68,9 +58,12 @@ struct filter_conf {
 /* Global Data */
 static volatile int stop = 0;
 static volatile int hup = 0;
+static volatile int stats_requested = 0;
 static int pipefd[2];
 static int errors = 0;
-static struct filter_list list;
+static ausearch_index_t *rule_index;
+static unsigned int eval_budget = 16;
+static uint64_t time_budget_ns;
 pid_t cpid = -1;
 
 static struct filter_conf config = {
@@ -83,46 +76,87 @@ static struct filter_conf config = {
 
 static void reload_config(void);
 
+/*
+ * log_stats - write indexed matcher counters to syslog
+ * @reason: reason for reporting
+ *
+ * Returns: none.
+ */
+static void log_stats(const char *reason)
+{
+	struct ausearch_index_stats stats;
+
+	if (rule_index == NULL)
+		return;
+	ausearch_index_get_stats(rule_index, &stats);
+	syslog(LOG_INFO,
+	       "audisp-filter: %s events=%" PRIu64 " matched=%" PRIu64
+	       " degraded=%" PRIu64 " candidates=%" PRIu64
+	       " indexed=%" PRIu64 " wildcard=%" PRIu64
+	       " evaluated=%" PRIu64 " budget_exhausted=%" PRIu64
+	       " max_candidates=%" PRIu64 " rules=%" PRIu64
+	       " dimensions=%" PRIu64 " entries=%" PRIu64,
+	       reason, stats.events, stats.matched_events,
+	       stats.degraded_events, stats.candidates,
+	       stats.indexed_candidates, stats.wildcard_candidates,
+	       stats.evaluated_rules, stats.budget_exhausted,
+	       stats.max_candidates, stats.rules, stats.dimensions,
+	       stats.index_entries);
+}
+
+/*
+ * forward_record - write one audit record to the configured child
+ * @text: record text
+ *
+ * Returns: 0 on success, -1 if the pipe write failed.
+ */
+static int forward_record(const char *text)
+{
+	if (write(pipefd[1], text, strlen(text)) == -1 ||
+	    write(pipefd[1], "\n", 1) == -1)
+		return -1;
+	return 0;
+}
+
 static void handle_event(auparse_state_t* au, auparse_cb_event_t cb_event_type,
 			 void* user_data)
 {
-	static int rules_loaded = 0;
-	char *error = NULL;
+	struct ausearch_index_match match;
+	int rc, forward_event;
 
-	if (!rules_loaded || hup) {
-		if (hup) {
-			reload_config();
-			hup = 0;
-			ausearch_clear(au);
-		}
-		if (ausearch_set_stop(au, AUSEARCH_STOP_EVENT))
-			return;	// impossible, doing this for static analysis
-
-		for (struct filter_rule *rule = list.head; rule;
-							rule = rule->next) {
-			int rc = ausearch_add_expression(au, rule->expr, &error,
-							AUSEARCH_RULE_OR);
-			if (rc)
-				syslog(LOG_ERR,
-					"Failed adding '%s' to ausearch (%s)",
-					rule->expr, error);
-			free(error);
-			error = NULL;
-		}
-		rules_loaded = 1;
+	if (hup) {
+		reload_config();
+		hup = 0;
+	}
+	if (stats_requested) {
+		stats_requested = 0;
+		log_stats("requested statistics:");
 	}
 
-        int rc, forward_event;
-
 	// Determine whether to forward or drop the event
-	rc = ausearch_cur_event(au);
-	if (rc > 0) { /* matched */
-		forward_event = (config.mode == ALLOWLIST) ? 0 : 1;
-	} else if (rc == 0) { /* not matched */
-		forward_event = (config.mode == ALLOWLIST) ? 1 : 0;
-	} else {
-		syslog(LOG_ERR, "The ausearch_next_event returned %d", rc);
+	rc = ausearch_index_match(rule_index, au, &match);
+	if (rc < 0) {
+		syslog(LOG_ERR, "ausearch_index_match returned %d", rc);
 		return;
+	}
+	if (match.degraded) {
+		static uint64_t degraded_count;
+
+		// A partial match cannot safely decide filtering.  Forward an
+		// annotated summary instead of silently dropping the event.
+		if (forward_record(match.summary) < 0)
+			syslog(LOG_ERR, "Failed to write degraded event summary");
+		degraded_count++;
+		if (degraded_count <= 10 || degraded_count % 10000 == 0)
+			syslog(LOG_WARNING,
+			       "audisp-filter: event processing degraded: %s",
+			       match.summary);
+		return;
+	}
+	if (match.matched) {
+		forward_event = (config.mode == ALLOWLIST) ? 0 : 1;
+	} else {
+		forward_event = (config.mode == ALLOWLIST) ? 1 : 0;
 	}
 
 	if (forward_event) {
@@ -133,9 +167,9 @@ static void handle_event(auparse_state_t* au, auparse_cb_event_t cb_event_type,
 			auparse_goto_record_num(au, i);
 			const char* txt = auparse_get_record_text(au);
 
-			// Need to add new line character to signal end of the current record
-			if (write(pipefd[1], txt, strlen(txt)) == -1 ||
-			    write(pipefd[1], "\n", 1) == -1) {
+			// Need to add new line character to signal the end of
+			// the current record.
+			if (forward_record(txt) < 0) {
 				syslog(LOG_ERR, "Failed to write to pipe");
 				return;
 			}
@@ -232,144 +266,57 @@ static char* get_line(FILE* f, char* buf, unsigned size, int* lineno,
 	return NULL;
 }
 
-// static void print_rules(struct filter_list* list) {
-// 	struct filter_rule* rule;
-// 	int count = 0;
-//
-// 	for (rule = list->head; rule != NULL; rule = rule->next, count++) {
-// 		printf("Rule %d on line %d: %s\n", count, rule->lineno, rule->expr);
-// 	}
-// }
-
-static void reset_rules(struct filter_list* list)
-{
-	list->head = list->tail = NULL;
-}
-
-static void free_rule(struct filter_rule* rule)
-{
-	free(rule->expr);
-}
-
-static void free_rules(struct filter_list* list)
-{
-	struct filter_rule* current = list->head, * to_delete;
-	while (current != NULL) {
-		to_delete = current;
-		current = current->next;
-		free_rule(to_delete);
-		free(to_delete);
-	}
-}
-
-static void append_rule(struct filter_list* list, struct filter_rule* rule)
-{
-	if (list->head == NULL) {
-		list->head = list->tail = rule;
-	} else {
-		list->tail->next = rule;
-		list->tail = rule;
-	}
-}
-
-static struct filter_rule* parse_line(char* line, int lineno)
-{
-	struct filter_rule* rule;
-	auparse_state_t* au;
-	const char* buf[] = { NULL };
-	char* error = NULL;
-
-	/* dummy instance of the audit parsing library, we use it to
-	validate search expressions that will be added to the filter engine */
-	if ((au = auparse_init(AUSOURCE_BUFFER_ARRAY, buf)) == NULL) {
-		syslog(LOG_ERR, "The auparse_init failed");
-		return NULL;
-	}
-
-	// Skip whitespace
-	while (*line == ' ')
-		line++;
-
-	// Empty line or it's a comment
-	if (!*line || *line == '#') {
-		auparse_destroy(au);
-		return NULL;
-	}
-
-	if ((rule = malloc(sizeof(struct filter_rule))) == NULL) {
-		auparse_destroy(au);
-		return NULL;
-	}
-	rule->lineno = lineno;
-	rule->next = NULL;
-
-	if ((rule->expr = strdup(line)) == NULL) {
-		auparse_destroy(au);
-		free(rule);
-		return NULL;
-	}
-
-	if (ausearch_add_expression(au, rule->expr, &error, AUSEARCH_RULE_OR) != 0) {
-		syslog(LOG_ERR, "Invalid expression: %s (%s)", rule->expr, error);
-		free_rule(rule);
-		free(rule);
-		rule = NULL;
-		errors++;
-	}
-
-	auparse_destroy(au);
-	return rule;
-}
-
 /*
- * Load rules from config into our linked list
+ * load_rules - read expressions and build a fresh indexed rule generation
+ *
+ * Returns: the new index on success, or NULL after reporting an error.
  */
-static int load_rules(struct filter_list* list)
+static ausearch_index_t *load_rules(void)
 {
 	int fd, lineno = 0;
 	struct stat st;
 	char buf[1024];
 	FILE* f;
+	ausearch_index_t *index;
 
-	reset_rules(list);
 	errors = 0;
 
 	/* open the file */
 	if (config.config_file == NULL || config.config_file[0] == '\0') {
 		syslog(LOG_ERR,
 		       "Config file not set, skipping filter rules");
-		return 1;
+		return NULL;
 	}
 	if ((fd = open(config.config_file, O_RDONLY)) < 0) {
 		if (errno != ENOENT) {
 			syslog(LOG_ERR, "Error opening config file (%s)",
 			       strerror(errno));
-			return 1;
+			return NULL;
 		}
 		syslog(LOG_ERR, "Config file %s doesn't exist, skipping",
 			config.config_file);
-		return 1;
+		return NULL;
 	}
 
 	if (fstat(fd, &st) < 0) {
 		syslog(LOG_ERR, "Error fstat'ing config file (%s)", strerror(errno));
 		close(fd);
-		return 1;
+		return NULL;
 	}
 	if (st.st_uid != 0) {
 		syslog(LOG_ERR, "Error - %s isn't owned by root", config.config_file);
 		close(fd);
-		return 1;
+		return NULL;
 	}
 	if ((st.st_mode & S_IWOTH) == S_IWOTH) {
 		syslog(LOG_ERR, "Error - %s is world writable", config.config_file);
 		close(fd);
-		return 1;
+		return NULL;
 	}
 	if (!S_ISREG(st.st_mode)) {
 		syslog(LOG_ERR, "Error - %s is not a regular file", config.config_file);
 		close(fd);
-		return 1;
+		return NULL;
 	}
 
 	/* it's ok, read line by line */
@@ -377,20 +324,45 @@ static int load_rules(struct filter_list* list)
 	if (f == NULL) {
 		syslog(LOG_ERR, "Error - fdopen failed (%s)", strerror(errno));
 		close(fd);
-		return 1;
+		return NULL;
+	}
+	index = ausearch_index_create(eval_budget, time_budget_ns);
+	if (index == NULL) {
+		syslog(LOG_ERR, "Out of memory creating rule index");
+		fclose(f);
+		return NULL;
 	}
 
 	while (get_line(f, buf, sizeof(buf), &lineno, config.config_file)) {
-		lineno++;
-		struct filter_rule* rule;
-		if ((rule = parse_line(buf, lineno)) == NULL)
-			continue;
+		char *line = buf;
+		char *error = NULL;
+		int rc;
 
-		append_rule(list, rule);
+		lineno++;
+		while (*line == ' ' || *line == '\t')
+			line++;
+		if (!*line || *line == '#')
+			continue;
+		rc = ausearch_index_add_expression(index, line, &error);
+		if (rc < 0) {
+			syslog(LOG_ERR, "Invalid expression on line %d: %s (%s)",
+			       lineno, line, error ? error : "parse error");
+			free(error);
+			errors++;
+		}
 	}
 	fclose(f);
 
-	return errors;
+	if (errors) {
+		ausearch_index_destroy(index);
+		return NULL;
+	}
+	if (ausearch_index_commit(index) < 0) {
+		syslog(LOG_ERR, "Failed to build rule index");
+		ausearch_index_destroy(index);
+		return NULL;
+	}
+	return index;
 }
 
 /*
@@ -432,22 +404,55 @@ static void hup_handler(int sig)
 	hup = 1;
 }
 
+/*
+ * stats_handler - request a counters report from the event callback
+ *
+ * Returns: none.
+ */
+static void stats_handler(int sig)
+{
+	stats_requested = 1;
+}
+
 static void reload_config(void)
 {
+	ausearch_index_t *new_index;
+
 	hup = 0;
-	struct filter_list new_list;
 
 	/* load new rules */
-	if (load_rules(&new_list)) {
+	new_index = load_rules();
+	if (new_index == NULL) {
 		syslog(LOG_INFO, "The rules were not reloaded because of a syntax error");
-		free_rules(&new_list);
 		return;
 	}
 
-	/* remove unused previous rules */
-	free_rules(&list);
-	list = new_list;
+	log_stats("before reload:");
+	ausearch_index_destroy(rule_index);
+	rule_index = new_index;
 	syslog(LOG_INFO, "Successfully reloaded rules");
+}
+
+/*
+ * read_env_u64 - read a non-negative integer from the environment
+ * @name: environment variable
+ * @default_value: value to use when unset or invalid
+ *
+ * Returns: parsed value or default_value.
+ */
+static uint64_t read_env_u64(const char *name, uint64_t default_value)
+{
+	const char *text = getenv(name);
+	char *end;
+	unsigned long long value;
+
+	if (text == NULL || *text == '\0')
+		return default_value;
+	errno = 0;
+	value = strtoull(text, &end, 0);
+	if (errno || end == text || *end != '\0')
+		return default_value;
+	return value;
 }
 
 int main(int argc, const char* argv[])
@@ -458,16 +463,24 @@ int main(int argc, const char* argv[])
 	if (parse_args(argc, argv))
 		return 1;
 
-	/* create a list of rules from config file */
-	if (load_rules(&list)) {
-		free_rules(&list);
+	eval_budget = (unsigned int)read_env_u64(
+		"AUDISP_FILTER_EVENT_EVAL_BUDGET", eval_budget);
+	time_budget_ns = read_env_u64(
+		"AUDISP_FILTER_EVENT_BUDGET_NS", UINT64_C(5000000));
+
+	/* create an indexed rule set from the config file */
+	rule_index = load_rules();
+	if (rule_index == NULL) {
 		free_args();
 		return 1;
 	}
+	syslog(LOG_INFO,
+	       "audisp-filter: indexed rules loaded (eval budget=%u,"
+	       " time budget=%" PRIu64 " ns)", eval_budget, time_budget_ns);
 
 	/* validate the ruleset and exit */
 	if (config.only_check) {
-		free_rules(&list);
+		ausearch_index_destroy(rule_index);
 		free_args();
 		return 0;
 	}
@@ -480,6 +493,9 @@ int main(int argc, const char* argv[])
 	sigaction(SIGHUP, &sa, NULL);
 	sa.sa_handler = child_handler;
 	sigaction(SIGCHLD, &sa, NULL);
+	sa.sa_sigaction = NULL;
+	sa.sa_handler = stats_handler;
+	sigaction(SIGUSR1, &sa, NULL);
 	sa.sa_sigaction = term_handler;
 	sa.sa_flags = SA_SIGINFO;
 	sigaction(SIGTERM, &sa, NULL);
@@ -538,7 +554,9 @@ int main(int argc, const char* argv[])
 		auplugin_event_feed(handle_event, 1, NULL);
 	}
 
-	free_rules(&list);
+	log_stats("shutdown:");
+	ausearch_index_destroy(rule_index);
+	rule_index = NULL;
 	free_args();
 	return 0;
 }

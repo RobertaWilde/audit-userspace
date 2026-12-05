@@ -24,6 +24,7 @@
 #ifndef AUPARSE_HEADER
 #define AUPARSE_HEADER
 
+#include <stdint.h>
 #include "auparse-defs.h"
 
 #ifndef __attr_access
@@ -90,6 +91,59 @@ void ausearch_clear(auparse_state_t *au);
 
 /* Function dealing with setting user space configuration items */
 int auparse_set_eoe_timeout (time_t new_tmo);
+
+#define AUSEARCH_INDEX_SUMMARY_SIZE 512
+
+/* Opaque indexed collection of ausearch expressions. */
+typedef struct ausearch_index ausearch_index_t;
+
+/*
+ * Counters and table shape for an indexed rule set.  The current table
+ * shape fields describe the most recently committed generation.
+ */
+struct ausearch_index_stats {
+	uint64_t events;
+	uint64_t matched_events;
+	uint64_t degraded_events;
+	uint64_t candidates;
+	uint64_t indexed_candidates;
+	uint64_t wildcard_candidates;
+	uint64_t evaluated_rules;
+	uint64_t budget_exhausted;
+	uint64_t max_candidates;
+	uint64_t loads;
+	uint64_t load_failures;
+	uint64_t rules;
+	uint64_t dimensions;
+	uint64_t index_entries;
+	uint64_t wildcard_rules;
+};
+
+/*
+ * Result of matching one parsed audit event.  summary is populated only when
+ * degraded is set, and always contains degraded=1 and the reason.
+ */
+struct ausearch_index_match {
+	int matched;
+	int degraded;
+	unsigned int matched_rule;
+	unsigned int candidates;
+	unsigned int evaluated_rules;
+	uint64_t elapsed_ns;
+	char summary[AUSEARCH_INDEX_SUMMARY_SIZE];
+};
+
+void ausearch_index_destroy(ausearch_index_t *index);
+ausearch_index_t *ausearch_index_create(unsigned int eval_budget,
+					uint64_t time_budget_ns)
+	__attribute_malloc__ __attr_dealloc (ausearch_index_destroy, 1);
+int ausearch_index_add_expression(ausearch_index_t *index,
+				 const char *expression, char **error);
+int ausearch_index_commit(ausearch_index_t *index);
+int ausearch_index_match(ausearch_index_t *index, auparse_state_t *au,
+			 struct ausearch_index_match *result);
+void ausearch_index_get_stats(const ausearch_index_t *index,
+			      struct ausearch_index_stats *stats);
 
 /* Functions that are part of the auparse_normalize interface */
 

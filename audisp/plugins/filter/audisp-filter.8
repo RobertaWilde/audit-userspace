@@ -44,13 +44,53 @@ Lines starting with a
 .B '#'
 character are treated as comments and do not influence the final rule set.
 
-Upon the creation of an audit event, the filtering engine goes through the list of expressions, constructing the final expression representing our rule set. The event in question will be searched using this expression. The decision to forward an audit event to the configured binary depends on two factors: the operational mode of audisp-filter and whether the expression matches the ongoing event.
+Each expression is treated as one rule and the rule set has OR semantics: an
+event matches when any rule matches.  The expressions are parsed and indexed
+when the configuration is loaded, not rebuilt for each event.  The decision to
+forward an event depends on the operational mode of audisp-filter and whether
+any rule matches the event.
 
 Filtering is event based, not record based. If any record in a multi-record
 audit event matches the final expression, the whole event is treated as a
 match. When that event is forwarded, all of its records are written to the
 configured binary, including companion records that did not individually
 match the expression.
+
+.SH INDEXED RULE EVALUATION AND DEGRADATION
+Rules are parsed once at load time.  The filter extracts match dimensions from
+each expression, builds a rule-to-dimension-to-index table, and uses the
+event's parsed fields to select a small candidate set instead of evaluating
+every rule for every event.  Rules without an indexable dimension are kept in
+a wildcard bucket.
+
+Each event also has a bounded matching budget.  When the budget is exhausted
+before a decision can be made, the filter writes one annotated summary record
+instead of the original event records.  The summary uses the name
+.B AUDIT_RULE_DEGRADED
+and contains
+.B degraded=1
+and
+.B reason=budget-exhausted
+along with the candidate/evaluated counts and selected event fields.  This
+keeps the degradation visible and prevents a partial match from silently
+dropping an event.
+
+Two optional environment variables control the budget:
+.TP
+.B AUDISP_FILTER_EVENT_EVAL_BUDGET
+Maximum number of rules evaluated for one event.  The default is 16.  A value
+of zero disables this limit.
+.TP
+.B AUDISP_FILTER_EVENT_BUDGET_NS
+Soft time budget per event in nanoseconds.  The default is 5000000 (5 ms).
+A value of zero disables the time limit.
+
+Send
+.B SIGUSR1
+to the plugin to log cumulative matcher statistics.  Counters are also logged
+on reload and shutdown, and are available through the
+.B ausearch_index_get_stats
+library interface.
 
 .SH EXAMPLES
 Example 1: Do not syslog audit events containing failed openat syscalls.

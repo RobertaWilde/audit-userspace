@@ -38,6 +38,7 @@ lib_LTLIBRARIES = libauparse.la
 include_HEADERS = auparse.h auparse-defs.h
 libauparse_la_SOURCES = lru.c interpret.c nvlist.c ellist.c		\
 	auparse.c auditd-config.c message.c data_buf.c 			\
+	ausearch-index.c						\
 	auparse-defs.h	auparse-idata.h data_buf.h 			\
 	nvlist.h auparse.h ellist.h					\
 	internal.h lru.h rnode.h interpret.h				\
@@ -47,7 +48,7 @@ libauparse_la_SOURCES = lru.c interpret.c nvlist.c ellist.c		\
 	normalize_record_map.h normalize_syscall_map.h
 nodist_libauparse_la_SOURCES = $(BUILT_SOURCES)
 
-libauparse_la_LIBADD = ${top_builddir}/lib/libaudit.la ${top_builddir}/common/libaucommon.la
+libauparse_la_LIBADD = ${top_builddir}/lib/libaudit.la ${top_builddir}/common/libaucommon.la -lpthread
 libauparse_la_DEPENDENCIES = $(libauparse_la_SOURCES) ${top_builddir}/config.h ${top_builddir}/common/libaucommon.la
 libauparse_la_LDFLAGS = -Wl,-z,relro
 
