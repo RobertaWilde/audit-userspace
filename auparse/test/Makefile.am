@@ -22,8 +22,9 @@
 
 CONFIG_CLEAN_FILES = *.loT *.rej *.orig *.cur
 noinst_PROGRAMS = auparse_test auparselol_test lookup_test auparse_extra_test
+noinst_PROGRAMS += rule_index_test rule_index_bench
 TESTS = run_auparse_tests.sh run_auparselol_test.sh lookup_test \
-	auparse_extra_test
+	auparse_extra_test rule_index_test
 dist_check_SCRIPTS = run_auparse_tests.sh run_auparselol_test.sh
 EXTRA_DIST = auparse_test.ref auparse_test.ref.py test.log test2.log test3.log test4.log auditd_raw.sed run_auparse_tests.sh auparse_test.py run_auparselol_test.sh
 CLEANFILES = run_auparse_tests.sh run_auparselol_test.sh
@@ -70,6 +71,18 @@ auparse_extra_test_LDFLAGS =  ${STATIC_LINK}
 auparse_extra_test_LDADD = ${top_builddir}/auparse/libauparse.la \
 	${top_builddir}/lib/libaudit.la ${top_builddir}/common/libaucommon.la
 auparse_extra_test_DEPENDENCIES = ${top_builddir}/auparse/libauparse.la ${top_builddir}/lib/libaudit.la ${top_builddir}/common/libaucommon.la
+
+rule_index_test_SOURCES = rule_index_test.c
+rule_index_test_LDFLAGS = ${STATIC_LINK}
+rule_index_test_LDADD = ${top_builddir}/auparse/libauparse.la \
+	${top_builddir}/lib/libaudit.la ${top_builddir}/common/libaucommon.la -lpthread
+rule_index_test_DEPENDENCIES = ${top_builddir}/auparse/libauparse.la ${top_builddir}/lib/libaudit.la ${top_builddir}/common/libaucommon.la
+
+rule_index_bench_SOURCES = rule_index_bench.c
+rule_index_bench_LDFLAGS = ${STATIC_LINK}
+rule_index_bench_LDADD = ${top_builddir}/auparse/libauparse.la \
+	${top_builddir}/lib/libaudit.la ${top_builddir}/common/libaucommon.la -lpthread
+rule_index_bench_DEPENDENCIES = ${top_builddir}/auparse/libauparse.la ${top_builddir}/lib/libaudit.la ${top_builddir}/common/libaucommon.la
 
 if BUILD_STATIC
 databuf_test_SOURCES = databuf_test.c

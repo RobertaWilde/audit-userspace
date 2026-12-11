@@ -1,0 +1,90 @@
+.TH AUDIT_RULE_INDEX 3 "December 2026" "Red Hat" "Linux Audit API"
+.SH NAME
+audit_rule_builder_new, audit_rule_builder_add, audit_rule_builder_finish,
+audit_rule_builder_free, audit_rule_index_match, audit_rule_index_destroy,
+audit_rule_index_get_stats \- indexed evaluation of audit search expressions
+.SH SYNOPSIS
+.nf
+.B #include <auparse.h>
+.PP
+.BI "audit_rule_builder_t *audit_rule_builder_new(unsigned int " max_rules ");"
+.PP
+.BI "int audit_rule_builder_add(audit_rule_builder_t *" builder ", const char *" expression ", char **" error ");"
+.PP
+.BI "audit_rule_index_t *audit_rule_builder_finish(audit_rule_builder_t *" builder ");"
+.PP
+.BI "void audit_rule_builder_free(audit_rule_builder_t *" builder ");"
+.PP
+.BI "int audit_rule_index_match(const audit_rule_index_t *" index ", auparse_state_t *" au ", struct audit_rule_match *" result ");"
+.PP
+.BI "void audit_rule_index_destroy(audit_rule_index_t *" index ");"
+.PP
+.BI "void audit_rule_index_get_stats(const audit_rule_index_t *" index ", struct audit_rule_index_stats *" stats ");"
+.fi
+.SH DESCRIPTION
+These functions provide a bounded, load-time index for a collection of
+.BR ausearch\-expression (5)
+rules. A builder accepts expression text in the same syntax as
+.BR ausearch_add_expression (3).
+Each rule is parsed and stored once. Equality constraints that form a
+conjunction are entered into a rule-dimension-key index. Expressions
+containing OR, NOT, regular expressions, comparisons other than equality,
+timestamps, or field-existence tests remain complete candidate rules and are
+evaluated with their original parsed expression.
+.PP
+After
+.BR audit_rule_builder_finish ()
+returns an index, the generation is immutable.
+.BR audit_rule_index_match ()
+selects a conservative candidate set for the current event in
+.IR au ,
+then evaluates every selected rule with the normal expression evaluator.
+The index therefore changes only candidate selection and performance; it
+does not change expression semantics.
+.PP
+The
+.I result
+structure reports whether the event matched, the first matching rule id in
+candidate evaluation order, the number of candidate visits and evaluated
+rules, and matcher elapsed time. The statistics structure reports event and
+counter totals, rule and index shape, and approximate table storage.
+.PP
+A builder is not thread-safe and should be used by one loading thread. An
+immutable index may be used concurrently by multiple threads when each
+thread supplies its own
+.B auparse_state_t
+with a current event. A parser state is not itself shared between threads.
+The
+.I max_rules
+argument must be between 1 and
+.BR AUDIT_RULE_INDEX_HARD_MAX_RULES .
+The library also limits the number of indexed predicates, so rule loading
+has a deterministic memory upper bound.
+.SH "RETURN VALUE"
+.BR audit_rule_builder_new ()
+and
+.BR audit_rule_builder_finish ()
+return a pointer on success and
+.B NULL
+on failure, with
+.IR errno
+set.
+.BR audit_rule_builder_add ()
+returns the assigned rule id on success and \-1 on failure. When
+.I error
+is non-\fBNULL\fR and parsing fails, it receives a malloc'd error string that
+the caller frees with
+.BR free (3).
+.BR audit_rule_index_match ()
+returns 0 on success and \-1 when an argument or event traversal is invalid.
+A successful match with no matching rule sets
+.IR result->matched
+to zero.
+.SH "SEE ALSO"
+.BR ausearch_add_expression (3),
+.BR ausearch_cur_event (3),
+.BR auparse_init (3),
+.BR ausearch\-expression (5),
+.BR audisp\-filter (8).
+.SH AUTHOR
+Red Hat

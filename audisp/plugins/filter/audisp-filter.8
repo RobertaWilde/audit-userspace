@@ -35,22 +35,50 @@ Optionally, you can pass additional arguments to the external program.
 .RE
 
 .SH CONFIGURATION AND RULES EVALUATION
-Every single plugin that wants to benefit from the event filtering capability needs to create its own configuration file. It's a good practice to place this file inside the audit config directory, following the naming convention audisp-filter-pluginname.conf, for instance,
+Every plugin that wants to benefit from event filtering needs its own
+configuration file. It is good practice to place this file inside the audit
+configuration directory using the naming convention
+.B audisp-filter-pluginname.conf,
+for example
 .B audisp-filter-syslog.conf
 to filter audit events before sending them to syslog.
 
-Each line within a configuration represents an ausearch-expression (5). Internally, these expressions are joined using the OR operator. Therefore, every expression is substituted with (PE || CE), where PE represents the previous expression and CE denotes the current expression being processed.
+Each non-comment line in the configuration contains one
+.BR ausearch-expression (5).
+At startup and after
+.BR SIGHUP ,
+all valid expressions are parsed into a bounded rule generation. Equality
+constraints in conjunctive expressions are built into a rule-dimension-key
+index at load time. The index selects only rules that can match the current
+record; each selected rule is then evaluated with its original expression.
+Complex expressions such as OR, NOT, regular expressions, comparisons
+other than equality, timestamps and field-existence tests remain complete
+candidate rules. This preserves the full expression semantics while keeping
+the hot path close to O(indexed dimensions) instead of scanning every rule
+for every event.
 Lines starting with a
 .B '#'
 character are treated as comments and do not influence the final rule set.
 
-Upon the creation of an audit event, the filtering engine goes through the list of expressions, constructing the final expression representing our rule set. The event in question will be searched using this expression. The decision to forward an audit event to the configured binary depends on two factors: the operational mode of audisp-filter and whether the expression matches the ongoing event.
+A reload builds a new index before publishing it. If the new configuration
+contains an invalid expression or exceeds the configured rule limit, the
+previous generation remains active and the reload is rejected. The maximum
+number of rules in one generation is controlled by the
+.B AUDISP_FILTER_MAX_RULES
+environment variable and is clamped to the library hard limit. Sending
+.B SIGUSR1
+causes the worker to report matcher and index statistics to syslog.
+
+For each complete audit event, the filtering engine evaluates the current
+rule generation. The decision to forward an audit event to the configured
+binary depends on the operational mode and whether any rule matches the
+event.
 
 Filtering is event based, not record based. If any record in a multi-record
-audit event matches the final expression, the whole event is treated as a
-match. When that event is forwarded, all of its records are written to the
+audit event matches a configured rule, the whole event is treated as a match.
+When that event is forwarded, all of its records are written to the
 configured binary, including companion records that did not individually
-match the expression.
+match the rule.
 
 .SH EXAMPLES
 Example 1: Do not syslog audit events containing failed openat syscalls.

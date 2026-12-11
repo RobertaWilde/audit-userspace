@@ -24,6 +24,7 @@
 #include "config.h"
 #include <errno.h>
 #include <fcntl.h>
+#include <inttypes.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,17 +42,6 @@
 #include "libaudit.h"
 #include "auplugin.h"
 
-struct filter_rule {
-	char* expr;
-	int lineno;
-	struct filter_rule* next;
-};
-
-struct filter_list {
-	struct filter_rule* head;
-	struct filter_rule* tail;
-};
-
 enum {
 	ALLOWLIST,
 	BLOCKLIST
@@ -66,11 +56,13 @@ struct filter_conf {
 };
 
 /* Global Data */
-static volatile int stop = 0;
-static volatile int hup = 0;
+static volatile sig_atomic_t stop = 0;
+static volatile sig_atomic_t hup = 0;
+static volatile sig_atomic_t stats_requested = 0;
 static int pipefd[2];
 static int errors = 0;
-static struct filter_list list;
+static audit_rule_index_t *rule_index;
+static unsigned int rule_limit = AUDIT_RULE_INDEX_DEFAULT_MAX_RULES;
 pid_t cpid = -1;
 
 static struct filter_conf config = {
@@ -83,46 +75,90 @@ static struct filter_conf config = {
 
 static void reload_config(void);
 
+/*
+ * write_all - write a complete buffer to the filtered child pipe
+ * @fd: destination pipe descriptor
+ * @buffer: data to write
+ * @length: number of bytes
+ *
+ * Returns: 0 on success, -1 on error.
+ */
+static int write_all(int fd, const char *buffer, size_t length)
+{
+	size_t offset = 0;
+
+	while (offset < length) {
+		ssize_t written = write(fd, buffer + offset, length - offset);
+
+		if (written < 0) {
+			if (errno == EINTR)
+				continue;
+			return -1;
+		}
+		if (written == 0) {
+			errno = EIO;
+			return -1;
+		}
+		offset += (size_t)written;
+	}
+	return 0;
+}
+
+/*
+ * log_rule_stats - report bounded matcher counters through syslog
+ * @reason: text describing why statistics were reported
+ *
+ * Returns: none.
+ */
+static void log_rule_stats(const char *reason)
+{
+	struct audit_rule_index_stats stats;
+
+	if (rule_index == NULL)
+		return;
+	audit_rule_index_get_stats(rule_index, &stats);
+	syslog(LOG_INFO,
+	       "audisp-filter: %s events=%" PRIu64 " matched=%" PRIu64
+	       " candidates=%" PRIu64 " evaluated=%" PRIu64
+	       " max_candidates=%" PRIu64 " rules=%u indexed=%u wildcard=%u"
+	       " predicates=%u table_bytes=%zu queue_depth=%u queue_max=%u"
+	       " queue_overflow=%d",
+	       reason, stats.events, stats.matched_events,
+	       stats.candidate_visits, stats.evaluated_rules,
+	       stats.max_candidates, stats.rules, stats.indexed_rules,
+	       stats.wildcard_rules, stats.index_entries, stats.table_bytes,
+	       auplugin_queue_depth(), auplugin_queue_max_depth(),
+	       auplugin_queue_overflow());
+}
+
 static void handle_event(auparse_state_t* au, auparse_cb_event_t cb_event_type,
 			 void* user_data)
 {
-	static int rules_loaded = 0;
-	char *error = NULL;
+	int rc, forward_event;
+	struct audit_rule_match match;
 
-	if (!rules_loaded || hup) {
-		if (hup) {
-			reload_config();
-			hup = 0;
-			ausearch_clear(au);
-		}
-		if (ausearch_set_stop(au, AUSEARCH_STOP_EVENT))
-			return;	// impossible, doing this for static analysis
+	if (hup) {
+		reload_config();
+		hup = 0;
+	}
+	if (stats_requested) {
+		stats_requested = 0;
+		log_rule_stats("SIGUSR1 statistics");
+	}
+	if (rule_index == NULL)
+		return;
 
-		for (struct filter_rule *rule = list.head; rule;
-							rule = rule->next) {
-			int rc = ausearch_add_expression(au, rule->expr, &error,
-							AUSEARCH_RULE_OR);
-			if (rc)
-				syslog(LOG_ERR,
-					"Failed adding '%s' to ausearch (%s)",
-					rule->expr, error);
-			free(error);
-			error = NULL;
-		}
-		rules_loaded = 1;
+	rc = audit_rule_index_match(rule_index, au, &match);
+	if (rc < 0) {
+		syslog(LOG_ERR, "audit_rule_index_match failed: %m");
+		return;
 	}
 
-        int rc, forward_event;
-
-	// Determine whether to forward or drop the event
-	rc = ausearch_cur_event(au);
-	if (rc > 0) { /* matched */
+	/* Determine whether to forward or drop the event. */
+	if (match.matched) {
 		forward_event = (config.mode == ALLOWLIST) ? 0 : 1;
-	} else if (rc == 0) { /* not matched */
-		forward_event = (config.mode == ALLOWLIST) ? 1 : 0;
 	} else {
-		syslog(LOG_ERR, "The ausearch_next_event returned %d", rc);
-		return;
+		forward_event = (config.mode == ALLOWLIST) ? 1 : 0;
 	}
 
 	if (forward_event) {
@@ -133,10 +169,11 @@ static void handle_event(auparse_state_t* au, auparse_cb_event_t cb_event_type,
 			auparse_goto_record_num(au, i);
 			const char* txt = auparse_get_record_text(au);
 
-			// Need to add new line character to signal end of the current record
-			if (write(pipefd[1], txt, strlen(txt)) == -1 ||
-			    write(pipefd[1], "\n", 1) == -1) {
-				syslog(LOG_ERR, "Failed to write to pipe");
+			/* The newline marks the end of one audit record. */
+			if (write_all(pipefd[1], txt, strlen(txt)) < 0 ||
+			    write_all(pipefd[1], "\n", 1) < 0) {
+				syslog(LOG_ERR,
+				       "Failed to write record to pipe: %m");
 				return;
 			}
 		}
@@ -232,165 +269,102 @@ static char* get_line(FILE* f, char* buf, unsigned size, int* lineno,
 	return NULL;
 }
 
-// static void print_rules(struct filter_list* list) {
-// 	struct filter_rule* rule;
-// 	int count = 0;
-//
-// 	for (rule = list->head; rule != NULL; rule = rule->next, count++) {
-// 		printf("Rule %d on line %d: %s\n", count, rule->lineno, rule->expr);
-// 	}
-// }
-
-static void reset_rules(struct filter_list* list)
-{
-	list->head = list->tail = NULL;
-}
-
-static void free_rule(struct filter_rule* rule)
-{
-	free(rule->expr);
-}
-
-static void free_rules(struct filter_list* list)
-{
-	struct filter_rule* current = list->head, * to_delete;
-	while (current != NULL) {
-		to_delete = current;
-		current = current->next;
-		free_rule(to_delete);
-		free(to_delete);
-	}
-}
-
-static void append_rule(struct filter_list* list, struct filter_rule* rule)
-{
-	if (list->head == NULL) {
-		list->head = list->tail = rule;
-	} else {
-		list->tail->next = rule;
-		list->tail = rule;
-	}
-}
-
-static struct filter_rule* parse_line(char* line, int lineno)
-{
-	struct filter_rule* rule;
-	auparse_state_t* au;
-	const char* buf[] = { NULL };
-	char* error = NULL;
-
-	/* dummy instance of the audit parsing library, we use it to
-	validate search expressions that will be added to the filter engine */
-	if ((au = auparse_init(AUSOURCE_BUFFER_ARRAY, buf)) == NULL) {
-		syslog(LOG_ERR, "The auparse_init failed");
-		return NULL;
-	}
-
-	// Skip whitespace
-	while (*line == ' ')
-		line++;
-
-	// Empty line or it's a comment
-	if (!*line || *line == '#') {
-		auparse_destroy(au);
-		return NULL;
-	}
-
-	if ((rule = malloc(sizeof(struct filter_rule))) == NULL) {
-		auparse_destroy(au);
-		return NULL;
-	}
-	rule->lineno = lineno;
-	rule->next = NULL;
-
-	if ((rule->expr = strdup(line)) == NULL) {
-		auparse_destroy(au);
-		free(rule);
-		return NULL;
-	}
-
-	if (ausearch_add_expression(au, rule->expr, &error, AUSEARCH_RULE_OR) != 0) {
-		syslog(LOG_ERR, "Invalid expression: %s (%s)", rule->expr, error);
-		free_rule(rule);
-		free(rule);
-		rule = NULL;
-		errors++;
-	}
-
-	auparse_destroy(au);
-	return rule;
-}
-
 /*
- * Load rules from config into our linked list
+ * load_rule_index - read and validate the rule file into a new index generation
+ *
+ * Returns: a built index on success, NULL if the file cannot be used or
+ * contains an invalid expression. The caller publishes the returned
+ * generation and destroys the previous one.
  */
-static int load_rules(struct filter_list* list)
+static audit_rule_index_t *load_rule_index(void)
 {
 	int fd, lineno = 0;
 	struct stat st;
 	char buf[1024];
-	FILE* f;
+	FILE *f;
+	audit_rule_builder_t *builder;
+	audit_rule_index_t *index;
+	int load_errors = 0;
 
-	reset_rules(list);
 	errors = 0;
-
-	/* open the file */
 	if (config.config_file == NULL || config.config_file[0] == '\0') {
-		syslog(LOG_ERR,
-		       "Config file not set, skipping filter rules");
-		return 1;
+		syslog(LOG_ERR, "Config file not set, skipping filter rules");
+		return NULL;
 	}
 	if ((fd = open(config.config_file, O_RDONLY)) < 0) {
 		if (errno != ENOENT) {
 			syslog(LOG_ERR, "Error opening config file (%s)",
 			       strerror(errno));
-			return 1;
+			return NULL;
 		}
 		syslog(LOG_ERR, "Config file %s doesn't exist, skipping",
-			config.config_file);
-		return 1;
+		       config.config_file);
+		return NULL;
 	}
-
 	if (fstat(fd, &st) < 0) {
-		syslog(LOG_ERR, "Error fstat'ing config file (%s)", strerror(errno));
+		syslog(LOG_ERR, "Error fstat'ing config file (%s)",
+		       strerror(errno));
 		close(fd);
-		return 1;
+		return NULL;
 	}
 	if (st.st_uid != 0) {
-		syslog(LOG_ERR, "Error - %s isn't owned by root", config.config_file);
+		syslog(LOG_ERR, "Error - %s isn't owned by root",
+		       config.config_file);
 		close(fd);
-		return 1;
+		return NULL;
 	}
 	if ((st.st_mode & S_IWOTH) == S_IWOTH) {
-		syslog(LOG_ERR, "Error - %s is world writable", config.config_file);
+		syslog(LOG_ERR, "Error - %s is world writable",
+		       config.config_file);
 		close(fd);
-		return 1;
+		return NULL;
 	}
 	if (!S_ISREG(st.st_mode)) {
-		syslog(LOG_ERR, "Error - %s is not a regular file", config.config_file);
+		syslog(LOG_ERR, "Error - %s is not a regular file",
+		       config.config_file);
 		close(fd);
-		return 1;
+		return NULL;
 	}
-
-	/* it's ok, read line by line */
 	f = fdopen(fd, "rm");
 	if (f == NULL) {
-		syslog(LOG_ERR, "Error - fdopen failed (%s)", strerror(errno));
+		syslog(LOG_ERR, "Error - fdopen failed (%s)",
+		       strerror(errno));
 		close(fd);
-		return 1;
+		return NULL;
 	}
 
+	builder = audit_rule_builder_new(rule_limit);
+	if (builder == NULL) {
+		syslog(LOG_ERR, "Failed to allocate rule builder: %m");
+		fclose(f);
+		return NULL;
+	}
 	while (get_line(f, buf, sizeof(buf), &lineno, config.config_file)) {
-		lineno++;
-		struct filter_rule* rule;
-		if ((rule = parse_line(buf, lineno)) == NULL)
-			continue;
+		char *line = buf;
+		char *error = NULL;
 
-		append_rule(list, rule);
+		lineno++;
+		while (*line == ' ' || *line == '\t')
+			line++;
+		if (*line == '\0' || *line == '#')
+			continue;
+		if (audit_rule_builder_add(builder, line, &error) < 0) {
+			load_errors++;
+			errors++;
+			syslog(LOG_ERR, "Invalid expression at line %d: %s (%s)",
+			       lineno, line, error ? error : "unknown error");
+			free(error);
+		}
 	}
 	fclose(f);
-
-	return errors;
+	if (load_errors != 0) {
+		audit_rule_builder_free(builder);
+		return NULL;
+	}
+	index = audit_rule_builder_finish(builder);
+	if (index == NULL)
+		syslog(LOG_ERR, "Failed to build rule index: %m");
+	return index;
 }
 
 /*
@@ -432,21 +406,36 @@ static void hup_handler(int sig)
 	hup = 1;
 }
 
+/*
+ * SIGUSR1 handler: request one statistics report from the event worker
+ */
+static void usr1_handler(int sig)
+{
+	(void)sig;
+	stats_requested = 1;
+}
+
 static void reload_config(void)
 {
 	hup = 0;
-	struct filter_list new_list;
+	audit_rule_index_t *new_index;
+	audit_rule_index_t *old_index;
 
-	/* load new rules */
-	if (load_rules(&new_list)) {
-		syslog(LOG_INFO, "The rules were not reloaded because of a syntax error");
-		free_rules(&new_list);
+	new_index = load_rule_index();
+	if (new_index == NULL) {
+		syslog(LOG_INFO,
+		       "The rules were not reloaded because the new ruleset is invalid");
 		return;
 	}
 
-	/* remove unused previous rules */
-	free_rules(&list);
-	list = new_list;
+	/*
+	 * handle_event() is the only reader and runs on the auplugin worker
+	 * thread. Reload also runs there, so publishing the new generation and
+	 * freeing the old one cannot race with matching.
+	 */
+	old_index = rule_index;
+	rule_index = new_index;
+	audit_rule_index_destroy(old_index);
 	syslog(LOG_INFO, "Successfully reloaded rules");
 }
 
@@ -458,16 +447,33 @@ int main(int argc, const char* argv[])
 	if (parse_args(argc, argv))
 		return 1;
 
-	/* create a list of rules from config file */
-	if (load_rules(&list)) {
-		free_rules(&list);
+	if (config.config_file != NULL) {
+		const char *limit_env = getenv("AUDISP_FILTER_MAX_RULES");
+
+		if (limit_env != NULL && *limit_env != '\0') {
+			char *end;
+			unsigned long requested = strtoul(limit_env, &end, 10);
+
+			if (end != NULL && *end == '\0' && requested > 0 &&
+			    requested <= AUDIT_RULE_INDEX_HARD_MAX_RULES)
+				rule_limit = (unsigned int)requested;
+			else
+				syslog(LOG_WARNING,
+				       "Ignoring invalid AUDISP_FILTER_MAX_RULES=%s",
+				       limit_env);
+		}
+	}
+
+	/* Build the initial immutable rule generation. */
+	rule_index = load_rule_index();
+	if (rule_index == NULL) {
 		free_args();
 		return 1;
 	}
 
 	/* validate the ruleset and exit */
 	if (config.only_check) {
-		free_rules(&list);
+		audit_rule_index_destroy(rule_index);
 		free_args();
 		return 0;
 	}
@@ -478,11 +484,14 @@ int main(int argc, const char* argv[])
 	/* Set handler for the ones we care about */
 	sa.sa_handler = hup_handler;
 	sigaction(SIGHUP, &sa, NULL);
+	sa.sa_handler = usr1_handler;
+	sigaction(SIGUSR1, &sa, NULL);
 	sa.sa_handler = child_handler;
 	sigaction(SIGCHLD, &sa, NULL);
 	sa.sa_sigaction = term_handler;
 	sa.sa_flags = SA_SIGINFO;
 	sigaction(SIGTERM, &sa, NULL);
+	signal(SIGPIPE, SIG_IGN);
 
 #ifdef HAVE_LIBCAP_NG
 	// Drop capabilities
@@ -535,10 +544,13 @@ int main(int argc, const char* argv[])
 			kill(cpid, SIGTERM);
 			return -1;
 		}
-		auplugin_event_feed(handle_event, 1, NULL);
+		if (auplugin_event_feed(handle_event, 1, NULL) != 0)
+			syslog(LOG_ERR, "audisp-filter: event feed failed");
+		log_rule_stats("shutdown");
 	}
 
-	free_rules(&list);
+	audit_rule_index_destroy(rule_index);
+	rule_index = NULL;
 	free_args();
 	return 0;
 }

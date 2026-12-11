@@ -1,0 +1,771 @@
+Making check in common
+make[1]: Entering directory '/home/dev/feedback/uid80384/common'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/home/dev/feedback/uid80384/common'
+Making check in lib
+make[1]: Entering directory '/home/dev/feedback/uid80384/lib'
+./gen_actiontabs_h --lowercase --i2s --s2i action > actiontabs.h
+./gen_errtabs_h --duplicate-ints --uppercase --i2s --s2i err > errtabs.h
+./gen_fieldtabs_h --duplicate-ints --lowercase --i2s --s2i field > fieldtabs.h
+./gen_flagtabs_h --lowercase --i2s --s2i flag > flagtabs.h
+./gen_fstypetabs_h --lowercase --i2s --s2i fstype > fstypetabs.h
+./gen_ftypetabs_h --lowercase --i2s --s2i ftype > ftypetabs.h
+./gen_i386_tables_h --duplicate-ints --lowercase --i2s --s2i \
+	i386_syscall > i386_tables.h
+./gen_machinetabs_h --duplicate-ints --lowercase --i2s --s2i machine \
+	> machinetabs.h
+./gen_msg_typetabs_h --uppercase --i2s --s2i msg_type > msg_typetabs.h
+./gen_optabs_h --i2s op > optabs.h
+./gen_permtabs_h --lowercase --i2s --s2i perm > permtabs.h
+./gen_ppc_tables_h --lowercase --i2s --s2i ppc_syscall > ppc_tables.h
+./gen_s390_tables_h --lowercase --i2s --s2i s390_syscall > s390_tables.h
+./gen_s390x_tables_h --lowercase --i2s --s2i s390x_syscall > s390x_tables.h
+./gen_x86_64_tables_h --lowercase --i2s --s2i x86_64_syscall > x86_64_tables.h
+./gen_uringop_tables_h --lowercase --i2s --s2i uringop > uringop_tables.h
+make  check-recursive
+make[2]: Entering directory '/home/dev/feedback/uid80384/lib'
+Making check in .
+make[3]: Entering directory '/home/dev/feedback/uid80384/lib'
+depbase=`echo lookup_table.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I.. -I../auparse -I../common  -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT lookup_table.lo -MD -MP -MF $depbase.Tpo -c -o lookup_table.lo lookup_table.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I.. -I../auparse -I../common -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT lookup_table.lo -MD -MP -MF .deps/lookup_table.Tpo -c lookup_table.c  -fPIC -DPIC -o .libs/lookup_table.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I.. -I../auparse -I../common -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT lookup_table.lo -MD -MP -MF .deps/lookup_table.Tpo -c lookup_table.c -o lookup_table.o >/dev/null 2>&1
+/bin/bash ../libtool  --tag=CC   --mode=link gcc -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -Wl,-z,relro -version-info 1:0  -o libaudit.la -rpath /usr/local/lib libaudit.lo netlink.lo lookup_table.lo audit_logging.lo deprecated.lo     ../common/libaucommon.la 
+libtool: link: rm -fr  .libs/libaudit.a .libs/libaudit.la .libs/libaudit.lai .libs/libaudit.so .libs/libaudit.so.1 .libs/libaudit.so.1.0.0
+libtool: link: gcc -shared  -fPIC -DPIC  .libs/libaudit.o .libs/netlink.o .libs/lookup_table.o .libs/audit_logging.o .libs/deprecated.o  -Wl,--whole-archive ../common/.libs/libaucommon.a -Wl,--no-whole-archive   -g -O2 -Wl,-z -Wl,relro   -Wl,-soname -Wl,libaudit.so.1 -o .libs/libaudit.so.1.0.0
+libtool: link: (cd ".libs" && rm -f "libaudit.so.1" && ln -s "libaudit.so.1.0.0" "libaudit.so.1")
+libtool: link: (cd ".libs" && rm -f "libaudit.so" && ln -s "libaudit.so.1.0.0" "libaudit.so")
+libtool: link: (cd .libs/libaudit.lax/libaucommon.a && ar x "/home/dev/feedback/uid80384/lib/../common/.libs/libaucommon.a")
+libtool: link: ar cr .libs/libaudit.a  libaudit.o netlink.o lookup_table.o audit_logging.o deprecated.o  .libs/libaudit.lax/libaucommon.a/common.o .libs/libaudit.lax/libaucommon.a/message.o .libs/libaudit.lax/libaucommon.a/strsplit.o 
+libtool: link: ranlib .libs/libaudit.a
+libtool: link: rm -fr .libs/libaudit.lax
+libtool: link: ( cd ".libs" && rm -f "libaudit.la" && ln -s "../libaudit.la" "libaudit.la" )
+make[3]: Leaving directory '/home/dev/feedback/uid80384/lib'
+Making check in test
+make[3]: Entering directory '/home/dev/feedback/uid80384/lib/test'
+make  lookup_test audit_logging_test
+make[4]: Entering directory '/home/dev/feedback/uid80384/lib/test'
+depbase=`echo lookup_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../lib  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT lookup_test.o -MD -MP -MF $depbase.Tpo -c -o lookup_test.o lookup_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo audit_logging_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../lib  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT audit_logging_test.o -MD -MP -MF $depbase.Tpo -c -o audit_logging_test.o audit_logging_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o lookup_test lookup_test.o ../../lib/libaudit.la 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o audit_logging_test audit_logging_test.o ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/lookup_test lookup_test.o  ../../lib/.libs/libaudit.so
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/audit_logging_test audit_logging_test.o  ../../lib/.libs/libaudit.so ../../common/.libs/libaucommon.a
+make[4]: Leaving directory '/home/dev/feedback/uid80384/lib/test'
+make  check-TESTS
+make[4]: Entering directory '/home/dev/feedback/uid80384/lib/test'
+make[5]: Entering directory '/home/dev/feedback/uid80384/lib/test'
+PASS: audit_logging_test
+PASS: lookup_test
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 2
+# PASS:  2
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[5]: Leaving directory '/home/dev/feedback/uid80384/lib/test'
+make[4]: Leaving directory '/home/dev/feedback/uid80384/lib/test'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/lib/test'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/lib'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/lib'
+Making check in auparse
+make[1]: Entering directory '/home/dev/feedback/uid80384/auparse'
+make  check-recursive
+make[2]: Entering directory '/home/dev/feedback/uid80384/auparse'
+Making check in .
+make[3]: Entering directory '/home/dev/feedback/uid80384/auparse'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/home/dev/feedback/uid80384/auparse'
+Making check in test
+make[3]: Entering directory '/home/dev/feedback/uid80384/auparse/test'
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o auparse_test auparse_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o auparse_test auparse_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o auparselol_test auparselol_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o auparselol_test auparselol_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o lookup_test lookup_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o lookup_test lookup_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o auparse_extra_test auparse_extra_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o auparse_extra_test auparse_extra_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o rule_index_test rule_index_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la -lpthread 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o rule_index_test rule_index_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a -lpthread
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o rule_index_bench rule_index_bench.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la -lpthread 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o rule_index_bench rule_index_bench.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a -lpthread
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o databuf_test databuf_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o databuf_test databuf_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o lru_cache_test lru_cache_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o lru_cache_test lru_cache_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o uid_name_wrap_test uid_name_wrap_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o uid_name_wrap_test uid_name_wrap_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static -Wl,--wrap=malloc  -o append_oom_test append_oom_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -Wl,--wrap=malloc -o append_oom_test append_oom_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+make  run_auparse_tests.sh run_auparselol_test.sh
+make[4]: Entering directory '/home/dev/feedback/uid80384/auparse/test'
+make[4]: 'run_auparse_tests.sh' is up to date.
+make[4]: 'run_auparselol_test.sh' is up to date.
+make[4]: Leaving directory '/home/dev/feedback/uid80384/auparse/test'
+make  check-TESTS
+make[4]: Entering directory '/home/dev/feedback/uid80384/auparse/test'
+make[5]: Entering directory '/home/dev/feedback/uid80384/auparse/test'
+PASS: run_auparse_tests.sh
+PASS: run_auparselol_test.sh
+PASS: lookup_test
+PASS: auparse_extra_test
+PASS: rule_index_test
+PASS: databuf_test
+PASS: lru_cache_test
+PASS: uid_name_wrap_test
+PASS: append_oom_test
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 9
+# PASS:  9
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[5]: Leaving directory '/home/dev/feedback/uid80384/auparse/test'
+make[4]: Leaving directory '/home/dev/feedback/uid80384/auparse/test'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/auparse/test'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/auparse'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/auparse'
+Making check in audisp
+make[1]: Entering directory '/home/dev/feedback/uid80384/audisp'
+Making check in .
+make[2]: Entering directory '/home/dev/feedback/uid80384/audisp'
+/bin/bash ../libtool  --tag=CC   --mode=link gcc -fno-strict-aliasing -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -no-undefined -static  -o libdisp.la  libdisp_la-audispd.lo libdisp_la-audispd-pconfig.lo libdisp_la-audispd-llist.lo libqueue.la ../common/libaucommon.la ../lib/libaudit.la -lpthread 
+libtool: link: rm -fr  .libs/libdisp.a .libs/libdisp.la
+libtool: link: (cd .libs/libdisp.lax/libqueue.a && ar x "/home/dev/feedback/uid80384/audisp/./.libs/libqueue.a")
+libtool: link: (cd .libs/libdisp.lax/libaucommon.a && ar x "/home/dev/feedback/uid80384/audisp/../common/.libs/libaucommon.a")
+copying selected object files to avoid basename conflicts...
+libtool: link: ln .libs/libdisp.lax/libaucommon.a/common.o .libs/libdisp.lax/lt1-common.o || cp .libs/libdisp.lax/libaucommon.a/common.o .libs/libdisp.lax/lt1-common.o
+libtool: link: ln .libs/libdisp.lax/libaucommon.a/message.o .libs/libdisp.lax/lt2-message.o || cp .libs/libdisp.lax/libaucommon.a/message.o .libs/libdisp.lax/lt2-message.o
+libtool: link: ln .libs/libdisp.lax/libaucommon.a/strsplit.o .libs/libdisp.lax/lt3-strsplit.o || cp .libs/libdisp.lax/libaucommon.a/strsplit.o .libs/libdisp.lax/lt3-strsplit.o
+libtool: link: ar cr .libs/libdisp.a libdisp_la-audispd.o libdisp_la-audispd-pconfig.o libdisp_la-audispd-llist.o .libs/libdisp.lax/libqueue.a/common.o .libs/libdisp.lax/libqueue.a/message.o .libs/libdisp.lax/libqueue.a/queue.o .libs/libdisp.lax/libqueue.a/strsplit.o .libs/libdisp.lax/lt1-common.o .libs/libdisp.lax/lt2-message.o .libs/libdisp.lax/lt3-strsplit.o
+libtool: link: ranlib .libs/libdisp.a
+libtool: link: rm -fr .libs/libdisp.lax .libs/libdisp.lax
+libtool: link: ( cd ".libs" && rm -f "libdisp.la" && ln -s "../libdisp.la" "libdisp.la" )
+make[2]: Leaving directory '/home/dev/feedback/uid80384/audisp'
+Making check in test
+make[2]: Entering directory '/home/dev/feedback/uid80384/audisp/test'
+make  audisp-queue-test audisp-llist-test pconfig-alloc-test audisp-dispatch-io-test
+make[3]: Entering directory '/home/dev/feedback/uid80384/audisp/test'
+depbase=`echo test-queue.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -D_GNU_SOURCE -I../.. -I../../audisp -I../../common -I../../src -I../../lib  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT test-queue.o -MD -MP -MF $depbase.Tpo -c -o test-queue.o test-queue.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo test-audispd-llist.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -D_GNU_SOURCE -I../.. -I../../audisp -I../../common -I../../src -I../../lib  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT test-audispd-llist.o -MD -MP -MF $depbase.Tpo -c -o test-audispd-llist.o test-audispd-llist.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo pconfig_alloc_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -D_GNU_SOURCE -I../.. -I../../audisp -I../../common -I../../src -I../../lib  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT pconfig_alloc_test.o -MD -MP -MF $depbase.Tpo -c -o pconfig_alloc_test.o pconfig_alloc_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo test-audispd-io.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -D_GNU_SOURCE -I../.. -I../../audisp -I../../common -I../../src -I../../lib  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT test-audispd-io.o -MD -MP -MF $depbase.Tpo -c -o test-audispd-io.o test-audispd-io.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ../../audisp/audispd-pconfig.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -D_GNU_SOURCE -I../.. -I../../audisp -I../../common -I../../src -I../../lib  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT ../../audisp/audispd-pconfig.o -MD -MP -MF $depbase.Tpo -c -o ../../audisp/audispd-pconfig.o ../../audisp/audispd-pconfig.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ../../audisp/audispd-llist.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -D_GNU_SOURCE -I../.. -I../../audisp -I../../common -I../../src -I../../lib  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT ../../audisp/audispd-llist.o -MD -MP -MF $depbase.Tpo -c -o ../../audisp/audispd-llist.o ../../audisp/audispd-llist.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o audisp-queue-test test-queue.o ../../audisp/libqueue.la ../../common/libaucommon.la -lpthread 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o audisp-llist-test test-audispd-llist.o ../../audisp/libdisp.la ../../common/libaucommon.la 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o pconfig-alloc-test pconfig_alloc_test.o  
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o pconfig-alloc-test pconfig_alloc_test.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o audisp-queue-test test-queue.o  ../../audisp/.libs/libqueue.a ../../common/.libs/libaucommon.a -lpthread
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/audisp-llist-test test-audispd-llist.o  ../../audisp/.libs/libdisp.a /home/dev/feedback/uid80384/lib/.libs/libaudit.so -lpthread ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o audisp-dispatch-io-test test-audispd-io.o ../../audisp/audispd-pconfig.o ../../audisp/audispd-llist.o ../../audisp/libqueue.la ../../common/libaucommon.la ../../lib/libaudit.la -lpthread 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/audisp-dispatch-io-test test-audispd-io.o ../../audisp/audispd-pconfig.o ../../audisp/audispd-llist.o  ../../audisp/.libs/libqueue.a ../../common/.libs/libaucommon.a ../../lib/.libs/libaudit.so -lpthread
+make[3]: Leaving directory '/home/dev/feedback/uid80384/audisp/test'
+make  check-TESTS
+make[3]: Entering directory '/home/dev/feedback/uid80384/audisp/test'
+make[4]: Entering directory '/home/dev/feedback/uid80384/audisp/test'
+PASS: pconfig-alloc-test
+PASS: audisp-llist-test
+PASS: audisp-dispatch-io-test
+PASS: audisp-queue-test
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 4
+# PASS:  4
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/home/dev/feedback/uid80384/audisp/test'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/audisp/test'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/audisp/test'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/audisp'
+Making check in auplugin
+make[1]: Entering directory '/home/dev/feedback/uid80384/auplugin'
+Making check in test
+make[2]: Entering directory '/home/dev/feedback/uid80384/auplugin/test'
+make  fgets_test metrics_test fgets_r_test pqueue_test recovery_integration_test
+make[3]: Entering directory '/home/dev/feedback/uid80384/auplugin/test'
+depbase=`echo fgets_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auplugin -I../../lib -I../../auparse -I../../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT fgets_test.o -MD -MP -MF $depbase.Tpo -c -o fgets_test.o fgets_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo metrics_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auplugin -I../../lib -I../../auparse -I../../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT metrics_test.o -MD -MP -MF $depbase.Tpo -c -o metrics_test.o metrics_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo fgets_r_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auplugin -I../../lib -I../../auparse -I../../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT fgets_r_test.o -MD -MP -MF $depbase.Tpo -c -o fgets_r_test.o fgets_r_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo pqueue_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auplugin -I../../lib -I../../auparse -I../../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT pqueue_test.o -MD -MP -MF $depbase.Tpo -c -o pqueue_test.o pqueue_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo recovery_integration_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auplugin -I../../lib -I../../auparse -I../../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT recovery_integration_test.o -MD -MP -MF $depbase.Tpo -c -o recovery_integration_test.o recovery_integration_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ../../auplugin/pqueue.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auplugin -I../../lib -I../../auparse -I../../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT ../../auplugin/pqueue.o -MD -MP -MF $depbase.Tpo -c -o ../../auplugin/pqueue.o ../../auplugin/pqueue.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ../../auplugin/pqueue-migrate.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auplugin -I../../lib -I../../auparse -I../../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT ../../auplugin/pqueue-migrate.o -MD -MP -MF $depbase.Tpo -c -o ../../auplugin/pqueue-migrate.o ../../auplugin/pqueue-migrate.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o metrics_test metrics_test.o ../../auplugin/libauplugin.la 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o recovery_integration_test recovery_integration_test.o ../../auplugin/libauplugin.la ../../common/libpersistentqueue.la 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o fgets_test fgets_test.o ../../auplugin/libauplugin.la 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o fgets_r_test fgets_r_test.o ../../auplugin/libauplugin.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/metrics_test metrics_test.o  ../../auplugin/.libs/libauplugin.so
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o pqueue_test pqueue_test.o ../../auplugin/pqueue.o ../../auplugin/pqueue-migrate.o ../../common/libpersistentqueue.la -lpthread 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/fgets_test fgets_test.o  ../../auplugin/.libs/libauplugin.so
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/recovery_integration_test recovery_integration_test.o  ../../auplugin/.libs/libauplugin.so ../../common/.libs/libpersistentqueue.a
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/fgets_r_test fgets_r_test.o  ../../auplugin/.libs/libauplugin.so
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o pqueue_test pqueue_test.o ../../auplugin/pqueue.o ../../auplugin/pqueue-migrate.o  ../../common/.libs/libpersistentqueue.a -lpthread
+make[3]: Leaving directory '/home/dev/feedback/uid80384/auplugin/test'
+make  check-TESTS
+make[3]: Entering directory '/home/dev/feedback/uid80384/auplugin/test'
+make[4]: Entering directory '/home/dev/feedback/uid80384/auplugin/test'
+PASS: pqueue_test
+PASS: fgets_test
+PASS: metrics_test
+PASS: fgets_r_test
+PASS: recovery_integration_test
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 5
+# PASS:  5
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/home/dev/feedback/uid80384/auplugin/test'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/auplugin/test'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/auplugin/test'
+make[2]: Entering directory '/home/dev/feedback/uid80384/auplugin'
+depbase=`echo auplugin-fgets.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src  -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auplugin-fgets.lo -MD -MP -MF $depbase.Tpo -c -o auplugin-fgets.lo auplugin-fgets.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo auplugin.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src  -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auplugin.lo -MD -MP -MF $depbase.Tpo -c -o auplugin.lo auplugin.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo pqueue.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src  -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT pqueue.lo -MD -MP -MF $depbase.Tpo -c -o pqueue.lo pqueue.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo pqueue-migrate.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src  -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT pqueue-migrate.lo -MD -MP -MF $depbase.Tpo -c -o pqueue-migrate.lo pqueue-migrate.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auplugin-fgets.lo -MD -MP -MF .deps/auplugin-fgets.Tpo -c auplugin-fgets.c  -fPIC -DPIC -o .libs/auplugin-fgets.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT pqueue-migrate.lo -MD -MP -MF .deps/pqueue-migrate.Tpo -c pqueue-migrate.c  -fPIC -DPIC -o .libs/pqueue-migrate.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auplugin.lo -MD -MP -MF .deps/auplugin.Tpo -c auplugin.c  -fPIC -DPIC -o .libs/auplugin.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT pqueue.lo -MD -MP -MF .deps/pqueue.Tpo -c pqueue.c  -fPIC -DPIC -o .libs/pqueue.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT pqueue.lo -MD -MP -MF .deps/pqueue.Tpo -c pqueue.c -o pqueue.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auplugin-fgets.lo -MD -MP -MF .deps/auplugin-fgets.Tpo -c auplugin-fgets.c -o auplugin-fgets.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT pqueue-migrate.lo -MD -MP -MF .deps/pqueue-migrate.Tpo -c pqueue-migrate.c -o pqueue-migrate.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I.. -I../lib -I../common -I../auparse -I../auplugin -I../audisp -I../src -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auplugin.lo -MD -MP -MF .deps/auplugin.Tpo -c auplugin.c -o auplugin.o >/dev/null 2>&1
+/bin/bash ../libtool  --tag=CC   --mode=link gcc -fPIC -DPIC -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -Wl,-z,relro -version-info 1:0  -o libauplugin.la -rpath /usr/local/lib auplugin-fgets.lo auplugin.lo pqueue.lo pqueue-migrate.lo ../audisp/libqueue.la ../auparse/libauparse.la ../common/libpersistentqueue.la -lpthread 
+libtool: link: rm -fr  .libs/libauplugin.a .libs/libauplugin.la .libs/libauplugin.lai .libs/libauplugin.so .libs/libauplugin.so.1 .libs/libauplugin.so.1.0.0
+libtool: link: gcc -shared  -fPIC -DPIC  .libs/auplugin-fgets.o .libs/auplugin.o .libs/pqueue.o .libs/pqueue-migrate.o  -Wl,--whole-archive ../audisp/.libs/libqueue.a ../common/.libs/libpersistentqueue.a -Wl,--no-whole-archive  -Wl,-rpath -Wl,/home/dev/feedback/uid80384/auparse/.libs ../auparse/.libs/libauparse.so -lpthread  -g -O2 -Wl,-z -Wl,relro   -Wl,-soname -Wl,libauplugin.so.1 -o .libs/libauplugin.so.1.0.0
+libtool: link: (cd ".libs" && rm -f "libauplugin.so.1" && ln -s "libauplugin.so.1.0.0" "libauplugin.so.1")
+libtool: link: (cd ".libs" && rm -f "libauplugin.so" && ln -s "libauplugin.so.1.0.0" "libauplugin.so")
+libtool: link: (cd .libs/libauplugin.lax/libqueue.a && ar x "/home/dev/feedback/uid80384/auplugin/../audisp/.libs/libqueue.a")
+libtool: link: (cd .libs/libauplugin.lax/libpersistentqueue.a && ar x "/home/dev/feedback/uid80384/auplugin/../common/.libs/libpersistentqueue.a")
+libtool: link: ar cr .libs/libauplugin.a  auplugin-fgets.o auplugin.o pqueue.o pqueue-migrate.o  .libs/libauplugin.lax/libqueue.a/common.o .libs/libauplugin.lax/libqueue.a/message.o .libs/libauplugin.lax/libqueue.a/queue.o .libs/libauplugin.lax/libqueue.a/strsplit.o  .libs/libauplugin.lax/libpersistentqueue.a/persistent-queue.o 
+libtool: link: ranlib .libs/libauplugin.a
+libtool: link: rm -fr .libs/libauplugin.lax
+libtool: link: ( cd ".libs" && rm -f "libauplugin.la" && ln -s "../libauplugin.la" "libauplugin.la" )
+make[2]: Leaving directory '/home/dev/feedback/uid80384/auplugin'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/auplugin'
+Making check in audisp/plugins
+make[1]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins'
+Making check in af_unix
+make[2]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/af_unix'
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../.. -I../../../lib -I../../../audisp -I../../../common -I../../../auplugin -I../../../auparse  -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT audisp_af_unix-audisp-af_unix.o -MD -MP -MF .deps/audisp_af_unix-audisp-af_unix.Tpo -c -o audisp_af_unix-audisp-af_unix.o `test -f 'audisp-af_unix.c' || echo './'`audisp-af_unix.c
+mv -f .deps/audisp_af_unix-audisp-af_unix.Tpo .deps/audisp_af_unix-audisp-af_unix.Po
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z,relro -Wl,-z,now  -o audisp-af_unix audisp_af_unix-audisp-af_unix.o audisp_af_unix-queue.o  ../../../lib/libaudit.la ../../../auplugin/libauplugin.la ../../../lib/libaudit.la
+libtool: link: gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/audisp-af_unix audisp_af_unix-audisp-af_unix.o audisp_af_unix-queue.o  ../../../auplugin/.libs/libauplugin.so ../../../lib/.libs/libaudit.so
+make  test-af-unix
+make[3]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/af_unix'
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../.. -I../../../lib -I../../../audisp -I../../../common -I../../../auplugin -I../../../auparse  -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT test_af_unix-test-af-unix.o -MD -MP -MF .deps/test_af_unix-test-af-unix.Tpo -c -o test_af_unix-test-af-unix.o `test -f 'test-af-unix.c' || echo './'`test-af-unix.c
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../.. -I../../../lib -I../../../audisp -I../../../common -I../../../auplugin -I../../../auparse  -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT test_af_unix-queue.o -MD -MP -MF .deps/test_af_unix-queue.Tpo -c -o test_af_unix-queue.o `test -f 'queue.c' || echo './'`queue.c
+mv -f .deps/test_af_unix-queue.Tpo .deps/test_af_unix-queue.Po
+mv -f .deps/test_af_unix-test-af-unix.Tpo .deps/test_af_unix-test-af-unix.Po
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -pie -Wl,-z,relro -Wl,-z,now   -o test-af-unix test_af_unix-test-af-unix.o test_af_unix-queue.o  ../../../lib/libaudit.la ../../../auplugin/libauplugin.la ../../../lib/libaudit.la
+libtool: link: gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/test-af-unix test_af_unix-test-af-unix.o test_af_unix-queue.o  ../../../auplugin/.libs/libauplugin.so ../../../lib/.libs/libaudit.so
+make[3]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/af_unix'
+make  check-TESTS
+make[3]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/af_unix'
+make[4]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/af_unix'
+PASS: test-af-unix
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 1
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/af_unix'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/af_unix'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/af_unix'
+Making check in remote
+make[2]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/remote'
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../.. -I../../../lib -I../../../common -I../../../auplugin -I../../../auparse  -fPIE -DPIE -g -D_REENTRANT -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT audisp_remote-audisp-remote.o -MD -MP -MF .deps/audisp_remote-audisp-remote.Tpo -c -o audisp_remote-audisp-remote.o `test -f 'audisp-remote.c' || echo './'`audisp-remote.c
+mv -f .deps/audisp_remote-audisp-remote.Tpo .deps/audisp_remote-audisp-remote.Po
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc -fPIE -DPIE -g -D_REENTRANT -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -pie -Wl,-z,relro -Wl,-z,now  -o audisp-remote audisp_remote-audisp-remote.o audisp_remote-remote-config.o   ../../../lib/libaudit.la ../../../common/libaucommon.la ../../../common/libpersistentqueue.la ../../../auplugin/libauplugin.la  
+libtool: link: gcc -fPIE -DPIE -g -D_REENTRANT -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/audisp-remote audisp_remote-audisp-remote.o audisp_remote-remote-config.o  ../../../lib/.libs/libaudit.so ../../../common/.libs/libaucommon.a ../../../common/.libs/libpersistentqueue.a ../../../auplugin/.libs/libauplugin.so
+make  test-queue test-remote-config 
+make[3]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/remote'
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../.. -I../../../lib -I../../../common -I../../../auplugin -I../../../auparse   -g -O2 -MT test_queue-test-queue.o -MD -MP -MF .deps/test_queue-test-queue.Tpo -c -o test_queue-test-queue.o `test -f 'test-queue.c' || echo './'`test-queue.c
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../.. -I../../../lib -I../../../common -I../../../auplugin -I../../../auparse  -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT test_remote_config-test-remote-config.o -MD -MP -MF .deps/test_remote_config-test-remote-config.Tpo -c -o test_remote_config-test-remote-config.o `test -f 'test-remote-config.c' || echo './'`test-remote-config.c
+mv -f .deps/test_queue-test-queue.Tpo .deps/test_queue-test-queue.Po
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc  -g -O2   -o test-queue test_queue-test-queue.o ../../../common/libpersistentqueue.la 
+mv -f .deps/test_remote_config-test-remote-config.Tpo .deps/test_remote_config-test-remote-config.Po
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o test-remote-config test_remote_config-test-remote-config.o  
+libtool: link: gcc -g -O2 -o test-queue test_queue-test-queue.o  ../../../common/.libs/libpersistentqueue.a
+libtool: link: gcc -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o test-remote-config test_remote_config-test-remote-config.o 
+make[3]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/remote'
+make  check-TESTS
+make[3]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/remote'
+make[4]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/remote'
+PASS: test-remote-config
+PASS: test-queue
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 2
+# PASS:  2
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/remote'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/remote'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/remote'
+Making check in syslog
+make[2]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/syslog'
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../.. -I../../../lib -I../../../common -I../../../auparse -I../../../auplugin  -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT audisp_syslog-audisp-syslog.o -MD -MP -MF .deps/audisp_syslog-audisp-syslog.Tpo -c -o audisp_syslog-audisp-syslog.o `test -f 'audisp-syslog.c' || echo './'`audisp-syslog.c
+mv -f .deps/audisp_syslog-audisp-syslog.Tpo .deps/audisp_syslog-audisp-syslog.Po
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z,relro -Wl,-z,now  -o audisp-syslog audisp_syslog-audisp-syslog.o  ../../../lib/libaudit.la ../../../auparse/libauparse.la ../../../auplugin/libauplugin.la 
+libtool: link: gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/audisp-syslog audisp_syslog-audisp-syslog.o  ../../../lib/.libs/libaudit.so ../../../auparse/.libs/libauparse.so ../../../auplugin/.libs/libauplugin.so
+make  test-syslog
+make[3]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/syslog'
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../.. -I../../../lib -I../../../common -I../../../auparse -I../../../auplugin  -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT test_syslog-test-syslog.o -MD -MP -MF .deps/test_syslog-test-syslog.Tpo -c -o test_syslog-test-syslog.o `test -f 'test-syslog.c' || echo './'`test-syslog.c
+mv -f .deps/test_syslog-test-syslog.Tpo .deps/test_syslog-test-syslog.Po
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -pie -Wl,-z,relro -Wl,-z,now   -o test-syslog test_syslog-test-syslog.o  ../../../lib/libaudit.la ../../../auparse/libauparse.la ../../../auplugin/libauplugin.la 
+libtool: link: gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/test-syslog test_syslog-test-syslog.o  ../../../lib/.libs/libaudit.so ../../../auparse/.libs/libauparse.so ../../../auplugin/.libs/libauplugin.so
+make[3]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/syslog'
+make  check-TESTS
+make[3]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/syslog'
+make[4]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/syslog'
+PASS: test-syslog
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 1
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/syslog'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/syslog'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/syslog'
+Making check in filter
+make[2]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins/filter'
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z,relro -Wl,-z,now  -o audisp-filter audisp_filter-audisp-filter.o  ../../../common/libaucommon.la ../../../auparse/libauparse.la ../../../auplugin/libauplugin.la 
+libtool: link: gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wundef -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/audisp-filter audisp_filter-audisp-filter.o  ../../../common/.libs/libaucommon.a ../../../auparse/.libs/libauparse.so ../../../auplugin/.libs/libauplugin.so
+make[2]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins/filter'
+make[2]: Entering directory '/home/dev/feedback/uid80384/audisp/plugins'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/audisp/plugins'
+Making check in src/libev
+make[1]: Entering directory '/home/dev/feedback/uid80384/src/libev'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/home/dev/feedback/uid80384/src/libev'
+Making check in src
+make[1]: Entering directory '/home/dev/feedback/uid80384/src'
+Making check in test
+make[2]: Entering directory '/home/dev/feedback/uid80384/src/test'
+make  ilist_test slist_test format_event_test auditd_config_alloc_test ausearch_checkpt_test auditd_dispatch_test ilist_alloc_test auditd_config_manager_test auditd_log_test auditd_reconfigure_test lol_alloc_test auditctl_key_test auditctl_list_alloc_test delete_all_alloc_test ausearch_time_test auditctl_rule_file_test \
+  ausearch_options_test.sh ausearch_checkpoint_test.sh ausearch_avc_short_comm_test.sh
+make[3]: Entering directory '/home/dev/feedback/uid80384/src/test'
+depbase=`echo ilist_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT ilist_test.o -MD -MP -MF $depbase.Tpo -c -o ilist_test.o ilist_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo slist_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT slist_test.o -MD -MP -MF $depbase.Tpo -c -o slist_test.o slist_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT format_event_test-format_event_test.o -MD -MP -MF .deps/format_event_test-format_event_test.Tpo -c -o format_event_test-format_event_test.o `test -f 'format_event_test.c' || echo './'`format_event_test.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -fno-strict-aliasing -I../../common -I../../src -g -O2 -MT auditd_config_alloc_test-auditd_config_alloc_test.o -MD -MP -MF .deps/auditd_config_alloc_test-auditd_config_alloc_test.Tpo -c -o auditd_config_alloc_test-auditd_config_alloc_test.o `test -f 'auditd_config_alloc_test.c' || echo './'`auditd_config_alloc_test.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2 -MT ausearch_checkpt_test-ausearch_checkpt_test.o -MD -MP -MF .deps/ausearch_checkpt_test-ausearch_checkpt_test.Tpo -c -o ausearch_checkpt_test-ausearch_checkpt_test.o `test -f 'ausearch_checkpt_test.c' || echo './'`ausearch_checkpt_test.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../audisp -I../../src/libev -g -O2 -MT auditd_dispatch_test-auditd_dispatch_test.o -MD -MP -MF .deps/auditd_dispatch_test-auditd_dispatch_test.Tpo -c -o auditd_dispatch_test-auditd_dispatch_test.o `test -f 'auditd_dispatch_test.c' || echo './'`auditd_dispatch_test.c
+depbase=`echo ilist_alloc_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT ilist_alloc_test.o -MD -MP -MF $depbase.Tpo -c -o ilist_alloc_test.o ilist_alloc_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo auditd_config_manager_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT auditd_config_manager_test.o -MD -MP -MF $depbase.Tpo -c -o auditd_config_manager_test.o auditd_config_manager_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo auditd_log_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT auditd_log_test.o -MD -MP -MF $depbase.Tpo -c -o auditd_log_test.o auditd_log_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../src/libev -g -O2 -MT auditd_reconfigure_test-auditd_reconfigure_test.o -MD -MP -MF .deps/auditd_reconfigure_test-auditd_reconfigure_test.Tpo -c -o auditd_reconfigure_test-auditd_reconfigure_test.o `test -f 'auditd_reconfigure_test.c' || echo './'`auditd_reconfigure_test.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../common -I../../auparse -g -O2 -MT lol_alloc_test-lol_alloc_test.o -MD -MP -MF .deps/lol_alloc_test-lol_alloc_test.Tpo -c -o lol_alloc_test-lol_alloc_test.o `test -f 'lol_alloc_test.c' || echo './'`lol_alloc_test.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2 -MT auditctl_key_test-auditctl_key_test.o -MD -MP -MF .deps/auditctl_key_test-auditctl_key_test.Tpo -c -o auditctl_key_test-auditctl_key_test.o `test -f 'auditctl_key_test.c' || echo './'`auditctl_key_test.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2 -MT auditctl_list_alloc_test-auditctl_list_alloc_test.o -MD -MP -MF .deps/auditctl_list_alloc_test-auditctl_list_alloc_test.Tpo -c -o auditctl_list_alloc_test-auditctl_list_alloc_test.o `test -f 'auditctl_list_alloc_test.c' || echo './'`auditctl_list_alloc_test.c
+depbase=`echo delete_all_alloc_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT delete_all_alloc_test.o -MD -MP -MF $depbase.Tpo -c -o delete_all_alloc_test.o delete_all_alloc_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2 -MT ausearch_time_test-ausearch_time_test.o -MD -MP -MF .deps/ausearch_time_test-ausearch_time_test.Tpo -c -o ausearch_time_test-ausearch_time_test.o `test -f 'ausearch_time_test.c' || echo './'`ausearch_time_test.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -I../../common -g -O2 -MT auditctl_rule_file_test-auditctl_rule_file_test.o -MD -MP -MF .deps/auditctl_rule_file_test-auditctl_rule_file_test.Tpo -c -o auditctl_rule_file_test-auditctl_rule_file_test.o `test -f 'auditctl_rule_file_test.c' || echo './'`auditctl_rule_file_test.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -I../../common -g -O2 -MT ../../src/auditctl_rule_file_test-auditctl-llist.o -MD -MP -MF ../../src/.deps/auditctl_rule_file_test-auditctl-llist.Tpo -c -o ../../src/auditctl_rule_file_test-auditctl-llist.o `test -f '../../src/auditctl-llist.c' || echo './'`../../src/auditctl-llist.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -I../../common -g -O2 -MT ../../src/auditctl_rule_file_test-delete_all.o -MD -MP -MF ../../src/.deps/auditctl_rule_file_test-delete_all.Tpo -c -o ../../src/auditctl_rule_file_test-delete_all.o `test -f '../../src/delete_all.c' || echo './'`../../src/delete_all.c
+mv -f .deps/ausearch_time_test-ausearch_time_test.Tpo .deps/ausearch_time_test-ausearch_time_test.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -I../../common -g -O2 -MT ../../src/auditctl_rule_file_test-auditctl-listing.o -MD -MP -MF ../../src/.deps/auditctl_rule_file_test-auditctl-listing.Tpo -c -o ../../src/auditctl_rule_file_test-auditctl-listing.o `test -f '../../src/auditctl-listing.c' || echo './'`../../src/auditctl-listing.c
+make[3]: Nothing to be done for 'ausearch_options_test.sh'.
+make[3]: Nothing to be done for 'ausearch_checkpoint_test.sh'.
+make[3]: Nothing to be done for 'ausearch_avc_short_comm_test.sh'.
+mv -f .deps/ausearch_checkpt_test-ausearch_checkpt_test.Tpo .deps/ausearch_checkpt_test-ausearch_checkpt_test.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o ilist_test ilist_test.o ../../src/ausearch-int.o 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o slist_test slist_test.o ../../src/ausearch-string.o 
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT ../../src/format_event_test-auditd-children.o -MD -MP -MF ../../src/.deps/format_event_test-auditd-children.Tpo -c -o ../../src/format_event_test-auditd-children.o `test -f '../../src/auditd-children.c' || echo './'`../../src/auditd-children.c
+mv -f ../../src/.deps/auditctl_rule_file_test-auditctl-llist.Tpo ../../src/.deps/auditctl_rule_file_test-auditctl-llist.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT ../../src/format_event_test-auditd-event.o -MD -MP -MF ../../src/.deps/format_event_test-auditd-event.Tpo -c -o ../../src/format_event_test-auditd-event.o `test -f '../../src/auditd-event.c' || echo './'`../../src/auditd-event.c
+mv -f .deps/format_event_test-format_event_test.Tpo .deps/format_event_test-format_event_test.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT ../../src/format_event_test-auditd-log.o -MD -MP -MF ../../src/.deps/format_event_test-auditd-log.Tpo -c -o ../../src/format_event_test-auditd-log.o `test -f '../../src/auditd-log.c' || echo './'`../../src/auditd-log.c
+mv -f .deps/auditd_dispatch_test-auditd_dispatch_test.Tpo .deps/auditd_dispatch_test-auditd_dispatch_test.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT ../../src/format_event_test-auditd-reconfigure.o -MD -MP -MF ../../src/.deps/format_event_test-auditd-reconfigure.Tpo -c -o ../../src/format_event_test-auditd-reconfigure.o `test -f '../../src/auditd-reconfigure.c' || echo './'`../../src/auditd-reconfigure.c
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT ../../src/format_event_test-auditd-config.o -MD -MP -MF ../../src/.deps/format_event_test-auditd-config.Tpo -c -o ../../src/format_event_test-auditd-config.o `test -f '../../src/auditd-config.c' || echo './'`../../src/auditd-config.c
+mv -f ../../src/.deps/format_event_test-auditd-children.Tpo ../../src/.deps/format_event_test-auditd-children.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT ../../src/format_event_test-auditd-sendmail.o -MD -MP -MF ../../src/.deps/format_event_test-auditd-sendmail.Tpo -c -o ../../src/format_event_test-auditd-sendmail.o `test -f '../../src/auditd-sendmail.c' || echo './'`../../src/auditd-sendmail.c
+mv -f ../../src/.deps/auditctl_rule_file_test-auditctl-listing.Tpo ../../src/.deps/auditctl_rule_file_test-auditctl-listing.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT ../../src/format_event_test-auditd-dispatch.o -MD -MP -MF ../../src/.deps/format_event_test-auditd-dispatch.Tpo -c -o ../../src/format_event_test-auditd-dispatch.o `test -f '../../src/auditd-dispatch.c' || echo './'`../../src/auditd-dispatch.c
+mv -f ../../src/.deps/format_event_test-auditd-log.Tpo ../../src/.deps/format_event_test-auditd-log.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2 -MT ../../src/format_event_test-auditd-listen.o -MD -MP -MF ../../src/.deps/format_event_test-auditd-listen.Tpo -c -o ../../src/format_event_test-auditd-listen.o `test -f '../../src/auditd-listen.c' || echo './'`../../src/auditd-listen.c
+mv -f .deps/auditd_reconfigure_test-auditd_reconfigure_test.Tpo .deps/auditd_reconfigure_test-auditd_reconfigure_test.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2 -MT ../../src/ausearch_checkpt_test-ausearch-checkpt.o -MD -MP -MF ../../src/.deps/ausearch_checkpt_test-ausearch-checkpt.Tpo -c -o ../../src/ausearch_checkpt_test-ausearch-checkpt.o `test -f '../../src/ausearch-checkpt.c' || echo './'`../../src/ausearch-checkpt.c
+mv -f ../../src/.deps/format_event_test-auditd-sendmail.Tpo ../../src/.deps/format_event_test-auditd-sendmail.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../audisp -I../../src/libev -g -O2   -o auditd_dispatch_test auditd_dispatch_test-auditd_dispatch_test.o  
+mv -f ../../src/.deps/format_event_test-auditd-dispatch.Tpo ../../src/.deps/format_event_test-auditd-dispatch.Po
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o slist_test slist_test.o ../../src/ausearch-string.o 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o ilist_alloc_test ilist_alloc_test.o  
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o auditd_config_manager_test auditd_config_manager_test.o -lpthread 
+mv -f .deps/auditctl_key_test-auditctl_key_test.Tpo .deps/auditctl_key_test-auditctl_key_test.Po
+depbase=`echo ../../src/auditd-log.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT ../../src/auditd-log.o -MD -MP -MF $depbase.Tpo -c -o ../../src/auditd-log.o ../../src/auditd-log.c &&\
+mv -f $depbase.Tpo $depbase.Po
+mv -f ../../src/.deps/format_event_test-auditd-reconfigure.Tpo ../../src/.deps/format_event_test-auditd-reconfigure.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../src/libev -g -O2   -o auditd_reconfigure_test auditd_reconfigure_test-auditd_reconfigure_test.o  
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2 -MT ../../src/auditctl_key_test-auditctl-llist.o -MD -MP -MF ../../src/.deps/auditctl_key_test-auditctl-llist.Tpo -c -o ../../src/auditctl_key_test-auditctl-llist.o `test -f '../../src/auditctl-llist.c' || echo './'`../../src/auditctl-llist.c
+mv -f .deps/auditctl_rule_file_test-auditctl_rule_file_test.Tpo .deps/auditctl_rule_file_test-auditctl_rule_file_test.Po
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../src  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2 -MT ../../src/auditctl_list_alloc_test-auditctl-llist.o -MD -MP -MF ../../src/.deps/auditctl_list_alloc_test-auditctl-llist.Tpo -c -o ../../src/auditctl_list_alloc_test-auditctl-llist.o `test -f '../../src/auditctl-llist.c' || echo './'`../../src/auditctl-llist.c
+mv -f ../../src/.deps/ausearch_checkpt_test-ausearch-checkpt.Tpo ../../src/.deps/ausearch_checkpt_test-ausearch-checkpt.Po
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -I../../audisp -I../../src/libev -g -O2 -o auditd_dispatch_test auditd_dispatch_test-auditd_dispatch_test.o 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o delete_all_alloc_test delete_all_alloc_test.o  
+mv -f ../../src/.deps/auditctl_key_test-auditctl-llist.Tpo ../../src/.deps/auditctl_key_test-auditctl-llist.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2   -o ausearch_time_test ausearch_time_test-ausearch_time_test.o ../../src/ausearch-time.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -I../../src/libev -g -O2 -o auditd_reconfigure_test auditd_reconfigure_test-auditd_reconfigure_test.o 
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2   -o ausearch_checkpt_test ausearch_checkpt_test-ausearch_checkpt_test.o ../../src/ausearch_checkpt_test-ausearch-checkpt.o  
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o ilist_test ilist_test.o ../../src/ausearch-int.o 
+mv -f ../../src/.deps/format_event_test-auditd-listen.Tpo ../../src/.deps/format_event_test-auditd-listen.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2   -o auditctl_key_test auditctl_key_test-auditctl_key_test.o ../../src/auditctl_key_test-auditctl-llist.o ../../lib/libaudit.la ../../auparse/libauparse.la ../../common/libaucommon.la 
+mv -f ../../src/.deps/auditctl_rule_file_test-delete_all.Tpo ../../src/.deps/auditctl_rule_file_test-delete_all.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2   -o auditd_log_test auditd_log_test.o ../../src/auditd-log.o  
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -I../../common -g -O2   -o auditctl_rule_file_test auditctl_rule_file_test-auditctl_rule_file_test.o ../../src/auditctl_rule_file_test-auditctl-llist.o ../../src/auditctl_rule_file_test-delete_all.o ../../src/auditctl_rule_file_test-auditctl-listing.o ../../lib/libaudit.la ../../auparse/libauparse.la ../../common/libaucommon.la 
+mv -f ../../src/.deps/auditctl_list_alloc_test-auditctl-llist.Tpo ../../src/.deps/auditctl_list_alloc_test-auditctl-llist.Po
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o auditd_config_manager_test auditd_config_manager_test.o  -lpthread
+mv -f .deps/auditctl_list_alloc_test-auditctl_list_alloc_test.Tpo .deps/auditctl_list_alloc_test-auditctl_list_alloc_test.Po
+mv -f .deps/auditd_config_alloc_test-auditd_config_alloc_test.Tpo .deps/auditd_config_alloc_test-auditd_config_alloc_test.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../auparse -g -O2   -o auditctl_list_alloc_test auditctl_list_alloc_test-auditctl_list_alloc_test.o ../../src/auditctl_list_alloc_test-auditctl-llist.o ../../lib/libaudit.la ../../auparse/libauparse.la ../../common/libaucommon.la 
+mv -f ../../src/.deps/format_event_test-auditd-event.Tpo ../../src/.deps/format_event_test-auditd-event.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -fno-strict-aliasing -I../../common -I../../src -g -O2   -o auditd_config_alloc_test auditd_config_alloc_test-auditd_config_alloc_test.o  
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -I../../auparse -g -O2 -o ausearch_time_test ausearch_time_test-ausearch_time_test.o ../../src/ausearch-time.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o delete_all_alloc_test delete_all_alloc_test.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -I../../auparse -g -O2 -o ausearch_checkpt_test ausearch_checkpt_test-ausearch_checkpt_test.o ../../src/ausearch_checkpt_test-ausearch-checkpt.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o ilist_alloc_test ilist_alloc_test.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o auditd_log_test auditd_log_test.o ../../src/auditd-log.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -fno-strict-aliasing -I../../common -I../../src -g -O2 -o auditd_config_alloc_test auditd_config_alloc_test-auditd_config_alloc_test.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -I../../auparse -I../../common -g -O2 -o .libs/auditctl_rule_file_test auditctl_rule_file_test-auditctl_rule_file_test.o ../../src/auditctl_rule_file_test-auditctl-llist.o ../../src/auditctl_rule_file_test-delete_all.o ../../src/auditctl_rule_file_test-auditctl-listing.o  ../../lib/.libs/libaudit.so ../../auparse/.libs/libauparse.so ../../common/.libs/libaucommon.a
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -I../../auparse -g -O2 -o .libs/auditctl_key_test auditctl_key_test-auditctl_key_test.o ../../src/auditctl_key_test-auditctl-llist.o  ../../lib/.libs/libaudit.so ../../auparse/.libs/libauparse.so ../../common/.libs/libaucommon.a
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -I../../auparse -g -O2 -o .libs/auditctl_list_alloc_test auditctl_list_alloc_test-auditctl_list_alloc_test.o ../../src/auditctl_list_alloc_test-auditctl-llist.o  ../../lib/.libs/libaudit.so ../../auparse/.libs/libauparse.so ../../common/.libs/libaucommon.a
+mv -f ../../src/.deps/format_event_test-auditd-config.Tpo ../../src/.deps/format_event_test-auditd-config.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST  -g -O2  -Wl,--wrap=bind -Wl,--wrap=socket -Wl,--wrap=listen -Wl,--wrap=getaddrinfo -Wl,--wrap=freeaddrinfo  -o format_event_test format_event_test-format_event_test.o ../../src/format_event_test-auditd-children.o ../../src/format_event_test-auditd-event.o ../../src/format_event_test-auditd-log.o ../../src/format_event_test-auditd-reconfigure.o ../../src/format_event_test-auditd-config.o ../../src/format_event_test-auditd-sendmail.o ../../src/format_event_test-auditd-dispatch.o ../../src/format_event_test-auditd-listen.o ../../lib/libaudit.la ../../auparse/libauparse.la ../../audisp/libdisp.la ../../src/libev/libev.la ../../common/libaucommon.la -lpthread -lm    
+mv -f .deps/lol_alloc_test-lol_alloc_test.Tpo .deps/lol_alloc_test-lol_alloc_test.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -I../../common -I../../auparse -g -O2   -o lol_alloc_test lol_alloc_test-lol_alloc_test.o  
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -I../../common -I../../auparse -g -O2 -o lol_alloc_test lol_alloc_test-lol_alloc_test.o 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -D_REENTRANT -fno-strict-aliasing -I../../common -I../../auparse -I../../audisp -I../../src/libev -DAUDITD_LISTEN_TEST -g -O2 -Wl,--wrap=bind -Wl,--wrap=socket -Wl,--wrap=listen -Wl,--wrap=getaddrinfo -Wl,--wrap=freeaddrinfo -o .libs/format_event_test format_event_test-format_event_test.o ../../src/format_event_test-auditd-children.o ../../src/format_event_test-auditd-event.o ../../src/format_event_test-auditd-log.o ../../src/format_event_test-auditd-reconfigure.o ../../src/format_event_test-auditd-config.o ../../src/format_event_test-auditd-sendmail.o ../../src/format_event_test-auditd-dispatch.o ../../src/format_event_test-auditd-listen.o  ../../lib/.libs/libaudit.so ../../auparse/.libs/libauparse.so ../../audisp/.libs/libdisp.a /home/dev/feedback/uid80384/lib/.libs/libaudit.so ../../src/libev/.libs/libev.a ../../common/.libs/libaucommon.a -lpthread -lm
+make[3]: Leaving directory '/home/dev/feedback/uid80384/src/test'
+make  check-TESTS
+make[3]: Entering directory '/home/dev/feedback/uid80384/src/test'
+make[4]: Entering directory '/home/dev/feedback/uid80384/src/test'
+PASS: slist_test
+PASS: ilist_test
+PASS: auditd_dispatch_test
+PASS: auditd_config_alloc_test
+PASS: auditd_config_manager_test
+PASS: ilist_alloc_test
+PASS: lol_alloc_test
+PASS: ausearch_time_test
+PASS: auditd_reconfigure_test
+PASS: delete_all_alloc_test
+PASS: ausearch_checkpt_test
+PASS: auditd_log_test
+PASS: auditctl_rule_file_test
+PASS: auditctl_key_test
+PASS: auditctl_list_alloc_test
+PASS: ausearch_avc_short_comm_test.sh
+PASS: format_event_test
+PASS: ausearch_checkpoint_test.sh
+PASS: ausearch_options_test.sh
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 19
+# PASS:  19
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/home/dev/feedback/uid80384/src/test'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/src/test'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/src/test'
+make[2]: Entering directory '/home/dev/feedback/uid80384/src'
+gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../src/libev -I../auparse -I../audisp -I../common  -fPIE -DPIE -g -D_REENTRANT -D_GNU_SOURCE -fno-strict-aliasing -pthread -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -MT auditd-auditd-event.o -MD -MP -MF .deps/auditd-auditd-event.Tpo -c -o auditd-auditd-event.o `test -f 'auditd-event.c' || echo './'`auditd-event.c
+make -C libev
+gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../src/libev -I../auparse -I../audisp -I../common  -fPIE -DPIE -g -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auditctl-auditctl-listing.o -MD -MP -MF .deps/auditctl-auditctl-listing.Tpo -c -o auditctl-auditctl-listing.o `test -f 'auditctl-listing.c' || echo './'`auditctl-listing.c
+depbase=`echo aureport.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../src/libev -I../auparse -I../audisp -I../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT aureport.o -MD -MP -MF $depbase.Tpo -c -o aureport.o aureport.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ausearch-parse.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../src/libev -I../auparse -I../audisp -I../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT ausearch-parse.o -MD -MP -MF $depbase.Tpo -c -o ausearch-parse.o ausearch-parse.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ausearch-lookup.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../src/libev -I../auparse -I../audisp -I../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT ausearch-lookup.o -MD -MP -MF $depbase.Tpo -c -o ausearch-lookup.o ausearch-lookup.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ausearch.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../src/libev -I../auparse -I../audisp -I../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT ausearch.o -MD -MP -MF $depbase.Tpo -c -o ausearch.o ausearch.c &&\
+mv -f $depbase.Tpo $depbase.Po
+depbase=`echo ausearch-report.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I..  -I.. -I../lib -I../src/libev -I../auparse -I../audisp -I../common  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT ausearch-report.o -MD -MP -MF $depbase.Tpo -c -o ausearch-report.o ausearch-report.c &&\
+mv -f $depbase.Tpo $depbase.Po
+make[3]: Entering directory '/home/dev/feedback/uid80384/src/libev'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/dev/feedback/uid80384/src/libev'
+mv -f .deps/auditctl-auditctl-listing.Tpo .deps/auditctl-auditctl-listing.Po
+/bin/bash ../libtool  --tag=CC   --mode=link gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z,relro -Wl,-z,now  -o auditctl auditctl-auditctl.o auditctl-auditctl-llist.o auditctl-delete_all.o auditctl-auditctl-listing.o ../lib/libaudit.la ../auparse/libauparse.la ../common/libaucommon.la 
+mv -f .deps/auditd-auditd-event.Tpo .deps/auditd-auditd-event.Po
+/bin/bash ../libtool  --tag=CC   --mode=link gcc -fPIE -DPIE -g -D_REENTRANT -D_GNU_SOURCE -fno-strict-aliasing -pthread -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable  -g -O2 -pie -Wl,-z,relro -Wl,-z,now  -o auditd auditd-auditd.o auditd-auditd-children.o auditd-auditd-event.o auditd-auditd-log.o auditd-auditd-reconfigure.o auditd-auditd-config.o auditd-auditd-reconfig.o auditd-auditd-sendmail.o auditd-auditd-dispatch.o auditd-auditd-listen.o ../src/libev/libev.la ../audisp/libdisp.la ../lib/libaudit.la ../auparse/libauparse.la -lpthread -lm  ../common/libaucommon.la  
+libtool: link: gcc -fPIE -DPIE -g -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/auditctl auditctl-auditctl.o auditctl-auditctl-llist.o auditctl-delete_all.o auditctl-auditctl-listing.o  ../lib/.libs/libaudit.so ../auparse/.libs/libauparse.so ../common/.libs/libaucommon.a
+libtool: link: gcc -fPIE -DPIE -g -D_REENTRANT -D_GNU_SOURCE -fno-strict-aliasing -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/auditd auditd-auditd.o auditd-auditd-children.o auditd-auditd-event.o auditd-auditd-log.o auditd-auditd-reconfigure.o auditd-auditd-config.o auditd-auditd-reconfig.o auditd-auditd-sendmail.o auditd-auditd-dispatch.o auditd-auditd-listen.o  ../src/libev/.libs/libev.a ../audisp/.libs/libdisp.a /home/dev/feedback/uid80384/lib/.libs/libaudit.so ../lib/.libs/libaudit.so ../auparse/.libs/libauparse.so -lpthread -lm ../common/.libs/libaucommon.a -pthread
+/bin/bash ../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2   -o aureport aureport.o auditd-config.o ausearch-llist.o aureport-options.o ausearch-string.o ausearch-parse.o aureport-scan.o aureport-output.o ausearch-lookup.o ausearch-int.o ausearch-time.o ausearch-nvpair.o ausearch-avc.o ausearch-lol.o ../lib/libaudit.la ../auparse/libauparse.la ../common/libaucommon.la 
+/bin/bash ../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2   -o ausearch ausearch.o auditd-config.o ausearch-llist.o ausearch-options.o ausearch-report.o ausearch-match.o ausearch-string.o ausearch-parse.o ausearch-int.o ausearch-time.o ausearch-nvpair.o ausearch-lookup.o ausearch-avc.o ausearch-lol.o ausearch-checkpt.o ../lib/libaudit.la ../auparse/libauparse.la ../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/aureport aureport.o auditd-config.o ausearch-llist.o aureport-options.o ausearch-string.o ausearch-parse.o aureport-scan.o aureport-output.o ausearch-lookup.o ausearch-int.o ausearch-time.o ausearch-nvpair.o ausearch-avc.o ausearch-lol.o  ../lib/.libs/libaudit.so ../auparse/.libs/libauparse.so ../common/.libs/libaucommon.a
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/ausearch ausearch.o auditd-config.o ausearch-llist.o ausearch-options.o ausearch-report.o ausearch-match.o ausearch-string.o ausearch-parse.o ausearch-int.o ausearch-time.o ausearch-nvpair.o ausearch-lookup.o ausearch-avc.o ausearch-lol.o ausearch-checkpt.o  ../lib/.libs/libaudit.so ../auparse/.libs/libauparse.so ../common/.libs/libaucommon.a
+make[2]: Leaving directory '/home/dev/feedback/uid80384/src'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/src'
+Making check in tools
+make[1]: Entering directory '/home/dev/feedback/uid80384/tools'
+Making check in aulast
+make[2]: Entering directory '/home/dev/feedback/uid80384/tools/aulast'
+Making check in test
+make[3]: Entering directory '/home/dev/feedback/uid80384/tools/aulast/test'
+make  aulast_boot_oom
+make[4]: Entering directory '/home/dev/feedback/uid80384/tools/aulast/test'
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../../tools/aulast -I../../../auparse -I../../../lib  -D_GNU_SOURCE  -g -O2 -MT aulast_boot_oom-aulast_boot_oom.o -MD -MP -MF .deps/aulast_boot_oom-aulast_boot_oom.Tpo -c -o aulast_boot_oom-aulast_boot_oom.o `test -f 'aulast_boot_oom.c' || echo './'`aulast_boot_oom.c
+gcc -DHAVE_CONFIG_H -I. -I../../..  -I../../../tools/aulast -I../../../auparse -I../../../lib  -D_GNU_SOURCE  -g -O2 -MT ../aulast_boot_oom-aulast-llist.o -MD -MP -MF ../.deps/aulast_boot_oom-aulast-llist.Tpo -c -o ../aulast_boot_oom-aulast-llist.o `test -f '../aulast-llist.c' || echo './'`../aulast-llist.c
+mv -f ../.deps/aulast_boot_oom-aulast-llist.Tpo ../.deps/aulast_boot_oom-aulast-llist.Po
+mv -f .deps/aulast_boot_oom-aulast_boot_oom.Tpo .deps/aulast_boot_oom-aulast_boot_oom.Po
+/bin/bash ../../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE  -g -O2   -o aulast_boot_oom aulast_boot_oom-aulast_boot_oom.o ../aulast_boot_oom-aulast-llist.o ../../../auparse/libauparse.la 
+libtool: link: gcc -D_GNU_SOURCE -g -O2 -o .libs/aulast_boot_oom aulast_boot_oom-aulast_boot_oom.o ../aulast_boot_oom-aulast-llist.o  ../../../auparse/.libs/libauparse.so
+make[4]: Leaving directory '/home/dev/feedback/uid80384/tools/aulast/test'
+make  check-TESTS
+make[4]: Entering directory '/home/dev/feedback/uid80384/tools/aulast/test'
+make[5]: Entering directory '/home/dev/feedback/uid80384/tools/aulast/test'
+PASS: aulast_llist_test
+PASS: aulast_filters_test.sh
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 2
+# PASS:  2
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[5]: Leaving directory '/home/dev/feedback/uid80384/tools/aulast/test'
+make[4]: Leaving directory '/home/dev/feedback/uid80384/tools/aulast/test'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/tools/aulast/test'
+make[3]: Entering directory '/home/dev/feedback/uid80384/tools/aulast'
+depbase=`echo aulast.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../lib -I../../auparse  -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT aulast.o -MD -MP -MF $depbase.Tpo -c -o aulast.o aulast.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2   -o aulast aulast.o aulast-llist.o ../../auparse/libauparse.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/aulast aulast.o aulast-llist.o  ../../auparse/.libs/libauparse.so
+make[3]: Leaving directory '/home/dev/feedback/uid80384/tools/aulast'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/tools/aulast'
+Making check in aulastlog
+make[2]: Entering directory '/home/dev/feedback/uid80384/tools/aulastlog'
+depbase=`echo aulastlog.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auparse  -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT aulastlog.o -MD -MP -MF $depbase.Tpo -c -o aulastlog.o aulastlog.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2   -o aulastlog aulastlog.o aulastlog-llist.o ../../auparse/libauparse.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/aulastlog aulastlog.o aulastlog-llist.o  ../../auparse/.libs/libauparse.so
+make  aulastlog_test
+make[3]: Entering directory '/home/dev/feedback/uid80384/tools/aulastlog'
+depbase=`echo aulastlog-test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../.. -I../../auparse  -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT aulastlog-test.o -MD -MP -MF $depbase.Tpo -c -o aulastlog-test.o aulastlog-test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -Wl,--wrap=auparse_get_timestamp -Wl,--wrap=auparse_find_field -Wl,--wrap=auparse_get_field_int  -o aulastlog_test aulastlog.o aulastlog-llist.o aulastlog-test.o ../../auparse/libauparse.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -Wl,--wrap=auparse_get_timestamp -Wl,--wrap=auparse_find_field -Wl,--wrap=auparse_get_field_int -o .libs/aulastlog_test aulastlog.o aulastlog-llist.o aulastlog-test.o  ../../auparse/.libs/libauparse.so
+make[3]: Leaving directory '/home/dev/feedback/uid80384/tools/aulastlog'
+make  check-TESTS
+make[3]: Entering directory '/home/dev/feedback/uid80384/tools/aulastlog'
+make[4]: Entering directory '/home/dev/feedback/uid80384/tools/aulastlog'
+PASS: aulastlog_test.sh
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 1
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/home/dev/feedback/uid80384/tools/aulastlog'
+make[3]: Leaving directory '/home/dev/feedback/uid80384/tools/aulastlog'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/tools/aulastlog'
+Making check in ausyscall
+make[2]: Entering directory '/home/dev/feedback/uid80384/tools/ausyscall'
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2   -o ausyscall ausyscall.o ../../lib/libaudit.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o .libs/ausyscall ausyscall.o  ../../lib/.libs/libaudit.so
+make[2]: Leaving directory '/home/dev/feedback/uid80384/tools/ausyscall'
+make[2]: Entering directory '/home/dev/feedback/uid80384/tools'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/home/dev/feedback/uid80384/tools'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/tools'
+Making check in bindings
+make[1]: Entering directory '/home/dev/feedback/uid80384/bindings'
+Making check in python
+make[2]: Entering directory '/home/dev/feedback/uid80384/bindings/python'
+make[3]: Entering directory '/home/dev/feedback/uid80384/bindings/python'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/home/dev/feedback/uid80384/bindings/python'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/bindings/python'
+Making check in golang
+make[2]: Entering directory '/home/dev/feedback/uid80384/bindings/golang'
+make  test.go
+make[3]: Entering directory '/home/dev/feedback/uid80384/bindings/golang'
+make[3]: Nothing to be done for 'test.go'.
+make[3]: Leaving directory '/home/dev/feedback/uid80384/bindings/golang'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/bindings/golang'
+Making check in swig
+make[2]: Entering directory '/home/dev/feedback/uid80384/bindings/swig'
+Making check in src
+make[3]: Entering directory '/home/dev/feedback/uid80384/bindings/swig/src'
+make[3]: Nothing to be done for 'check'.
+make[3]: Leaving directory '/home/dev/feedback/uid80384/bindings/swig/src'
+make[3]: Entering directory '/home/dev/feedback/uid80384/bindings/swig'
+make[3]: Nothing to be done for 'check-am'.
+make[3]: Leaving directory '/home/dev/feedback/uid80384/bindings/swig'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/bindings/swig'
+make[2]: Entering directory '/home/dev/feedback/uid80384/bindings'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/home/dev/feedback/uid80384/bindings'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/bindings'
+Making check in init.d
+make[1]: Entering directory '/home/dev/feedback/uid80384/init.d'
+sed \
+	-e 's![@]runstatedir[@]!/run!' \
+	-e 's![@]sbindir[@]!/usr/local/sbin!' \
+	-e 's![@]sysconfdir[@]!/usr/local/etc!' \
+	auditd.service.in > auditd.service
+sed \
+	-e 's![@]runstatedir[@]!/run!' \
+	-e 's![@]sbindir[@]!/usr/local/sbin!' \
+	-e 's![@]sysconfdir[@]!/usr/local/etc!' \
+	audit-rules.service.in > audit-rules.service
+make  check-am
+make[2]: Entering directory '/home/dev/feedback/uid80384/init.d'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/home/dev/feedback/uid80384/init.d'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/init.d'
+Making check in m4
+make[1]: Entering directory '/home/dev/feedback/uid80384/m4'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/home/dev/feedback/uid80384/m4'
+Making check in docs
+make[1]: Entering directory '/home/dev/feedback/uid80384/docs'
+ cd .. && /bin/bash /home/dev/feedback/uid80384/missing automake-1.18 --foreign docs/Makefile
+ cd .. && /bin/bash ./config.status docs/Makefile 
+config.status: creating docs/Makefile
+make  check-manpages.sh
+make[2]: Entering directory '/home/dev/feedback/uid80384/docs'
+make[2]: Nothing to be done for 'check-manpages.sh'.
+make[2]: Leaving directory '/home/dev/feedback/uid80384/docs'
+make  check-TESTS
+make[2]: Entering directory '/home/dev/feedback/uid80384/docs'
+make[3]: Entering directory '/home/dev/feedback/uid80384/docs'
+PASS: check-manpages.sh
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 1
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[3]: Leaving directory '/home/dev/feedback/uid80384/docs'
+make[2]: Leaving directory '/home/dev/feedback/uid80384/docs'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/docs'
+Making check in rules
+make[1]: Entering directory '/home/dev/feedback/uid80384/rules'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/home/dev/feedback/uid80384/rules'
+make[1]: Entering directory '/home/dev/feedback/uid80384'
+make[1]: Leaving directory '/home/dev/feedback/uid80384'

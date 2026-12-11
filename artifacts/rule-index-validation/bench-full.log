@@ -1,0 +1,14 @@
+scale rules=5000 events=100000 rounds=3
+legacy_single best_ns=4543282 throughput=22010520.148/s
+legacy_scaled best_ns=12757212044 throughput=7838.703/s
+index_scaled best_ns=15425470 throughput=6482784.641/s
+index_small best_ns=17131483 throughput=5837206.271/s
+GATE rule_scale_retention scaled/small ratio=1.1106 limit=0.80 pass=1
+GATE index_vs_legacy_same_scale throughput_ratio=827.0226 limit=0.80 pass=1
+GATE index_vs_legacy_scaled time_ratio=0.0012 limit=1.25 pass=1
+soak rounds=64 events_per_round=1000 seconds=0
+soak first_avg_ns=161.854 last_avg_ns=147.744 trend_ratio=0.9128 limit=1.10
+soak vm_hwm_kb=53424 memory_limit_kb=262144
+GATE soak_trend ratio=0.9128 limit=1.10 pass=1
+GATE memory_hwm kb=53424 limit=262144 pass=1
+RULE_INDEX_BENCH: RESULT: PASS

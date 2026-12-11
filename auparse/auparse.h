@@ -24,6 +24,7 @@
 #ifndef AUPARSE_HEADER
 #define AUPARSE_HEADER
 
+#include <stdint.h>
 #include "auparse-defs.h"
 
 #ifndef __attr_access
@@ -90,6 +91,49 @@ void ausearch_clear(auparse_state_t *au);
 
 /* Function dealing with setting user space configuration items */
 int auparse_set_eoe_timeout (time_t new_tmo);
+
+/* Bounded, thread-safe index for a collection of search expressions. */
+#define AUDIT_RULE_INDEX_DEFAULT_MAX_RULES 50000U
+#define AUDIT_RULE_INDEX_HARD_MAX_RULES 100000U
+
+typedef struct audit_rule_builder audit_rule_builder_t;
+typedef struct audit_rule_index audit_rule_index_t;
+void audit_rule_builder_free(audit_rule_builder_t *builder);
+void audit_rule_index_destroy(audit_rule_index_t *index);
+
+struct audit_rule_index_stats {
+	uint64_t events;
+	uint64_t matched_events;
+	uint64_t candidate_visits;
+	uint64_t evaluated_rules;
+	uint64_t max_candidates;
+	unsigned int rules;
+	unsigned int indexed_rules;
+	unsigned int wildcard_rules;
+	unsigned int index_entries;
+	unsigned int dimensions;
+	size_t table_bytes;
+};
+
+struct audit_rule_match {
+	int matched;
+	unsigned int rule_id;
+	unsigned int candidates;
+	unsigned int evaluated;
+	uint64_t elapsed_ns;
+};
+
+audit_rule_builder_t *audit_rule_builder_new(unsigned int max_rules)
+	__attribute_malloc__ __attr_dealloc(audit_rule_builder_free, 1);
+int audit_rule_builder_add(audit_rule_builder_t *builder,
+			   const char *expression, char **error);
+audit_rule_index_t *audit_rule_builder_finish(audit_rule_builder_t *builder)
+	__attribute_malloc__ __attr_dealloc(audit_rule_index_destroy, 1);
+int audit_rule_index_match(const audit_rule_index_t *index,
+			   auparse_state_t *au,
+			   struct audit_rule_match *result);
+void audit_rule_index_get_stats(const audit_rule_index_t *index,
+				struct audit_rule_index_stats *stats);
 
 /* Functions that are part of the auparse_normalize interface */
 

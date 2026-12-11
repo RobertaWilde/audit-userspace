@@ -1,0 +1,61 @@
+make: Entering directory '/home/dev/feedback/uid80384/auparse/test'
+depbase=`echo auparse_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../auparse -I../../lib -I../../common -I../../src -I../../  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auparse_test.o -MD -MP -MF $depbase.Tpo -c -o auparse_test.o auparse_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o auparse_test auparse_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o auparse_test auparse_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+depbase=`echo auparselol_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../auparse -I../../lib -I../../common -I../../src -I../../  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auparselol_test.o -MD -MP -MF $depbase.Tpo -c -o auparselol_test.o auparselol_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o auparselol_test auparselol_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o auparselol_test auparselol_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+depbase=`echo lookup_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../auparse -I../../lib -I../../common -I../../src -I../../  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT lookup_test.o -MD -MP -MF $depbase.Tpo -c -o lookup_test.o lookup_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o lookup_test lookup_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o lookup_test lookup_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+depbase=`echo auparse_extra_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../auparse -I../../lib -I../../common -I../../src -I../../  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT auparse_extra_test.o -MD -MP -MF $depbase.Tpo -c -o auparse_extra_test.o auparse_extra_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o auparse_extra_test auparse_extra_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o auparse_extra_test auparse_extra_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+depbase=`echo databuf_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../auparse -I../../lib -I../../common -I../../src -I../../  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT databuf_test.o -MD -MP -MF $depbase.Tpo -c -o databuf_test.o databuf_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o databuf_test databuf_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o databuf_test databuf_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o lru_cache_test lru_cache_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o lru_cache_test lru_cache_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+depbase=`echo uid_name_wrap_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../auparse -I../../lib -I../../common -I../../src -I../../  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT uid_name_wrap_test.o -MD -MP -MF $depbase.Tpo -c -o uid_name_wrap_test.o uid_name_wrap_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static  -o uid_name_wrap_test uid_name_wrap_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -o uid_name_wrap_test uid_name_wrap_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+depbase=`echo append_oom_test.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+gcc -DHAVE_CONFIG_H -I. -I../..  -I../../auparse -I../../lib -I../../common -I../../src -I../../  -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -MT append_oom_test.o -MD -MP -MF $depbase.Tpo -c -o append_oom_test.o append_oom_test.c &&\
+mv -f $depbase.Tpo $depbase.Po
+/bin/bash ../../libtool  --tag=CC   --mode=link gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -static -Wl,--wrap=malloc  -o append_oom_test append_oom_test.o ../../auparse/libauparse.la ../../lib/libaudit.la ../../common/libaucommon.la 
+libtool: link: gcc -D_GNU_SOURCE -Wno-pointer-sign -Wno-format-truncation -Wno-unused-but-set-variable -g -O2 -Wl,--wrap=malloc -o append_oom_test append_oom_test.o  ../../auparse/.libs/libauparse.a /home/dev/feedback/uid80384/lib/.libs/libaudit.a -lpthread ../../lib/.libs/libaudit.a ../../common/.libs/libaucommon.a
+make  run_auparse_tests.sh run_auparselol_test.sh
+make[1]: Entering directory '/home/dev/feedback/uid80384/auparse/test'
+make[1]: 'run_auparse_tests.sh' is up to date.
+make[1]: 'run_auparselol_test.sh' is up to date.
+make[1]: Leaving directory '/home/dev/feedback/uid80384/auparse/test'
+make  check-TESTS
+make[1]: Entering directory '/home/dev/feedback/uid80384/auparse/test'
+make[2]: Entering directory '/home/dev/feedback/uid80384/auparse/test'
+PASS: rule_index_test
+============================================================================
+Testsuite summary for audit 4.2.3
+============================================================================
+# TOTAL: 1
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[2]: Leaving directory '/home/dev/feedback/uid80384/auparse/test'
+make[1]: Leaving directory '/home/dev/feedback/uid80384/auparse/test'
+make: Leaving directory '/home/dev/feedback/uid80384/auparse/test'

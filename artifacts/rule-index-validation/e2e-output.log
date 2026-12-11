@@ -1,0 +1,2000 @@
+type=SYSCALL msg=audit(1700000000.000:1000): arch=c000003e syscall=2 success=yes exit=0 pid=1000 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000000.000:1000):
+type=SYSCALL msg=audit(1700000001.000:1001): arch=c000003e syscall=2 success=yes exit=0 pid=1001 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000001.000:1001):
+type=SYSCALL msg=audit(1700000002.000:1002): arch=c000003e syscall=2 success=yes exit=0 pid=1002 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000002.000:1002):
+type=SYSCALL msg=audit(1700000003.000:1003): arch=c000003e syscall=2 success=yes exit=0 pid=1003 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000003.000:1003):
+type=SYSCALL msg=audit(1700000004.000:1004): arch=c000003e syscall=2 success=yes exit=0 pid=1004 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000004.000:1004):
+type=SYSCALL msg=audit(1700000005.000:1005): arch=c000003e syscall=2 success=yes exit=0 pid=1005 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000005.000:1005):
+type=SYSCALL msg=audit(1700000006.000:1006): arch=c000003e syscall=2 success=yes exit=0 pid=1006 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000006.000:1006):
+type=SYSCALL msg=audit(1700000007.000:1007): arch=c000003e syscall=2 success=yes exit=0 pid=1007 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000007.000:1007):
+type=SYSCALL msg=audit(1700000008.000:1008): arch=c000003e syscall=2 success=yes exit=0 pid=1008 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000008.000:1008):
+type=SYSCALL msg=audit(1700000009.000:1009): arch=c000003e syscall=2 success=yes exit=0 pid=1009 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000009.000:1009):
+type=SYSCALL msg=audit(1700000010.000:1010): arch=c000003e syscall=2 success=yes exit=0 pid=1010 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000010.000:1010):
+type=SYSCALL msg=audit(1700000011.000:1011): arch=c000003e syscall=2 success=yes exit=0 pid=1011 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000011.000:1011):
+type=SYSCALL msg=audit(1700000012.000:1012): arch=c000003e syscall=2 success=yes exit=0 pid=1012 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000012.000:1012):
+type=SYSCALL msg=audit(1700000013.000:1013): arch=c000003e syscall=2 success=yes exit=0 pid=1013 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000013.000:1013):
+type=SYSCALL msg=audit(1700000014.000:1014): arch=c000003e syscall=2 success=yes exit=0 pid=1014 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000014.000:1014):
+type=SYSCALL msg=audit(1700000015.000:1015): arch=c000003e syscall=2 success=yes exit=0 pid=1015 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000015.000:1015):
+type=SYSCALL msg=audit(1700000016.000:1016): arch=c000003e syscall=2 success=yes exit=0 pid=1016 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000016.000:1016):
+type=SYSCALL msg=audit(1700000017.000:1017): arch=c000003e syscall=2 success=yes exit=0 pid=1017 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000017.000:1017):
+type=SYSCALL msg=audit(1700000018.000:1018): arch=c000003e syscall=2 success=yes exit=0 pid=1018 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000018.000:1018):
+type=SYSCALL msg=audit(1700000019.000:1019): arch=c000003e syscall=2 success=yes exit=0 pid=1019 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000019.000:1019):
+type=SYSCALL msg=audit(1700000020.000:1020): arch=c000003e syscall=2 success=yes exit=0 pid=1020 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000020.000:1020):
+type=SYSCALL msg=audit(1700000021.000:1021): arch=c000003e syscall=2 success=yes exit=0 pid=1021 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000021.000:1021):
+type=SYSCALL msg=audit(1700000022.000:1022): arch=c000003e syscall=2 success=yes exit=0 pid=1022 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000022.000:1022):
+type=SYSCALL msg=audit(1700000023.000:1023): arch=c000003e syscall=2 success=yes exit=0 pid=1023 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000023.000:1023):
+type=SYSCALL msg=audit(1700000024.000:1024): arch=c000003e syscall=2 success=yes exit=0 pid=1024 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000024.000:1024):
+type=SYSCALL msg=audit(1700000025.000:1025): arch=c000003e syscall=2 success=yes exit=0 pid=1025 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000025.000:1025):
+type=SYSCALL msg=audit(1700000026.000:1026): arch=c000003e syscall=2 success=yes exit=0 pid=1026 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000026.000:1026):
+type=SYSCALL msg=audit(1700000027.000:1027): arch=c000003e syscall=2 success=yes exit=0 pid=1027 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000027.000:1027):
+type=SYSCALL msg=audit(1700000028.000:1028): arch=c000003e syscall=2 success=yes exit=0 pid=1028 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000028.000:1028):
+type=SYSCALL msg=audit(1700000029.000:1029): arch=c000003e syscall=2 success=yes exit=0 pid=1029 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000029.000:1029):
+type=SYSCALL msg=audit(1700000030.000:1030): arch=c000003e syscall=2 success=yes exit=0 pid=1030 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000030.000:1030):
+type=SYSCALL msg=audit(1700000031.000:1031): arch=c000003e syscall=2 success=yes exit=0 pid=1031 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000031.000:1031):
+type=SYSCALL msg=audit(1700000032.000:1032): arch=c000003e syscall=2 success=yes exit=0 pid=1032 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000032.000:1032):
+type=SYSCALL msg=audit(1700000033.000:1033): arch=c000003e syscall=2 success=yes exit=0 pid=1033 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000033.000:1033):
+type=SYSCALL msg=audit(1700000034.000:1034): arch=c000003e syscall=2 success=yes exit=0 pid=1034 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000034.000:1034):
+type=SYSCALL msg=audit(1700000035.000:1035): arch=c000003e syscall=2 success=yes exit=0 pid=1035 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000035.000:1035):
+type=SYSCALL msg=audit(1700000036.000:1036): arch=c000003e syscall=2 success=yes exit=0 pid=1036 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000036.000:1036):
+type=SYSCALL msg=audit(1700000037.000:1037): arch=c000003e syscall=2 success=yes exit=0 pid=1037 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000037.000:1037):
+type=SYSCALL msg=audit(1700000038.000:1038): arch=c000003e syscall=2 success=yes exit=0 pid=1038 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000038.000:1038):
+type=SYSCALL msg=audit(1700000039.000:1039): arch=c000003e syscall=2 success=yes exit=0 pid=1039 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000039.000:1039):
+type=SYSCALL msg=audit(1700000040.000:1040): arch=c000003e syscall=2 success=yes exit=0 pid=1040 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000040.000:1040):
+type=SYSCALL msg=audit(1700000041.000:1041): arch=c000003e syscall=2 success=yes exit=0 pid=1041 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000041.000:1041):
+type=SYSCALL msg=audit(1700000042.000:1042): arch=c000003e syscall=2 success=yes exit=0 pid=1042 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000042.000:1042):
+type=SYSCALL msg=audit(1700000043.000:1043): arch=c000003e syscall=2 success=yes exit=0 pid=1043 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000043.000:1043):
+type=SYSCALL msg=audit(1700000044.000:1044): arch=c000003e syscall=2 success=yes exit=0 pid=1044 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000044.000:1044):
+type=SYSCALL msg=audit(1700000045.000:1045): arch=c000003e syscall=2 success=yes exit=0 pid=1045 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000045.000:1045):
+type=SYSCALL msg=audit(1700000046.000:1046): arch=c000003e syscall=2 success=yes exit=0 pid=1046 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000046.000:1046):
+type=SYSCALL msg=audit(1700000047.000:1047): arch=c000003e syscall=2 success=yes exit=0 pid=1047 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000047.000:1047):
+type=SYSCALL msg=audit(1700000048.000:1048): arch=c000003e syscall=2 success=yes exit=0 pid=1048 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000048.000:1048):
+type=SYSCALL msg=audit(1700000049.000:1049): arch=c000003e syscall=2 success=yes exit=0 pid=1049 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000049.000:1049):
+type=SYSCALL msg=audit(1700000050.000:1050): arch=c000003e syscall=2 success=yes exit=0 pid=1050 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000050.000:1050):
+type=SYSCALL msg=audit(1700000051.000:1051): arch=c000003e syscall=2 success=yes exit=0 pid=1051 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000051.000:1051):
+type=SYSCALL msg=audit(1700000052.000:1052): arch=c000003e syscall=2 success=yes exit=0 pid=1052 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000052.000:1052):
+type=SYSCALL msg=audit(1700000053.000:1053): arch=c000003e syscall=2 success=yes exit=0 pid=1053 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000053.000:1053):
+type=SYSCALL msg=audit(1700000054.000:1054): arch=c000003e syscall=2 success=yes exit=0 pid=1054 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000054.000:1054):
+type=SYSCALL msg=audit(1700000055.000:1055): arch=c000003e syscall=2 success=yes exit=0 pid=1055 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000055.000:1055):
+type=SYSCALL msg=audit(1700000056.000:1056): arch=c000003e syscall=2 success=yes exit=0 pid=1056 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000056.000:1056):
+type=SYSCALL msg=audit(1700000057.000:1057): arch=c000003e syscall=2 success=yes exit=0 pid=1057 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000057.000:1057):
+type=SYSCALL msg=audit(1700000058.000:1058): arch=c000003e syscall=2 success=yes exit=0 pid=1058 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000058.000:1058):
+type=SYSCALL msg=audit(1700000059.000:1059): arch=c000003e syscall=2 success=yes exit=0 pid=1059 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000059.000:1059):
+type=SYSCALL msg=audit(1700000060.000:1060): arch=c000003e syscall=2 success=yes exit=0 pid=1060 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000060.000:1060):
+type=SYSCALL msg=audit(1700000061.000:1061): arch=c000003e syscall=2 success=yes exit=0 pid=1061 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000061.000:1061):
+type=SYSCALL msg=audit(1700000062.000:1062): arch=c000003e syscall=2 success=yes exit=0 pid=1062 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000062.000:1062):
+type=SYSCALL msg=audit(1700000063.000:1063): arch=c000003e syscall=2 success=yes exit=0 pid=1063 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000063.000:1063):
+type=SYSCALL msg=audit(1700000064.000:1064): arch=c000003e syscall=2 success=yes exit=0 pid=1064 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000064.000:1064):
+type=SYSCALL msg=audit(1700000065.000:1065): arch=c000003e syscall=2 success=yes exit=0 pid=1065 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000065.000:1065):
+type=SYSCALL msg=audit(1700000066.000:1066): arch=c000003e syscall=2 success=yes exit=0 pid=1066 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000066.000:1066):
+type=SYSCALL msg=audit(1700000067.000:1067): arch=c000003e syscall=2 success=yes exit=0 pid=1067 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000067.000:1067):
+type=SYSCALL msg=audit(1700000068.000:1068): arch=c000003e syscall=2 success=yes exit=0 pid=1068 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000068.000:1068):
+type=SYSCALL msg=audit(1700000069.000:1069): arch=c000003e syscall=2 success=yes exit=0 pid=1069 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000069.000:1069):
+type=SYSCALL msg=audit(1700000070.000:1070): arch=c000003e syscall=2 success=yes exit=0 pid=1070 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000070.000:1070):
+type=SYSCALL msg=audit(1700000071.000:1071): arch=c000003e syscall=2 success=yes exit=0 pid=1071 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000071.000:1071):
+type=SYSCALL msg=audit(1700000072.000:1072): arch=c000003e syscall=2 success=yes exit=0 pid=1072 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000072.000:1072):
+type=SYSCALL msg=audit(1700000073.000:1073): arch=c000003e syscall=2 success=yes exit=0 pid=1073 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000073.000:1073):
+type=SYSCALL msg=audit(1700000074.000:1074): arch=c000003e syscall=2 success=yes exit=0 pid=1074 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000074.000:1074):
+type=SYSCALL msg=audit(1700000075.000:1075): arch=c000003e syscall=2 success=yes exit=0 pid=1075 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000075.000:1075):
+type=SYSCALL msg=audit(1700000076.000:1076): arch=c000003e syscall=2 success=yes exit=0 pid=1076 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000076.000:1076):
+type=SYSCALL msg=audit(1700000077.000:1077): arch=c000003e syscall=2 success=yes exit=0 pid=1077 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000077.000:1077):
+type=SYSCALL msg=audit(1700000078.000:1078): arch=c000003e syscall=2 success=yes exit=0 pid=1078 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000078.000:1078):
+type=SYSCALL msg=audit(1700000079.000:1079): arch=c000003e syscall=2 success=yes exit=0 pid=1079 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000079.000:1079):
+type=SYSCALL msg=audit(1700000080.000:1080): arch=c000003e syscall=2 success=yes exit=0 pid=1080 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000080.000:1080):
+type=SYSCALL msg=audit(1700000081.000:1081): arch=c000003e syscall=2 success=yes exit=0 pid=1081 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000081.000:1081):
+type=SYSCALL msg=audit(1700000082.000:1082): arch=c000003e syscall=2 success=yes exit=0 pid=1082 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000082.000:1082):
+type=SYSCALL msg=audit(1700000083.000:1083): arch=c000003e syscall=2 success=yes exit=0 pid=1083 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000083.000:1083):
+type=SYSCALL msg=audit(1700000084.000:1084): arch=c000003e syscall=2 success=yes exit=0 pid=1084 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000084.000:1084):
+type=SYSCALL msg=audit(1700000085.000:1085): arch=c000003e syscall=2 success=yes exit=0 pid=1085 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000085.000:1085):
+type=SYSCALL msg=audit(1700000086.000:1086): arch=c000003e syscall=2 success=yes exit=0 pid=1086 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000086.000:1086):
+type=SYSCALL msg=audit(1700000087.000:1087): arch=c000003e syscall=2 success=yes exit=0 pid=1087 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000087.000:1087):
+type=SYSCALL msg=audit(1700000088.000:1088): arch=c000003e syscall=2 success=yes exit=0 pid=1088 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000088.000:1088):
+type=SYSCALL msg=audit(1700000089.000:1089): arch=c000003e syscall=2 success=yes exit=0 pid=1089 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000089.000:1089):
+type=SYSCALL msg=audit(1700000090.000:1090): arch=c000003e syscall=2 success=yes exit=0 pid=1090 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000090.000:1090):
+type=SYSCALL msg=audit(1700000091.000:1091): arch=c000003e syscall=2 success=yes exit=0 pid=1091 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000091.000:1091):
+type=SYSCALL msg=audit(1700000092.000:1092): arch=c000003e syscall=2 success=yes exit=0 pid=1092 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000092.000:1092):
+type=SYSCALL msg=audit(1700000093.000:1093): arch=c000003e syscall=2 success=yes exit=0 pid=1093 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000093.000:1093):
+type=SYSCALL msg=audit(1700000094.000:1094): arch=c000003e syscall=2 success=yes exit=0 pid=1094 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000094.000:1094):
+type=SYSCALL msg=audit(1700000095.000:1095): arch=c000003e syscall=2 success=yes exit=0 pid=1095 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000095.000:1095):
+type=SYSCALL msg=audit(1700000096.000:1096): arch=c000003e syscall=2 success=yes exit=0 pid=1096 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000096.000:1096):
+type=SYSCALL msg=audit(1700000097.000:1097): arch=c000003e syscall=2 success=yes exit=0 pid=1097 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000097.000:1097):
+type=SYSCALL msg=audit(1700000098.000:1098): arch=c000003e syscall=2 success=yes exit=0 pid=1098 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000098.000:1098):
+type=SYSCALL msg=audit(1700000099.000:1099): arch=c000003e syscall=2 success=yes exit=0 pid=1099 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000099.000:1099):
+type=SYSCALL msg=audit(1700000100.000:1100): arch=c000003e syscall=2 success=yes exit=0 pid=1100 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000100.000:1100):
+type=SYSCALL msg=audit(1700000101.000:1101): arch=c000003e syscall=2 success=yes exit=0 pid=1101 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000101.000:1101):
+type=SYSCALL msg=audit(1700000102.000:1102): arch=c000003e syscall=2 success=yes exit=0 pid=1102 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000102.000:1102):
+type=SYSCALL msg=audit(1700000103.000:1103): arch=c000003e syscall=2 success=yes exit=0 pid=1103 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000103.000:1103):
+type=SYSCALL msg=audit(1700000104.000:1104): arch=c000003e syscall=2 success=yes exit=0 pid=1104 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000104.000:1104):
+type=SYSCALL msg=audit(1700000105.000:1105): arch=c000003e syscall=2 success=yes exit=0 pid=1105 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000105.000:1105):
+type=SYSCALL msg=audit(1700000106.000:1106): arch=c000003e syscall=2 success=yes exit=0 pid=1106 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000106.000:1106):
+type=SYSCALL msg=audit(1700000107.000:1107): arch=c000003e syscall=2 success=yes exit=0 pid=1107 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000107.000:1107):
+type=SYSCALL msg=audit(1700000108.000:1108): arch=c000003e syscall=2 success=yes exit=0 pid=1108 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000108.000:1108):
+type=SYSCALL msg=audit(1700000109.000:1109): arch=c000003e syscall=2 success=yes exit=0 pid=1109 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000109.000:1109):
+type=SYSCALL msg=audit(1700000110.000:1110): arch=c000003e syscall=2 success=yes exit=0 pid=1110 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000110.000:1110):
+type=SYSCALL msg=audit(1700000111.000:1111): arch=c000003e syscall=2 success=yes exit=0 pid=1111 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000111.000:1111):
+type=SYSCALL msg=audit(1700000112.000:1112): arch=c000003e syscall=2 success=yes exit=0 pid=1112 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000112.000:1112):
+type=SYSCALL msg=audit(1700000113.000:1113): arch=c000003e syscall=2 success=yes exit=0 pid=1113 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000113.000:1113):
+type=SYSCALL msg=audit(1700000114.000:1114): arch=c000003e syscall=2 success=yes exit=0 pid=1114 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000114.000:1114):
+type=SYSCALL msg=audit(1700000115.000:1115): arch=c000003e syscall=2 success=yes exit=0 pid=1115 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000115.000:1115):
+type=SYSCALL msg=audit(1700000116.000:1116): arch=c000003e syscall=2 success=yes exit=0 pid=1116 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000116.000:1116):
+type=SYSCALL msg=audit(1700000117.000:1117): arch=c000003e syscall=2 success=yes exit=0 pid=1117 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000117.000:1117):
+type=SYSCALL msg=audit(1700000118.000:1118): arch=c000003e syscall=2 success=yes exit=0 pid=1118 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000118.000:1118):
+type=SYSCALL msg=audit(1700000119.000:1119): arch=c000003e syscall=2 success=yes exit=0 pid=1119 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000119.000:1119):
+type=SYSCALL msg=audit(1700000120.000:1120): arch=c000003e syscall=2 success=yes exit=0 pid=1120 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000120.000:1120):
+type=SYSCALL msg=audit(1700000121.000:1121): arch=c000003e syscall=2 success=yes exit=0 pid=1121 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000121.000:1121):
+type=SYSCALL msg=audit(1700000122.000:1122): arch=c000003e syscall=2 success=yes exit=0 pid=1122 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000122.000:1122):
+type=SYSCALL msg=audit(1700000123.000:1123): arch=c000003e syscall=2 success=yes exit=0 pid=1123 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000123.000:1123):
+type=SYSCALL msg=audit(1700000124.000:1124): arch=c000003e syscall=2 success=yes exit=0 pid=1124 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000124.000:1124):
+type=SYSCALL msg=audit(1700000125.000:1125): arch=c000003e syscall=2 success=yes exit=0 pid=1125 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000125.000:1125):
+type=SYSCALL msg=audit(1700000126.000:1126): arch=c000003e syscall=2 success=yes exit=0 pid=1126 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000126.000:1126):
+type=SYSCALL msg=audit(1700000127.000:1127): arch=c000003e syscall=2 success=yes exit=0 pid=1127 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000127.000:1127):
+type=SYSCALL msg=audit(1700000128.000:1128): arch=c000003e syscall=2 success=yes exit=0 pid=1128 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000128.000:1128):
+type=SYSCALL msg=audit(1700000129.000:1129): arch=c000003e syscall=2 success=yes exit=0 pid=1129 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000129.000:1129):
+type=SYSCALL msg=audit(1700000130.000:1130): arch=c000003e syscall=2 success=yes exit=0 pid=1130 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000130.000:1130):
+type=SYSCALL msg=audit(1700000131.000:1131): arch=c000003e syscall=2 success=yes exit=0 pid=1131 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000131.000:1131):
+type=SYSCALL msg=audit(1700000132.000:1132): arch=c000003e syscall=2 success=yes exit=0 pid=1132 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000132.000:1132):
+type=SYSCALL msg=audit(1700000133.000:1133): arch=c000003e syscall=2 success=yes exit=0 pid=1133 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000133.000:1133):
+type=SYSCALL msg=audit(1700000134.000:1134): arch=c000003e syscall=2 success=yes exit=0 pid=1134 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000134.000:1134):
+type=SYSCALL msg=audit(1700000135.000:1135): arch=c000003e syscall=2 success=yes exit=0 pid=1135 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000135.000:1135):
+type=SYSCALL msg=audit(1700000136.000:1136): arch=c000003e syscall=2 success=yes exit=0 pid=1136 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000136.000:1136):
+type=SYSCALL msg=audit(1700000137.000:1137): arch=c000003e syscall=2 success=yes exit=0 pid=1137 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000137.000:1137):
+type=SYSCALL msg=audit(1700000138.000:1138): arch=c000003e syscall=2 success=yes exit=0 pid=1138 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000138.000:1138):
+type=SYSCALL msg=audit(1700000139.000:1139): arch=c000003e syscall=2 success=yes exit=0 pid=1139 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000139.000:1139):
+type=SYSCALL msg=audit(1700000140.000:1140): arch=c000003e syscall=2 success=yes exit=0 pid=1140 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000140.000:1140):
+type=SYSCALL msg=audit(1700000141.000:1141): arch=c000003e syscall=2 success=yes exit=0 pid=1141 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000141.000:1141):
+type=SYSCALL msg=audit(1700000142.000:1142): arch=c000003e syscall=2 success=yes exit=0 pid=1142 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000142.000:1142):
+type=SYSCALL msg=audit(1700000143.000:1143): arch=c000003e syscall=2 success=yes exit=0 pid=1143 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000143.000:1143):
+type=SYSCALL msg=audit(1700000144.000:1144): arch=c000003e syscall=2 success=yes exit=0 pid=1144 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000144.000:1144):
+type=SYSCALL msg=audit(1700000145.000:1145): arch=c000003e syscall=2 success=yes exit=0 pid=1145 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000145.000:1145):
+type=SYSCALL msg=audit(1700000146.000:1146): arch=c000003e syscall=2 success=yes exit=0 pid=1146 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000146.000:1146):
+type=SYSCALL msg=audit(1700000147.000:1147): arch=c000003e syscall=2 success=yes exit=0 pid=1147 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000147.000:1147):
+type=SYSCALL msg=audit(1700000148.000:1148): arch=c000003e syscall=2 success=yes exit=0 pid=1148 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000148.000:1148):
+type=SYSCALL msg=audit(1700000149.000:1149): arch=c000003e syscall=2 success=yes exit=0 pid=1149 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000149.000:1149):
+type=SYSCALL msg=audit(1700000150.000:1150): arch=c000003e syscall=2 success=yes exit=0 pid=1150 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000150.000:1150):
+type=SYSCALL msg=audit(1700000151.000:1151): arch=c000003e syscall=2 success=yes exit=0 pid=1151 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000151.000:1151):
+type=SYSCALL msg=audit(1700000152.000:1152): arch=c000003e syscall=2 success=yes exit=0 pid=1152 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000152.000:1152):
+type=SYSCALL msg=audit(1700000153.000:1153): arch=c000003e syscall=2 success=yes exit=0 pid=1153 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000153.000:1153):
+type=SYSCALL msg=audit(1700000154.000:1154): arch=c000003e syscall=2 success=yes exit=0 pid=1154 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000154.000:1154):
+type=SYSCALL msg=audit(1700000155.000:1155): arch=c000003e syscall=2 success=yes exit=0 pid=1155 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000155.000:1155):
+type=SYSCALL msg=audit(1700000156.000:1156): arch=c000003e syscall=2 success=yes exit=0 pid=1156 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000156.000:1156):
+type=SYSCALL msg=audit(1700000157.000:1157): arch=c000003e syscall=2 success=yes exit=0 pid=1157 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000157.000:1157):
+type=SYSCALL msg=audit(1700000158.000:1158): arch=c000003e syscall=2 success=yes exit=0 pid=1158 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000158.000:1158):
+type=SYSCALL msg=audit(1700000159.000:1159): arch=c000003e syscall=2 success=yes exit=0 pid=1159 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000159.000:1159):
+type=SYSCALL msg=audit(1700000160.000:1160): arch=c000003e syscall=2 success=yes exit=0 pid=1160 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000160.000:1160):
+type=SYSCALL msg=audit(1700000161.000:1161): arch=c000003e syscall=2 success=yes exit=0 pid=1161 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000161.000:1161):
+type=SYSCALL msg=audit(1700000162.000:1162): arch=c000003e syscall=2 success=yes exit=0 pid=1162 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000162.000:1162):
+type=SYSCALL msg=audit(1700000163.000:1163): arch=c000003e syscall=2 success=yes exit=0 pid=1163 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000163.000:1163):
+type=SYSCALL msg=audit(1700000164.000:1164): arch=c000003e syscall=2 success=yes exit=0 pid=1164 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000164.000:1164):
+type=SYSCALL msg=audit(1700000165.000:1165): arch=c000003e syscall=2 success=yes exit=0 pid=1165 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000165.000:1165):
+type=SYSCALL msg=audit(1700000166.000:1166): arch=c000003e syscall=2 success=yes exit=0 pid=1166 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000166.000:1166):
+type=SYSCALL msg=audit(1700000167.000:1167): arch=c000003e syscall=2 success=yes exit=0 pid=1167 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000167.000:1167):
+type=SYSCALL msg=audit(1700000168.000:1168): arch=c000003e syscall=2 success=yes exit=0 pid=1168 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000168.000:1168):
+type=SYSCALL msg=audit(1700000169.000:1169): arch=c000003e syscall=2 success=yes exit=0 pid=1169 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000169.000:1169):
+type=SYSCALL msg=audit(1700000170.000:1170): arch=c000003e syscall=2 success=yes exit=0 pid=1170 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000170.000:1170):
+type=SYSCALL msg=audit(1700000171.000:1171): arch=c000003e syscall=2 success=yes exit=0 pid=1171 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000171.000:1171):
+type=SYSCALL msg=audit(1700000172.000:1172): arch=c000003e syscall=2 success=yes exit=0 pid=1172 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000172.000:1172):
+type=SYSCALL msg=audit(1700000173.000:1173): arch=c000003e syscall=2 success=yes exit=0 pid=1173 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000173.000:1173):
+type=SYSCALL msg=audit(1700000174.000:1174): arch=c000003e syscall=2 success=yes exit=0 pid=1174 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000174.000:1174):
+type=SYSCALL msg=audit(1700000175.000:1175): arch=c000003e syscall=2 success=yes exit=0 pid=1175 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000175.000:1175):
+type=SYSCALL msg=audit(1700000176.000:1176): arch=c000003e syscall=2 success=yes exit=0 pid=1176 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000176.000:1176):
+type=SYSCALL msg=audit(1700000177.000:1177): arch=c000003e syscall=2 success=yes exit=0 pid=1177 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000177.000:1177):
+type=SYSCALL msg=audit(1700000178.000:1178): arch=c000003e syscall=2 success=yes exit=0 pid=1178 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000178.000:1178):
+type=SYSCALL msg=audit(1700000179.000:1179): arch=c000003e syscall=2 success=yes exit=0 pid=1179 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000179.000:1179):
+type=SYSCALL msg=audit(1700000180.000:1180): arch=c000003e syscall=2 success=yes exit=0 pid=1180 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000180.000:1180):
+type=SYSCALL msg=audit(1700000181.000:1181): arch=c000003e syscall=2 success=yes exit=0 pid=1181 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000181.000:1181):
+type=SYSCALL msg=audit(1700000182.000:1182): arch=c000003e syscall=2 success=yes exit=0 pid=1182 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000182.000:1182):
+type=SYSCALL msg=audit(1700000183.000:1183): arch=c000003e syscall=2 success=yes exit=0 pid=1183 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000183.000:1183):
+type=SYSCALL msg=audit(1700000184.000:1184): arch=c000003e syscall=2 success=yes exit=0 pid=1184 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000184.000:1184):
+type=SYSCALL msg=audit(1700000185.000:1185): arch=c000003e syscall=2 success=yes exit=0 pid=1185 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000185.000:1185):
+type=SYSCALL msg=audit(1700000186.000:1186): arch=c000003e syscall=2 success=yes exit=0 pid=1186 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000186.000:1186):
+type=SYSCALL msg=audit(1700000187.000:1187): arch=c000003e syscall=2 success=yes exit=0 pid=1187 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000187.000:1187):
+type=SYSCALL msg=audit(1700000188.000:1188): arch=c000003e syscall=2 success=yes exit=0 pid=1188 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000188.000:1188):
+type=SYSCALL msg=audit(1700000189.000:1189): arch=c000003e syscall=2 success=yes exit=0 pid=1189 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000189.000:1189):
+type=SYSCALL msg=audit(1700000190.000:1190): arch=c000003e syscall=2 success=yes exit=0 pid=1190 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000190.000:1190):
+type=SYSCALL msg=audit(1700000191.000:1191): arch=c000003e syscall=2 success=yes exit=0 pid=1191 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000191.000:1191):
+type=SYSCALL msg=audit(1700000192.000:1192): arch=c000003e syscall=2 success=yes exit=0 pid=1192 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000192.000:1192):
+type=SYSCALL msg=audit(1700000193.000:1193): arch=c000003e syscall=2 success=yes exit=0 pid=1193 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000193.000:1193):
+type=SYSCALL msg=audit(1700000194.000:1194): arch=c000003e syscall=2 success=yes exit=0 pid=1194 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000194.000:1194):
+type=SYSCALL msg=audit(1700000195.000:1195): arch=c000003e syscall=2 success=yes exit=0 pid=1195 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000195.000:1195):
+type=SYSCALL msg=audit(1700000196.000:1196): arch=c000003e syscall=2 success=yes exit=0 pid=1196 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000196.000:1196):
+type=SYSCALL msg=audit(1700000197.000:1197): arch=c000003e syscall=2 success=yes exit=0 pid=1197 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000197.000:1197):
+type=SYSCALL msg=audit(1700000198.000:1198): arch=c000003e syscall=2 success=yes exit=0 pid=1198 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000198.000:1198):
+type=SYSCALL msg=audit(1700000199.000:1199): arch=c000003e syscall=2 success=yes exit=0 pid=1199 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000199.000:1199):
+type=SYSCALL msg=audit(1700000200.000:1200): arch=c000003e syscall=2 success=yes exit=0 pid=1200 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000200.000:1200):
+type=SYSCALL msg=audit(1700000201.000:1201): arch=c000003e syscall=2 success=yes exit=0 pid=1201 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000201.000:1201):
+type=SYSCALL msg=audit(1700000202.000:1202): arch=c000003e syscall=2 success=yes exit=0 pid=1202 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000202.000:1202):
+type=SYSCALL msg=audit(1700000203.000:1203): arch=c000003e syscall=2 success=yes exit=0 pid=1203 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000203.000:1203):
+type=SYSCALL msg=audit(1700000204.000:1204): arch=c000003e syscall=2 success=yes exit=0 pid=1204 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000204.000:1204):
+type=SYSCALL msg=audit(1700000205.000:1205): arch=c000003e syscall=2 success=yes exit=0 pid=1205 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000205.000:1205):
+type=SYSCALL msg=audit(1700000206.000:1206): arch=c000003e syscall=2 success=yes exit=0 pid=1206 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000206.000:1206):
+type=SYSCALL msg=audit(1700000207.000:1207): arch=c000003e syscall=2 success=yes exit=0 pid=1207 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000207.000:1207):
+type=SYSCALL msg=audit(1700000208.000:1208): arch=c000003e syscall=2 success=yes exit=0 pid=1208 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000208.000:1208):
+type=SYSCALL msg=audit(1700000209.000:1209): arch=c000003e syscall=2 success=yes exit=0 pid=1209 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000209.000:1209):
+type=SYSCALL msg=audit(1700000210.000:1210): arch=c000003e syscall=2 success=yes exit=0 pid=1210 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000210.000:1210):
+type=SYSCALL msg=audit(1700000211.000:1211): arch=c000003e syscall=2 success=yes exit=0 pid=1211 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000211.000:1211):
+type=SYSCALL msg=audit(1700000212.000:1212): arch=c000003e syscall=2 success=yes exit=0 pid=1212 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000212.000:1212):
+type=SYSCALL msg=audit(1700000213.000:1213): arch=c000003e syscall=2 success=yes exit=0 pid=1213 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000213.000:1213):
+type=SYSCALL msg=audit(1700000214.000:1214): arch=c000003e syscall=2 success=yes exit=0 pid=1214 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000214.000:1214):
+type=SYSCALL msg=audit(1700000215.000:1215): arch=c000003e syscall=2 success=yes exit=0 pid=1215 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000215.000:1215):
+type=SYSCALL msg=audit(1700000216.000:1216): arch=c000003e syscall=2 success=yes exit=0 pid=1216 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000216.000:1216):
+type=SYSCALL msg=audit(1700000217.000:1217): arch=c000003e syscall=2 success=yes exit=0 pid=1217 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000217.000:1217):
+type=SYSCALL msg=audit(1700000218.000:1218): arch=c000003e syscall=2 success=yes exit=0 pid=1218 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000218.000:1218):
+type=SYSCALL msg=audit(1700000219.000:1219): arch=c000003e syscall=2 success=yes exit=0 pid=1219 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000219.000:1219):
+type=SYSCALL msg=audit(1700000220.000:1220): arch=c000003e syscall=2 success=yes exit=0 pid=1220 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000220.000:1220):
+type=SYSCALL msg=audit(1700000221.000:1221): arch=c000003e syscall=2 success=yes exit=0 pid=1221 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000221.000:1221):
+type=SYSCALL msg=audit(1700000222.000:1222): arch=c000003e syscall=2 success=yes exit=0 pid=1222 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000222.000:1222):
+type=SYSCALL msg=audit(1700000223.000:1223): arch=c000003e syscall=2 success=yes exit=0 pid=1223 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000223.000:1223):
+type=SYSCALL msg=audit(1700000224.000:1224): arch=c000003e syscall=2 success=yes exit=0 pid=1224 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000224.000:1224):
+type=SYSCALL msg=audit(1700000225.000:1225): arch=c000003e syscall=2 success=yes exit=0 pid=1225 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000225.000:1225):
+type=SYSCALL msg=audit(1700000226.000:1226): arch=c000003e syscall=2 success=yes exit=0 pid=1226 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000226.000:1226):
+type=SYSCALL msg=audit(1700000227.000:1227): arch=c000003e syscall=2 success=yes exit=0 pid=1227 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000227.000:1227):
+type=SYSCALL msg=audit(1700000228.000:1228): arch=c000003e syscall=2 success=yes exit=0 pid=1228 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000228.000:1228):
+type=SYSCALL msg=audit(1700000229.000:1229): arch=c000003e syscall=2 success=yes exit=0 pid=1229 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000229.000:1229):
+type=SYSCALL msg=audit(1700000230.000:1230): arch=c000003e syscall=2 success=yes exit=0 pid=1230 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000230.000:1230):
+type=SYSCALL msg=audit(1700000231.000:1231): arch=c000003e syscall=2 success=yes exit=0 pid=1231 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000231.000:1231):
+type=SYSCALL msg=audit(1700000232.000:1232): arch=c000003e syscall=2 success=yes exit=0 pid=1232 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000232.000:1232):
+type=SYSCALL msg=audit(1700000233.000:1233): arch=c000003e syscall=2 success=yes exit=0 pid=1233 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000233.000:1233):
+type=SYSCALL msg=audit(1700000234.000:1234): arch=c000003e syscall=2 success=yes exit=0 pid=1234 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000234.000:1234):
+type=SYSCALL msg=audit(1700000235.000:1235): arch=c000003e syscall=2 success=yes exit=0 pid=1235 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000235.000:1235):
+type=SYSCALL msg=audit(1700000236.000:1236): arch=c000003e syscall=2 success=yes exit=0 pid=1236 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000236.000:1236):
+type=SYSCALL msg=audit(1700000237.000:1237): arch=c000003e syscall=2 success=yes exit=0 pid=1237 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000237.000:1237):
+type=SYSCALL msg=audit(1700000238.000:1238): arch=c000003e syscall=2 success=yes exit=0 pid=1238 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000238.000:1238):
+type=SYSCALL msg=audit(1700000239.000:1239): arch=c000003e syscall=2 success=yes exit=0 pid=1239 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000239.000:1239):
+type=SYSCALL msg=audit(1700000240.000:1240): arch=c000003e syscall=2 success=yes exit=0 pid=1240 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000240.000:1240):
+type=SYSCALL msg=audit(1700000241.000:1241): arch=c000003e syscall=2 success=yes exit=0 pid=1241 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000241.000:1241):
+type=SYSCALL msg=audit(1700000242.000:1242): arch=c000003e syscall=2 success=yes exit=0 pid=1242 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000242.000:1242):
+type=SYSCALL msg=audit(1700000243.000:1243): arch=c000003e syscall=2 success=yes exit=0 pid=1243 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000243.000:1243):
+type=SYSCALL msg=audit(1700000244.000:1244): arch=c000003e syscall=2 success=yes exit=0 pid=1244 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000244.000:1244):
+type=SYSCALL msg=audit(1700000245.000:1245): arch=c000003e syscall=2 success=yes exit=0 pid=1245 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000245.000:1245):
+type=SYSCALL msg=audit(1700000246.000:1246): arch=c000003e syscall=2 success=yes exit=0 pid=1246 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000246.000:1246):
+type=SYSCALL msg=audit(1700000247.000:1247): arch=c000003e syscall=2 success=yes exit=0 pid=1247 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000247.000:1247):
+type=SYSCALL msg=audit(1700000248.000:1248): arch=c000003e syscall=2 success=yes exit=0 pid=1248 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000248.000:1248):
+type=SYSCALL msg=audit(1700000249.000:1249): arch=c000003e syscall=2 success=yes exit=0 pid=1249 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000249.000:1249):
+type=SYSCALL msg=audit(1700000250.000:1250): arch=c000003e syscall=2 success=yes exit=0 pid=1250 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000250.000:1250):
+type=SYSCALL msg=audit(1700000251.000:1251): arch=c000003e syscall=2 success=yes exit=0 pid=1251 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000251.000:1251):
+type=SYSCALL msg=audit(1700000252.000:1252): arch=c000003e syscall=2 success=yes exit=0 pid=1252 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000252.000:1252):
+type=SYSCALL msg=audit(1700000253.000:1253): arch=c000003e syscall=2 success=yes exit=0 pid=1253 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000253.000:1253):
+type=SYSCALL msg=audit(1700000254.000:1254): arch=c000003e syscall=2 success=yes exit=0 pid=1254 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000254.000:1254):
+type=SYSCALL msg=audit(1700000255.000:1255): arch=c000003e syscall=2 success=yes exit=0 pid=1255 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000255.000:1255):
+type=SYSCALL msg=audit(1700000256.000:1256): arch=c000003e syscall=2 success=yes exit=0 pid=1256 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000256.000:1256):
+type=SYSCALL msg=audit(1700000257.000:1257): arch=c000003e syscall=2 success=yes exit=0 pid=1257 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000257.000:1257):
+type=SYSCALL msg=audit(1700000258.000:1258): arch=c000003e syscall=2 success=yes exit=0 pid=1258 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000258.000:1258):
+type=SYSCALL msg=audit(1700000259.000:1259): arch=c000003e syscall=2 success=yes exit=0 pid=1259 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000259.000:1259):
+type=SYSCALL msg=audit(1700000260.000:1260): arch=c000003e syscall=2 success=yes exit=0 pid=1260 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000260.000:1260):
+type=SYSCALL msg=audit(1700000261.000:1261): arch=c000003e syscall=2 success=yes exit=0 pid=1261 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000261.000:1261):
+type=SYSCALL msg=audit(1700000262.000:1262): arch=c000003e syscall=2 success=yes exit=0 pid=1262 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000262.000:1262):
+type=SYSCALL msg=audit(1700000263.000:1263): arch=c000003e syscall=2 success=yes exit=0 pid=1263 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000263.000:1263):
+type=SYSCALL msg=audit(1700000264.000:1264): arch=c000003e syscall=2 success=yes exit=0 pid=1264 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000264.000:1264):
+type=SYSCALL msg=audit(1700000265.000:1265): arch=c000003e syscall=2 success=yes exit=0 pid=1265 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000265.000:1265):
+type=SYSCALL msg=audit(1700000266.000:1266): arch=c000003e syscall=2 success=yes exit=0 pid=1266 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000266.000:1266):
+type=SYSCALL msg=audit(1700000267.000:1267): arch=c000003e syscall=2 success=yes exit=0 pid=1267 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000267.000:1267):
+type=SYSCALL msg=audit(1700000268.000:1268): arch=c000003e syscall=2 success=yes exit=0 pid=1268 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000268.000:1268):
+type=SYSCALL msg=audit(1700000269.000:1269): arch=c000003e syscall=2 success=yes exit=0 pid=1269 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000269.000:1269):
+type=SYSCALL msg=audit(1700000270.000:1270): arch=c000003e syscall=2 success=yes exit=0 pid=1270 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000270.000:1270):
+type=SYSCALL msg=audit(1700000271.000:1271): arch=c000003e syscall=2 success=yes exit=0 pid=1271 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000271.000:1271):
+type=SYSCALL msg=audit(1700000272.000:1272): arch=c000003e syscall=2 success=yes exit=0 pid=1272 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000272.000:1272):
+type=SYSCALL msg=audit(1700000273.000:1273): arch=c000003e syscall=2 success=yes exit=0 pid=1273 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000273.000:1273):
+type=SYSCALL msg=audit(1700000274.000:1274): arch=c000003e syscall=2 success=yes exit=0 pid=1274 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000274.000:1274):
+type=SYSCALL msg=audit(1700000275.000:1275): arch=c000003e syscall=2 success=yes exit=0 pid=1275 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000275.000:1275):
+type=SYSCALL msg=audit(1700000276.000:1276): arch=c000003e syscall=2 success=yes exit=0 pid=1276 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000276.000:1276):
+type=SYSCALL msg=audit(1700000277.000:1277): arch=c000003e syscall=2 success=yes exit=0 pid=1277 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000277.000:1277):
+type=SYSCALL msg=audit(1700000278.000:1278): arch=c000003e syscall=2 success=yes exit=0 pid=1278 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000278.000:1278):
+type=SYSCALL msg=audit(1700000279.000:1279): arch=c000003e syscall=2 success=yes exit=0 pid=1279 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000279.000:1279):
+type=SYSCALL msg=audit(1700000280.000:1280): arch=c000003e syscall=2 success=yes exit=0 pid=1280 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000280.000:1280):
+type=SYSCALL msg=audit(1700000281.000:1281): arch=c000003e syscall=2 success=yes exit=0 pid=1281 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000281.000:1281):
+type=SYSCALL msg=audit(1700000282.000:1282): arch=c000003e syscall=2 success=yes exit=0 pid=1282 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000282.000:1282):
+type=SYSCALL msg=audit(1700000283.000:1283): arch=c000003e syscall=2 success=yes exit=0 pid=1283 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000283.000:1283):
+type=SYSCALL msg=audit(1700000284.000:1284): arch=c000003e syscall=2 success=yes exit=0 pid=1284 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000284.000:1284):
+type=SYSCALL msg=audit(1700000285.000:1285): arch=c000003e syscall=2 success=yes exit=0 pid=1285 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000285.000:1285):
+type=SYSCALL msg=audit(1700000286.000:1286): arch=c000003e syscall=2 success=yes exit=0 pid=1286 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000286.000:1286):
+type=SYSCALL msg=audit(1700000287.000:1287): arch=c000003e syscall=2 success=yes exit=0 pid=1287 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000287.000:1287):
+type=SYSCALL msg=audit(1700000288.000:1288): arch=c000003e syscall=2 success=yes exit=0 pid=1288 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000288.000:1288):
+type=SYSCALL msg=audit(1700000289.000:1289): arch=c000003e syscall=2 success=yes exit=0 pid=1289 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000289.000:1289):
+type=SYSCALL msg=audit(1700000290.000:1290): arch=c000003e syscall=2 success=yes exit=0 pid=1290 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000290.000:1290):
+type=SYSCALL msg=audit(1700000291.000:1291): arch=c000003e syscall=2 success=yes exit=0 pid=1291 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000291.000:1291):
+type=SYSCALL msg=audit(1700000292.000:1292): arch=c000003e syscall=2 success=yes exit=0 pid=1292 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000292.000:1292):
+type=SYSCALL msg=audit(1700000293.000:1293): arch=c000003e syscall=2 success=yes exit=0 pid=1293 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000293.000:1293):
+type=SYSCALL msg=audit(1700000294.000:1294): arch=c000003e syscall=2 success=yes exit=0 pid=1294 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000294.000:1294):
+type=SYSCALL msg=audit(1700000295.000:1295): arch=c000003e syscall=2 success=yes exit=0 pid=1295 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000295.000:1295):
+type=SYSCALL msg=audit(1700000296.000:1296): arch=c000003e syscall=2 success=yes exit=0 pid=1296 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000296.000:1296):
+type=SYSCALL msg=audit(1700000297.000:1297): arch=c000003e syscall=2 success=yes exit=0 pid=1297 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000297.000:1297):
+type=SYSCALL msg=audit(1700000298.000:1298): arch=c000003e syscall=2 success=yes exit=0 pid=1298 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000298.000:1298):
+type=SYSCALL msg=audit(1700000299.000:1299): arch=c000003e syscall=2 success=yes exit=0 pid=1299 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000299.000:1299):
+type=SYSCALL msg=audit(1700000300.000:1300): arch=c000003e syscall=2 success=yes exit=0 pid=1300 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000300.000:1300):
+type=SYSCALL msg=audit(1700000301.000:1301): arch=c000003e syscall=2 success=yes exit=0 pid=1301 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000301.000:1301):
+type=SYSCALL msg=audit(1700000302.000:1302): arch=c000003e syscall=2 success=yes exit=0 pid=1302 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000302.000:1302):
+type=SYSCALL msg=audit(1700000303.000:1303): arch=c000003e syscall=2 success=yes exit=0 pid=1303 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000303.000:1303):
+type=SYSCALL msg=audit(1700000304.000:1304): arch=c000003e syscall=2 success=yes exit=0 pid=1304 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000304.000:1304):
+type=SYSCALL msg=audit(1700000305.000:1305): arch=c000003e syscall=2 success=yes exit=0 pid=1305 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000305.000:1305):
+type=SYSCALL msg=audit(1700000306.000:1306): arch=c000003e syscall=2 success=yes exit=0 pid=1306 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000306.000:1306):
+type=SYSCALL msg=audit(1700000307.000:1307): arch=c000003e syscall=2 success=yes exit=0 pid=1307 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000307.000:1307):
+type=SYSCALL msg=audit(1700000308.000:1308): arch=c000003e syscall=2 success=yes exit=0 pid=1308 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000308.000:1308):
+type=SYSCALL msg=audit(1700000309.000:1309): arch=c000003e syscall=2 success=yes exit=0 pid=1309 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000309.000:1309):
+type=SYSCALL msg=audit(1700000310.000:1310): arch=c000003e syscall=2 success=yes exit=0 pid=1310 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000310.000:1310):
+type=SYSCALL msg=audit(1700000311.000:1311): arch=c000003e syscall=2 success=yes exit=0 pid=1311 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000311.000:1311):
+type=SYSCALL msg=audit(1700000312.000:1312): arch=c000003e syscall=2 success=yes exit=0 pid=1312 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000312.000:1312):
+type=SYSCALL msg=audit(1700000313.000:1313): arch=c000003e syscall=2 success=yes exit=0 pid=1313 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000313.000:1313):
+type=SYSCALL msg=audit(1700000314.000:1314): arch=c000003e syscall=2 success=yes exit=0 pid=1314 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000314.000:1314):
+type=SYSCALL msg=audit(1700000315.000:1315): arch=c000003e syscall=2 success=yes exit=0 pid=1315 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000315.000:1315):
+type=SYSCALL msg=audit(1700000316.000:1316): arch=c000003e syscall=2 success=yes exit=0 pid=1316 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000316.000:1316):
+type=SYSCALL msg=audit(1700000317.000:1317): arch=c000003e syscall=2 success=yes exit=0 pid=1317 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000317.000:1317):
+type=SYSCALL msg=audit(1700000318.000:1318): arch=c000003e syscall=2 success=yes exit=0 pid=1318 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000318.000:1318):
+type=SYSCALL msg=audit(1700000319.000:1319): arch=c000003e syscall=2 success=yes exit=0 pid=1319 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000319.000:1319):
+type=SYSCALL msg=audit(1700000320.000:1320): arch=c000003e syscall=2 success=yes exit=0 pid=1320 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000320.000:1320):
+type=SYSCALL msg=audit(1700000321.000:1321): arch=c000003e syscall=2 success=yes exit=0 pid=1321 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000321.000:1321):
+type=SYSCALL msg=audit(1700000322.000:1322): arch=c000003e syscall=2 success=yes exit=0 pid=1322 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000322.000:1322):
+type=SYSCALL msg=audit(1700000323.000:1323): arch=c000003e syscall=2 success=yes exit=0 pid=1323 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000323.000:1323):
+type=SYSCALL msg=audit(1700000324.000:1324): arch=c000003e syscall=2 success=yes exit=0 pid=1324 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000324.000:1324):
+type=SYSCALL msg=audit(1700000325.000:1325): arch=c000003e syscall=2 success=yes exit=0 pid=1325 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000325.000:1325):
+type=SYSCALL msg=audit(1700000326.000:1326): arch=c000003e syscall=2 success=yes exit=0 pid=1326 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000326.000:1326):
+type=SYSCALL msg=audit(1700000327.000:1327): arch=c000003e syscall=2 success=yes exit=0 pid=1327 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000327.000:1327):
+type=SYSCALL msg=audit(1700000328.000:1328): arch=c000003e syscall=2 success=yes exit=0 pid=1328 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000328.000:1328):
+type=SYSCALL msg=audit(1700000329.000:1329): arch=c000003e syscall=2 success=yes exit=0 pid=1329 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000329.000:1329):
+type=SYSCALL msg=audit(1700000330.000:1330): arch=c000003e syscall=2 success=yes exit=0 pid=1330 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000330.000:1330):
+type=SYSCALL msg=audit(1700000331.000:1331): arch=c000003e syscall=2 success=yes exit=0 pid=1331 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000331.000:1331):
+type=SYSCALL msg=audit(1700000332.000:1332): arch=c000003e syscall=2 success=yes exit=0 pid=1332 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000332.000:1332):
+type=SYSCALL msg=audit(1700000333.000:1333): arch=c000003e syscall=2 success=yes exit=0 pid=1333 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000333.000:1333):
+type=SYSCALL msg=audit(1700000334.000:1334): arch=c000003e syscall=2 success=yes exit=0 pid=1334 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000334.000:1334):
+type=SYSCALL msg=audit(1700000335.000:1335): arch=c000003e syscall=2 success=yes exit=0 pid=1335 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000335.000:1335):
+type=SYSCALL msg=audit(1700000336.000:1336): arch=c000003e syscall=2 success=yes exit=0 pid=1336 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000336.000:1336):
+type=SYSCALL msg=audit(1700000337.000:1337): arch=c000003e syscall=2 success=yes exit=0 pid=1337 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000337.000:1337):
+type=SYSCALL msg=audit(1700000338.000:1338): arch=c000003e syscall=2 success=yes exit=0 pid=1338 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000338.000:1338):
+type=SYSCALL msg=audit(1700000339.000:1339): arch=c000003e syscall=2 success=yes exit=0 pid=1339 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000339.000:1339):
+type=SYSCALL msg=audit(1700000340.000:1340): arch=c000003e syscall=2 success=yes exit=0 pid=1340 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000340.000:1340):
+type=SYSCALL msg=audit(1700000341.000:1341): arch=c000003e syscall=2 success=yes exit=0 pid=1341 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000341.000:1341):
+type=SYSCALL msg=audit(1700000342.000:1342): arch=c000003e syscall=2 success=yes exit=0 pid=1342 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000342.000:1342):
+type=SYSCALL msg=audit(1700000343.000:1343): arch=c000003e syscall=2 success=yes exit=0 pid=1343 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000343.000:1343):
+type=SYSCALL msg=audit(1700000344.000:1344): arch=c000003e syscall=2 success=yes exit=0 pid=1344 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000344.000:1344):
+type=SYSCALL msg=audit(1700000345.000:1345): arch=c000003e syscall=2 success=yes exit=0 pid=1345 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000345.000:1345):
+type=SYSCALL msg=audit(1700000346.000:1346): arch=c000003e syscall=2 success=yes exit=0 pid=1346 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000346.000:1346):
+type=SYSCALL msg=audit(1700000347.000:1347): arch=c000003e syscall=2 success=yes exit=0 pid=1347 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000347.000:1347):
+type=SYSCALL msg=audit(1700000348.000:1348): arch=c000003e syscall=2 success=yes exit=0 pid=1348 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000348.000:1348):
+type=SYSCALL msg=audit(1700000349.000:1349): arch=c000003e syscall=2 success=yes exit=0 pid=1349 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000349.000:1349):
+type=SYSCALL msg=audit(1700000350.000:1350): arch=c000003e syscall=2 success=yes exit=0 pid=1350 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000350.000:1350):
+type=SYSCALL msg=audit(1700000351.000:1351): arch=c000003e syscall=2 success=yes exit=0 pid=1351 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000351.000:1351):
+type=SYSCALL msg=audit(1700000352.000:1352): arch=c000003e syscall=2 success=yes exit=0 pid=1352 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000352.000:1352):
+type=SYSCALL msg=audit(1700000353.000:1353): arch=c000003e syscall=2 success=yes exit=0 pid=1353 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000353.000:1353):
+type=SYSCALL msg=audit(1700000354.000:1354): arch=c000003e syscall=2 success=yes exit=0 pid=1354 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000354.000:1354):
+type=SYSCALL msg=audit(1700000355.000:1355): arch=c000003e syscall=2 success=yes exit=0 pid=1355 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000355.000:1355):
+type=SYSCALL msg=audit(1700000356.000:1356): arch=c000003e syscall=2 success=yes exit=0 pid=1356 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000356.000:1356):
+type=SYSCALL msg=audit(1700000357.000:1357): arch=c000003e syscall=2 success=yes exit=0 pid=1357 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000357.000:1357):
+type=SYSCALL msg=audit(1700000358.000:1358): arch=c000003e syscall=2 success=yes exit=0 pid=1358 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000358.000:1358):
+type=SYSCALL msg=audit(1700000359.000:1359): arch=c000003e syscall=2 success=yes exit=0 pid=1359 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000359.000:1359):
+type=SYSCALL msg=audit(1700000360.000:1360): arch=c000003e syscall=2 success=yes exit=0 pid=1360 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000360.000:1360):
+type=SYSCALL msg=audit(1700000361.000:1361): arch=c000003e syscall=2 success=yes exit=0 pid=1361 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000361.000:1361):
+type=SYSCALL msg=audit(1700000362.000:1362): arch=c000003e syscall=2 success=yes exit=0 pid=1362 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000362.000:1362):
+type=SYSCALL msg=audit(1700000363.000:1363): arch=c000003e syscall=2 success=yes exit=0 pid=1363 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000363.000:1363):
+type=SYSCALL msg=audit(1700000364.000:1364): arch=c000003e syscall=2 success=yes exit=0 pid=1364 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000364.000:1364):
+type=SYSCALL msg=audit(1700000365.000:1365): arch=c000003e syscall=2 success=yes exit=0 pid=1365 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000365.000:1365):
+type=SYSCALL msg=audit(1700000366.000:1366): arch=c000003e syscall=2 success=yes exit=0 pid=1366 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000366.000:1366):
+type=SYSCALL msg=audit(1700000367.000:1367): arch=c000003e syscall=2 success=yes exit=0 pid=1367 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000367.000:1367):
+type=SYSCALL msg=audit(1700000368.000:1368): arch=c000003e syscall=2 success=yes exit=0 pid=1368 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000368.000:1368):
+type=SYSCALL msg=audit(1700000369.000:1369): arch=c000003e syscall=2 success=yes exit=0 pid=1369 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000369.000:1369):
+type=SYSCALL msg=audit(1700000370.000:1370): arch=c000003e syscall=2 success=yes exit=0 pid=1370 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000370.000:1370):
+type=SYSCALL msg=audit(1700000371.000:1371): arch=c000003e syscall=2 success=yes exit=0 pid=1371 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000371.000:1371):
+type=SYSCALL msg=audit(1700000372.000:1372): arch=c000003e syscall=2 success=yes exit=0 pid=1372 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000372.000:1372):
+type=SYSCALL msg=audit(1700000373.000:1373): arch=c000003e syscall=2 success=yes exit=0 pid=1373 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000373.000:1373):
+type=SYSCALL msg=audit(1700000374.000:1374): arch=c000003e syscall=2 success=yes exit=0 pid=1374 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000374.000:1374):
+type=SYSCALL msg=audit(1700000375.000:1375): arch=c000003e syscall=2 success=yes exit=0 pid=1375 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000375.000:1375):
+type=SYSCALL msg=audit(1700000376.000:1376): arch=c000003e syscall=2 success=yes exit=0 pid=1376 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000376.000:1376):
+type=SYSCALL msg=audit(1700000377.000:1377): arch=c000003e syscall=2 success=yes exit=0 pid=1377 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000377.000:1377):
+type=SYSCALL msg=audit(1700000378.000:1378): arch=c000003e syscall=2 success=yes exit=0 pid=1378 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000378.000:1378):
+type=SYSCALL msg=audit(1700000379.000:1379): arch=c000003e syscall=2 success=yes exit=0 pid=1379 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000379.000:1379):
+type=SYSCALL msg=audit(1700000380.000:1380): arch=c000003e syscall=2 success=yes exit=0 pid=1380 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000380.000:1380):
+type=SYSCALL msg=audit(1700000381.000:1381): arch=c000003e syscall=2 success=yes exit=0 pid=1381 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000381.000:1381):
+type=SYSCALL msg=audit(1700000382.000:1382): arch=c000003e syscall=2 success=yes exit=0 pid=1382 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000382.000:1382):
+type=SYSCALL msg=audit(1700000383.000:1383): arch=c000003e syscall=2 success=yes exit=0 pid=1383 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000383.000:1383):
+type=SYSCALL msg=audit(1700000384.000:1384): arch=c000003e syscall=2 success=yes exit=0 pid=1384 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000384.000:1384):
+type=SYSCALL msg=audit(1700000385.000:1385): arch=c000003e syscall=2 success=yes exit=0 pid=1385 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000385.000:1385):
+type=SYSCALL msg=audit(1700000386.000:1386): arch=c000003e syscall=2 success=yes exit=0 pid=1386 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000386.000:1386):
+type=SYSCALL msg=audit(1700000387.000:1387): arch=c000003e syscall=2 success=yes exit=0 pid=1387 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000387.000:1387):
+type=SYSCALL msg=audit(1700000388.000:1388): arch=c000003e syscall=2 success=yes exit=0 pid=1388 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000388.000:1388):
+type=SYSCALL msg=audit(1700000389.000:1389): arch=c000003e syscall=2 success=yes exit=0 pid=1389 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000389.000:1389):
+type=SYSCALL msg=audit(1700000390.000:1390): arch=c000003e syscall=2 success=yes exit=0 pid=1390 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000390.000:1390):
+type=SYSCALL msg=audit(1700000391.000:1391): arch=c000003e syscall=2 success=yes exit=0 pid=1391 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000391.000:1391):
+type=SYSCALL msg=audit(1700000392.000:1392): arch=c000003e syscall=2 success=yes exit=0 pid=1392 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000392.000:1392):
+type=SYSCALL msg=audit(1700000393.000:1393): arch=c000003e syscall=2 success=yes exit=0 pid=1393 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000393.000:1393):
+type=SYSCALL msg=audit(1700000394.000:1394): arch=c000003e syscall=2 success=yes exit=0 pid=1394 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000394.000:1394):
+type=SYSCALL msg=audit(1700000395.000:1395): arch=c000003e syscall=2 success=yes exit=0 pid=1395 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000395.000:1395):
+type=SYSCALL msg=audit(1700000396.000:1396): arch=c000003e syscall=2 success=yes exit=0 pid=1396 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000396.000:1396):
+type=SYSCALL msg=audit(1700000397.000:1397): arch=c000003e syscall=2 success=yes exit=0 pid=1397 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000397.000:1397):
+type=SYSCALL msg=audit(1700000398.000:1398): arch=c000003e syscall=2 success=yes exit=0 pid=1398 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000398.000:1398):
+type=SYSCALL msg=audit(1700000399.000:1399): arch=c000003e syscall=2 success=yes exit=0 pid=1399 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000399.000:1399):
+type=SYSCALL msg=audit(1700000400.000:1400): arch=c000003e syscall=2 success=yes exit=0 pid=1400 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000400.000:1400):
+type=SYSCALL msg=audit(1700000401.000:1401): arch=c000003e syscall=2 success=yes exit=0 pid=1401 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000401.000:1401):
+type=SYSCALL msg=audit(1700000402.000:1402): arch=c000003e syscall=2 success=yes exit=0 pid=1402 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000402.000:1402):
+type=SYSCALL msg=audit(1700000403.000:1403): arch=c000003e syscall=2 success=yes exit=0 pid=1403 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000403.000:1403):
+type=SYSCALL msg=audit(1700000404.000:1404): arch=c000003e syscall=2 success=yes exit=0 pid=1404 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000404.000:1404):
+type=SYSCALL msg=audit(1700000405.000:1405): arch=c000003e syscall=2 success=yes exit=0 pid=1405 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000405.000:1405):
+type=SYSCALL msg=audit(1700000406.000:1406): arch=c000003e syscall=2 success=yes exit=0 pid=1406 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000406.000:1406):
+type=SYSCALL msg=audit(1700000407.000:1407): arch=c000003e syscall=2 success=yes exit=0 pid=1407 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000407.000:1407):
+type=SYSCALL msg=audit(1700000408.000:1408): arch=c000003e syscall=2 success=yes exit=0 pid=1408 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000408.000:1408):
+type=SYSCALL msg=audit(1700000409.000:1409): arch=c000003e syscall=2 success=yes exit=0 pid=1409 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000409.000:1409):
+type=SYSCALL msg=audit(1700000410.000:1410): arch=c000003e syscall=2 success=yes exit=0 pid=1410 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000410.000:1410):
+type=SYSCALL msg=audit(1700000411.000:1411): arch=c000003e syscall=2 success=yes exit=0 pid=1411 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000411.000:1411):
+type=SYSCALL msg=audit(1700000412.000:1412): arch=c000003e syscall=2 success=yes exit=0 pid=1412 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000412.000:1412):
+type=SYSCALL msg=audit(1700000413.000:1413): arch=c000003e syscall=2 success=yes exit=0 pid=1413 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000413.000:1413):
+type=SYSCALL msg=audit(1700000414.000:1414): arch=c000003e syscall=2 success=yes exit=0 pid=1414 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000414.000:1414):
+type=SYSCALL msg=audit(1700000415.000:1415): arch=c000003e syscall=2 success=yes exit=0 pid=1415 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000415.000:1415):
+type=SYSCALL msg=audit(1700000416.000:1416): arch=c000003e syscall=2 success=yes exit=0 pid=1416 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000416.000:1416):
+type=SYSCALL msg=audit(1700000417.000:1417): arch=c000003e syscall=2 success=yes exit=0 pid=1417 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000417.000:1417):
+type=SYSCALL msg=audit(1700000418.000:1418): arch=c000003e syscall=2 success=yes exit=0 pid=1418 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000418.000:1418):
+type=SYSCALL msg=audit(1700000419.000:1419): arch=c000003e syscall=2 success=yes exit=0 pid=1419 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000419.000:1419):
+type=SYSCALL msg=audit(1700000420.000:1420): arch=c000003e syscall=2 success=yes exit=0 pid=1420 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000420.000:1420):
+type=SYSCALL msg=audit(1700000421.000:1421): arch=c000003e syscall=2 success=yes exit=0 pid=1421 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000421.000:1421):
+type=SYSCALL msg=audit(1700000422.000:1422): arch=c000003e syscall=2 success=yes exit=0 pid=1422 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000422.000:1422):
+type=SYSCALL msg=audit(1700000423.000:1423): arch=c000003e syscall=2 success=yes exit=0 pid=1423 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000423.000:1423):
+type=SYSCALL msg=audit(1700000424.000:1424): arch=c000003e syscall=2 success=yes exit=0 pid=1424 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000424.000:1424):
+type=SYSCALL msg=audit(1700000425.000:1425): arch=c000003e syscall=2 success=yes exit=0 pid=1425 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000425.000:1425):
+type=SYSCALL msg=audit(1700000426.000:1426): arch=c000003e syscall=2 success=yes exit=0 pid=1426 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000426.000:1426):
+type=SYSCALL msg=audit(1700000427.000:1427): arch=c000003e syscall=2 success=yes exit=0 pid=1427 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000427.000:1427):
+type=SYSCALL msg=audit(1700000428.000:1428): arch=c000003e syscall=2 success=yes exit=0 pid=1428 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000428.000:1428):
+type=SYSCALL msg=audit(1700000429.000:1429): arch=c000003e syscall=2 success=yes exit=0 pid=1429 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000429.000:1429):
+type=SYSCALL msg=audit(1700000430.000:1430): arch=c000003e syscall=2 success=yes exit=0 pid=1430 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000430.000:1430):
+type=SYSCALL msg=audit(1700000431.000:1431): arch=c000003e syscall=2 success=yes exit=0 pid=1431 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000431.000:1431):
+type=SYSCALL msg=audit(1700000432.000:1432): arch=c000003e syscall=2 success=yes exit=0 pid=1432 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000432.000:1432):
+type=SYSCALL msg=audit(1700000433.000:1433): arch=c000003e syscall=2 success=yes exit=0 pid=1433 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000433.000:1433):
+type=SYSCALL msg=audit(1700000434.000:1434): arch=c000003e syscall=2 success=yes exit=0 pid=1434 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000434.000:1434):
+type=SYSCALL msg=audit(1700000435.000:1435): arch=c000003e syscall=2 success=yes exit=0 pid=1435 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000435.000:1435):
+type=SYSCALL msg=audit(1700000436.000:1436): arch=c000003e syscall=2 success=yes exit=0 pid=1436 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000436.000:1436):
+type=SYSCALL msg=audit(1700000437.000:1437): arch=c000003e syscall=2 success=yes exit=0 pid=1437 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000437.000:1437):
+type=SYSCALL msg=audit(1700000438.000:1438): arch=c000003e syscall=2 success=yes exit=0 pid=1438 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000438.000:1438):
+type=SYSCALL msg=audit(1700000439.000:1439): arch=c000003e syscall=2 success=yes exit=0 pid=1439 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000439.000:1439):
+type=SYSCALL msg=audit(1700000440.000:1440): arch=c000003e syscall=2 success=yes exit=0 pid=1440 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000440.000:1440):
+type=SYSCALL msg=audit(1700000441.000:1441): arch=c000003e syscall=2 success=yes exit=0 pid=1441 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000441.000:1441):
+type=SYSCALL msg=audit(1700000442.000:1442): arch=c000003e syscall=2 success=yes exit=0 pid=1442 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000442.000:1442):
+type=SYSCALL msg=audit(1700000443.000:1443): arch=c000003e syscall=2 success=yes exit=0 pid=1443 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000443.000:1443):
+type=SYSCALL msg=audit(1700000444.000:1444): arch=c000003e syscall=2 success=yes exit=0 pid=1444 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000444.000:1444):
+type=SYSCALL msg=audit(1700000445.000:1445): arch=c000003e syscall=2 success=yes exit=0 pid=1445 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000445.000:1445):
+type=SYSCALL msg=audit(1700000446.000:1446): arch=c000003e syscall=2 success=yes exit=0 pid=1446 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000446.000:1446):
+type=SYSCALL msg=audit(1700000447.000:1447): arch=c000003e syscall=2 success=yes exit=0 pid=1447 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000447.000:1447):
+type=SYSCALL msg=audit(1700000448.000:1448): arch=c000003e syscall=2 success=yes exit=0 pid=1448 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000448.000:1448):
+type=SYSCALL msg=audit(1700000449.000:1449): arch=c000003e syscall=2 success=yes exit=0 pid=1449 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000449.000:1449):
+type=SYSCALL msg=audit(1700000450.000:1450): arch=c000003e syscall=2 success=yes exit=0 pid=1450 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000450.000:1450):
+type=SYSCALL msg=audit(1700000451.000:1451): arch=c000003e syscall=2 success=yes exit=0 pid=1451 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000451.000:1451):
+type=SYSCALL msg=audit(1700000452.000:1452): arch=c000003e syscall=2 success=yes exit=0 pid=1452 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000452.000:1452):
+type=SYSCALL msg=audit(1700000453.000:1453): arch=c000003e syscall=2 success=yes exit=0 pid=1453 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000453.000:1453):
+type=SYSCALL msg=audit(1700000454.000:1454): arch=c000003e syscall=2 success=yes exit=0 pid=1454 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000454.000:1454):
+type=SYSCALL msg=audit(1700000455.000:1455): arch=c000003e syscall=2 success=yes exit=0 pid=1455 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000455.000:1455):
+type=SYSCALL msg=audit(1700000456.000:1456): arch=c000003e syscall=2 success=yes exit=0 pid=1456 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000456.000:1456):
+type=SYSCALL msg=audit(1700000457.000:1457): arch=c000003e syscall=2 success=yes exit=0 pid=1457 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000457.000:1457):
+type=SYSCALL msg=audit(1700000458.000:1458): arch=c000003e syscall=2 success=yes exit=0 pid=1458 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000458.000:1458):
+type=SYSCALL msg=audit(1700000459.000:1459): arch=c000003e syscall=2 success=yes exit=0 pid=1459 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000459.000:1459):
+type=SYSCALL msg=audit(1700000460.000:1460): arch=c000003e syscall=2 success=yes exit=0 pid=1460 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000460.000:1460):
+type=SYSCALL msg=audit(1700000461.000:1461): arch=c000003e syscall=2 success=yes exit=0 pid=1461 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000461.000:1461):
+type=SYSCALL msg=audit(1700000462.000:1462): arch=c000003e syscall=2 success=yes exit=0 pid=1462 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000462.000:1462):
+type=SYSCALL msg=audit(1700000463.000:1463): arch=c000003e syscall=2 success=yes exit=0 pid=1463 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000463.000:1463):
+type=SYSCALL msg=audit(1700000464.000:1464): arch=c000003e syscall=2 success=yes exit=0 pid=1464 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000464.000:1464):
+type=SYSCALL msg=audit(1700000465.000:1465): arch=c000003e syscall=2 success=yes exit=0 pid=1465 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000465.000:1465):
+type=SYSCALL msg=audit(1700000466.000:1466): arch=c000003e syscall=2 success=yes exit=0 pid=1466 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000466.000:1466):
+type=SYSCALL msg=audit(1700000467.000:1467): arch=c000003e syscall=2 success=yes exit=0 pid=1467 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000467.000:1467):
+type=SYSCALL msg=audit(1700000468.000:1468): arch=c000003e syscall=2 success=yes exit=0 pid=1468 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000468.000:1468):
+type=SYSCALL msg=audit(1700000469.000:1469): arch=c000003e syscall=2 success=yes exit=0 pid=1469 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000469.000:1469):
+type=SYSCALL msg=audit(1700000470.000:1470): arch=c000003e syscall=2 success=yes exit=0 pid=1470 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000470.000:1470):
+type=SYSCALL msg=audit(1700000471.000:1471): arch=c000003e syscall=2 success=yes exit=0 pid=1471 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000471.000:1471):
+type=SYSCALL msg=audit(1700000472.000:1472): arch=c000003e syscall=2 success=yes exit=0 pid=1472 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000472.000:1472):
+type=SYSCALL msg=audit(1700000473.000:1473): arch=c000003e syscall=2 success=yes exit=0 pid=1473 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000473.000:1473):
+type=SYSCALL msg=audit(1700000474.000:1474): arch=c000003e syscall=2 success=yes exit=0 pid=1474 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000474.000:1474):
+type=SYSCALL msg=audit(1700000475.000:1475): arch=c000003e syscall=2 success=yes exit=0 pid=1475 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000475.000:1475):
+type=SYSCALL msg=audit(1700000476.000:1476): arch=c000003e syscall=2 success=yes exit=0 pid=1476 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000476.000:1476):
+type=SYSCALL msg=audit(1700000477.000:1477): arch=c000003e syscall=2 success=yes exit=0 pid=1477 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000477.000:1477):
+type=SYSCALL msg=audit(1700000478.000:1478): arch=c000003e syscall=2 success=yes exit=0 pid=1478 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000478.000:1478):
+type=SYSCALL msg=audit(1700000479.000:1479): arch=c000003e syscall=2 success=yes exit=0 pid=1479 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000479.000:1479):
+type=SYSCALL msg=audit(1700000480.000:1480): arch=c000003e syscall=2 success=yes exit=0 pid=1480 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000480.000:1480):
+type=SYSCALL msg=audit(1700000481.000:1481): arch=c000003e syscall=2 success=yes exit=0 pid=1481 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000481.000:1481):
+type=SYSCALL msg=audit(1700000482.000:1482): arch=c000003e syscall=2 success=yes exit=0 pid=1482 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000482.000:1482):
+type=SYSCALL msg=audit(1700000483.000:1483): arch=c000003e syscall=2 success=yes exit=0 pid=1483 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000483.000:1483):
+type=SYSCALL msg=audit(1700000484.000:1484): arch=c000003e syscall=2 success=yes exit=0 pid=1484 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000484.000:1484):
+type=SYSCALL msg=audit(1700000485.000:1485): arch=c000003e syscall=2 success=yes exit=0 pid=1485 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000485.000:1485):
+type=SYSCALL msg=audit(1700000486.000:1486): arch=c000003e syscall=2 success=yes exit=0 pid=1486 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000486.000:1486):
+type=SYSCALL msg=audit(1700000487.000:1487): arch=c000003e syscall=2 success=yes exit=0 pid=1487 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000487.000:1487):
+type=SYSCALL msg=audit(1700000488.000:1488): arch=c000003e syscall=2 success=yes exit=0 pid=1488 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000488.000:1488):
+type=SYSCALL msg=audit(1700000489.000:1489): arch=c000003e syscall=2 success=yes exit=0 pid=1489 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000489.000:1489):
+type=SYSCALL msg=audit(1700000490.000:1490): arch=c000003e syscall=2 success=yes exit=0 pid=1490 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000490.000:1490):
+type=SYSCALL msg=audit(1700000491.000:1491): arch=c000003e syscall=2 success=yes exit=0 pid=1491 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000491.000:1491):
+type=SYSCALL msg=audit(1700000492.000:1492): arch=c000003e syscall=2 success=yes exit=0 pid=1492 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000492.000:1492):
+type=SYSCALL msg=audit(1700000493.000:1493): arch=c000003e syscall=2 success=yes exit=0 pid=1493 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000493.000:1493):
+type=SYSCALL msg=audit(1700000494.000:1494): arch=c000003e syscall=2 success=yes exit=0 pid=1494 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000494.000:1494):
+type=SYSCALL msg=audit(1700000495.000:1495): arch=c000003e syscall=2 success=yes exit=0 pid=1495 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000495.000:1495):
+type=SYSCALL msg=audit(1700000496.000:1496): arch=c000003e syscall=2 success=yes exit=0 pid=1496 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000496.000:1496):
+type=SYSCALL msg=audit(1700000497.000:1497): arch=c000003e syscall=2 success=yes exit=0 pid=1497 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000497.000:1497):
+type=SYSCALL msg=audit(1700000498.000:1498): arch=c000003e syscall=2 success=yes exit=0 pid=1498 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000498.000:1498):
+type=SYSCALL msg=audit(1700000499.000:1499): arch=c000003e syscall=2 success=yes exit=0 pid=1499 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000499.000:1499):
+type=SYSCALL msg=audit(1700000500.000:1500): arch=c000003e syscall=2 success=yes exit=0 pid=1500 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000500.000:1500):
+type=SYSCALL msg=audit(1700000501.000:1501): arch=c000003e syscall=2 success=yes exit=0 pid=1501 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000501.000:1501):
+type=SYSCALL msg=audit(1700000502.000:1502): arch=c000003e syscall=2 success=yes exit=0 pid=1502 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000502.000:1502):
+type=SYSCALL msg=audit(1700000503.000:1503): arch=c000003e syscall=2 success=yes exit=0 pid=1503 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000503.000:1503):
+type=SYSCALL msg=audit(1700000504.000:1504): arch=c000003e syscall=2 success=yes exit=0 pid=1504 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000504.000:1504):
+type=SYSCALL msg=audit(1700000505.000:1505): arch=c000003e syscall=2 success=yes exit=0 pid=1505 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000505.000:1505):
+type=SYSCALL msg=audit(1700000506.000:1506): arch=c000003e syscall=2 success=yes exit=0 pid=1506 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000506.000:1506):
+type=SYSCALL msg=audit(1700000507.000:1507): arch=c000003e syscall=2 success=yes exit=0 pid=1507 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000507.000:1507):
+type=SYSCALL msg=audit(1700000508.000:1508): arch=c000003e syscall=2 success=yes exit=0 pid=1508 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000508.000:1508):
+type=SYSCALL msg=audit(1700000509.000:1509): arch=c000003e syscall=2 success=yes exit=0 pid=1509 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000509.000:1509):
+type=SYSCALL msg=audit(1700000510.000:1510): arch=c000003e syscall=2 success=yes exit=0 pid=1510 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000510.000:1510):
+type=SYSCALL msg=audit(1700000511.000:1511): arch=c000003e syscall=2 success=yes exit=0 pid=1511 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000511.000:1511):
+type=SYSCALL msg=audit(1700000512.000:1512): arch=c000003e syscall=2 success=yes exit=0 pid=1512 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000512.000:1512):
+type=SYSCALL msg=audit(1700000513.000:1513): arch=c000003e syscall=2 success=yes exit=0 pid=1513 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000513.000:1513):
+type=SYSCALL msg=audit(1700000514.000:1514): arch=c000003e syscall=2 success=yes exit=0 pid=1514 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000514.000:1514):
+type=SYSCALL msg=audit(1700000515.000:1515): arch=c000003e syscall=2 success=yes exit=0 pid=1515 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000515.000:1515):
+type=SYSCALL msg=audit(1700000516.000:1516): arch=c000003e syscall=2 success=yes exit=0 pid=1516 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000516.000:1516):
+type=SYSCALL msg=audit(1700000517.000:1517): arch=c000003e syscall=2 success=yes exit=0 pid=1517 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000517.000:1517):
+type=SYSCALL msg=audit(1700000518.000:1518): arch=c000003e syscall=2 success=yes exit=0 pid=1518 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000518.000:1518):
+type=SYSCALL msg=audit(1700000519.000:1519): arch=c000003e syscall=2 success=yes exit=0 pid=1519 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000519.000:1519):
+type=SYSCALL msg=audit(1700000520.000:1520): arch=c000003e syscall=2 success=yes exit=0 pid=1520 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000520.000:1520):
+type=SYSCALL msg=audit(1700000521.000:1521): arch=c000003e syscall=2 success=yes exit=0 pid=1521 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000521.000:1521):
+type=SYSCALL msg=audit(1700000522.000:1522): arch=c000003e syscall=2 success=yes exit=0 pid=1522 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000522.000:1522):
+type=SYSCALL msg=audit(1700000523.000:1523): arch=c000003e syscall=2 success=yes exit=0 pid=1523 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000523.000:1523):
+type=SYSCALL msg=audit(1700000524.000:1524): arch=c000003e syscall=2 success=yes exit=0 pid=1524 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000524.000:1524):
+type=SYSCALL msg=audit(1700000525.000:1525): arch=c000003e syscall=2 success=yes exit=0 pid=1525 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000525.000:1525):
+type=SYSCALL msg=audit(1700000526.000:1526): arch=c000003e syscall=2 success=yes exit=0 pid=1526 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000526.000:1526):
+type=SYSCALL msg=audit(1700000527.000:1527): arch=c000003e syscall=2 success=yes exit=0 pid=1527 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000527.000:1527):
+type=SYSCALL msg=audit(1700000528.000:1528): arch=c000003e syscall=2 success=yes exit=0 pid=1528 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000528.000:1528):
+type=SYSCALL msg=audit(1700000529.000:1529): arch=c000003e syscall=2 success=yes exit=0 pid=1529 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000529.000:1529):
+type=SYSCALL msg=audit(1700000530.000:1530): arch=c000003e syscall=2 success=yes exit=0 pid=1530 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000530.000:1530):
+type=SYSCALL msg=audit(1700000531.000:1531): arch=c000003e syscall=2 success=yes exit=0 pid=1531 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000531.000:1531):
+type=SYSCALL msg=audit(1700000532.000:1532): arch=c000003e syscall=2 success=yes exit=0 pid=1532 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000532.000:1532):
+type=SYSCALL msg=audit(1700000533.000:1533): arch=c000003e syscall=2 success=yes exit=0 pid=1533 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000533.000:1533):
+type=SYSCALL msg=audit(1700000534.000:1534): arch=c000003e syscall=2 success=yes exit=0 pid=1534 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000534.000:1534):
+type=SYSCALL msg=audit(1700000535.000:1535): arch=c000003e syscall=2 success=yes exit=0 pid=1535 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000535.000:1535):
+type=SYSCALL msg=audit(1700000536.000:1536): arch=c000003e syscall=2 success=yes exit=0 pid=1536 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000536.000:1536):
+type=SYSCALL msg=audit(1700000537.000:1537): arch=c000003e syscall=2 success=yes exit=0 pid=1537 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000537.000:1537):
+type=SYSCALL msg=audit(1700000538.000:1538): arch=c000003e syscall=2 success=yes exit=0 pid=1538 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000538.000:1538):
+type=SYSCALL msg=audit(1700000539.000:1539): arch=c000003e syscall=2 success=yes exit=0 pid=1539 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000539.000:1539):
+type=SYSCALL msg=audit(1700000540.000:1540): arch=c000003e syscall=2 success=yes exit=0 pid=1540 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000540.000:1540):
+type=SYSCALL msg=audit(1700000541.000:1541): arch=c000003e syscall=2 success=yes exit=0 pid=1541 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000541.000:1541):
+type=SYSCALL msg=audit(1700000542.000:1542): arch=c000003e syscall=2 success=yes exit=0 pid=1542 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000542.000:1542):
+type=SYSCALL msg=audit(1700000543.000:1543): arch=c000003e syscall=2 success=yes exit=0 pid=1543 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000543.000:1543):
+type=SYSCALL msg=audit(1700000544.000:1544): arch=c000003e syscall=2 success=yes exit=0 pid=1544 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000544.000:1544):
+type=SYSCALL msg=audit(1700000545.000:1545): arch=c000003e syscall=2 success=yes exit=0 pid=1545 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000545.000:1545):
+type=SYSCALL msg=audit(1700000546.000:1546): arch=c000003e syscall=2 success=yes exit=0 pid=1546 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000546.000:1546):
+type=SYSCALL msg=audit(1700000547.000:1547): arch=c000003e syscall=2 success=yes exit=0 pid=1547 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000547.000:1547):
+type=SYSCALL msg=audit(1700000548.000:1548): arch=c000003e syscall=2 success=yes exit=0 pid=1548 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000548.000:1548):
+type=SYSCALL msg=audit(1700000549.000:1549): arch=c000003e syscall=2 success=yes exit=0 pid=1549 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000549.000:1549):
+type=SYSCALL msg=audit(1700000550.000:1550): arch=c000003e syscall=2 success=yes exit=0 pid=1550 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000550.000:1550):
+type=SYSCALL msg=audit(1700000551.000:1551): arch=c000003e syscall=2 success=yes exit=0 pid=1551 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000551.000:1551):
+type=SYSCALL msg=audit(1700000552.000:1552): arch=c000003e syscall=2 success=yes exit=0 pid=1552 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000552.000:1552):
+type=SYSCALL msg=audit(1700000553.000:1553): arch=c000003e syscall=2 success=yes exit=0 pid=1553 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000553.000:1553):
+type=SYSCALL msg=audit(1700000554.000:1554): arch=c000003e syscall=2 success=yes exit=0 pid=1554 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000554.000:1554):
+type=SYSCALL msg=audit(1700000555.000:1555): arch=c000003e syscall=2 success=yes exit=0 pid=1555 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000555.000:1555):
+type=SYSCALL msg=audit(1700000556.000:1556): arch=c000003e syscall=2 success=yes exit=0 pid=1556 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000556.000:1556):
+type=SYSCALL msg=audit(1700000557.000:1557): arch=c000003e syscall=2 success=yes exit=0 pid=1557 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000557.000:1557):
+type=SYSCALL msg=audit(1700000558.000:1558): arch=c000003e syscall=2 success=yes exit=0 pid=1558 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000558.000:1558):
+type=SYSCALL msg=audit(1700000559.000:1559): arch=c000003e syscall=2 success=yes exit=0 pid=1559 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000559.000:1559):
+type=SYSCALL msg=audit(1700000560.000:1560): arch=c000003e syscall=2 success=yes exit=0 pid=1560 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000560.000:1560):
+type=SYSCALL msg=audit(1700000561.000:1561): arch=c000003e syscall=2 success=yes exit=0 pid=1561 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000561.000:1561):
+type=SYSCALL msg=audit(1700000562.000:1562): arch=c000003e syscall=2 success=yes exit=0 pid=1562 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000562.000:1562):
+type=SYSCALL msg=audit(1700000563.000:1563): arch=c000003e syscall=2 success=yes exit=0 pid=1563 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000563.000:1563):
+type=SYSCALL msg=audit(1700000564.000:1564): arch=c000003e syscall=2 success=yes exit=0 pid=1564 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000564.000:1564):
+type=SYSCALL msg=audit(1700000565.000:1565): arch=c000003e syscall=2 success=yes exit=0 pid=1565 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000565.000:1565):
+type=SYSCALL msg=audit(1700000566.000:1566): arch=c000003e syscall=2 success=yes exit=0 pid=1566 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000566.000:1566):
+type=SYSCALL msg=audit(1700000567.000:1567): arch=c000003e syscall=2 success=yes exit=0 pid=1567 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000567.000:1567):
+type=SYSCALL msg=audit(1700000568.000:1568): arch=c000003e syscall=2 success=yes exit=0 pid=1568 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000568.000:1568):
+type=SYSCALL msg=audit(1700000569.000:1569): arch=c000003e syscall=2 success=yes exit=0 pid=1569 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000569.000:1569):
+type=SYSCALL msg=audit(1700000570.000:1570): arch=c000003e syscall=2 success=yes exit=0 pid=1570 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000570.000:1570):
+type=SYSCALL msg=audit(1700000571.000:1571): arch=c000003e syscall=2 success=yes exit=0 pid=1571 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000571.000:1571):
+type=SYSCALL msg=audit(1700000572.000:1572): arch=c000003e syscall=2 success=yes exit=0 pid=1572 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000572.000:1572):
+type=SYSCALL msg=audit(1700000573.000:1573): arch=c000003e syscall=2 success=yes exit=0 pid=1573 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000573.000:1573):
+type=SYSCALL msg=audit(1700000574.000:1574): arch=c000003e syscall=2 success=yes exit=0 pid=1574 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000574.000:1574):
+type=SYSCALL msg=audit(1700000575.000:1575): arch=c000003e syscall=2 success=yes exit=0 pid=1575 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000575.000:1575):
+type=SYSCALL msg=audit(1700000576.000:1576): arch=c000003e syscall=2 success=yes exit=0 pid=1576 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000576.000:1576):
+type=SYSCALL msg=audit(1700000577.000:1577): arch=c000003e syscall=2 success=yes exit=0 pid=1577 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000577.000:1577):
+type=SYSCALL msg=audit(1700000578.000:1578): arch=c000003e syscall=2 success=yes exit=0 pid=1578 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000578.000:1578):
+type=SYSCALL msg=audit(1700000579.000:1579): arch=c000003e syscall=2 success=yes exit=0 pid=1579 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000579.000:1579):
+type=SYSCALL msg=audit(1700000580.000:1580): arch=c000003e syscall=2 success=yes exit=0 pid=1580 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000580.000:1580):
+type=SYSCALL msg=audit(1700000581.000:1581): arch=c000003e syscall=2 success=yes exit=0 pid=1581 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000581.000:1581):
+type=SYSCALL msg=audit(1700000582.000:1582): arch=c000003e syscall=2 success=yes exit=0 pid=1582 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000582.000:1582):
+type=SYSCALL msg=audit(1700000583.000:1583): arch=c000003e syscall=2 success=yes exit=0 pid=1583 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000583.000:1583):
+type=SYSCALL msg=audit(1700000584.000:1584): arch=c000003e syscall=2 success=yes exit=0 pid=1584 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000584.000:1584):
+type=SYSCALL msg=audit(1700000585.000:1585): arch=c000003e syscall=2 success=yes exit=0 pid=1585 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000585.000:1585):
+type=SYSCALL msg=audit(1700000586.000:1586): arch=c000003e syscall=2 success=yes exit=0 pid=1586 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000586.000:1586):
+type=SYSCALL msg=audit(1700000587.000:1587): arch=c000003e syscall=2 success=yes exit=0 pid=1587 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000587.000:1587):
+type=SYSCALL msg=audit(1700000588.000:1588): arch=c000003e syscall=2 success=yes exit=0 pid=1588 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000588.000:1588):
+type=SYSCALL msg=audit(1700000589.000:1589): arch=c000003e syscall=2 success=yes exit=0 pid=1589 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000589.000:1589):
+type=SYSCALL msg=audit(1700000590.000:1590): arch=c000003e syscall=2 success=yes exit=0 pid=1590 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000590.000:1590):
+type=SYSCALL msg=audit(1700000591.000:1591): arch=c000003e syscall=2 success=yes exit=0 pid=1591 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000591.000:1591):
+type=SYSCALL msg=audit(1700000592.000:1592): arch=c000003e syscall=2 success=yes exit=0 pid=1592 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000592.000:1592):
+type=SYSCALL msg=audit(1700000593.000:1593): arch=c000003e syscall=2 success=yes exit=0 pid=1593 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000593.000:1593):
+type=SYSCALL msg=audit(1700000594.000:1594): arch=c000003e syscall=2 success=yes exit=0 pid=1594 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000594.000:1594):
+type=SYSCALL msg=audit(1700000595.000:1595): arch=c000003e syscall=2 success=yes exit=0 pid=1595 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000595.000:1595):
+type=SYSCALL msg=audit(1700000596.000:1596): arch=c000003e syscall=2 success=yes exit=0 pid=1596 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000596.000:1596):
+type=SYSCALL msg=audit(1700000597.000:1597): arch=c000003e syscall=2 success=yes exit=0 pid=1597 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000597.000:1597):
+type=SYSCALL msg=audit(1700000598.000:1598): arch=c000003e syscall=2 success=yes exit=0 pid=1598 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000598.000:1598):
+type=SYSCALL msg=audit(1700000599.000:1599): arch=c000003e syscall=2 success=yes exit=0 pid=1599 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000599.000:1599):
+type=SYSCALL msg=audit(1700000600.000:1600): arch=c000003e syscall=2 success=yes exit=0 pid=1600 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000600.000:1600):
+type=SYSCALL msg=audit(1700000601.000:1601): arch=c000003e syscall=2 success=yes exit=0 pid=1601 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000601.000:1601):
+type=SYSCALL msg=audit(1700000602.000:1602): arch=c000003e syscall=2 success=yes exit=0 pid=1602 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000602.000:1602):
+type=SYSCALL msg=audit(1700000603.000:1603): arch=c000003e syscall=2 success=yes exit=0 pid=1603 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000603.000:1603):
+type=SYSCALL msg=audit(1700000604.000:1604): arch=c000003e syscall=2 success=yes exit=0 pid=1604 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000604.000:1604):
+type=SYSCALL msg=audit(1700000605.000:1605): arch=c000003e syscall=2 success=yes exit=0 pid=1605 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000605.000:1605):
+type=SYSCALL msg=audit(1700000606.000:1606): arch=c000003e syscall=2 success=yes exit=0 pid=1606 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000606.000:1606):
+type=SYSCALL msg=audit(1700000607.000:1607): arch=c000003e syscall=2 success=yes exit=0 pid=1607 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000607.000:1607):
+type=SYSCALL msg=audit(1700000608.000:1608): arch=c000003e syscall=2 success=yes exit=0 pid=1608 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000608.000:1608):
+type=SYSCALL msg=audit(1700000609.000:1609): arch=c000003e syscall=2 success=yes exit=0 pid=1609 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000609.000:1609):
+type=SYSCALL msg=audit(1700000610.000:1610): arch=c000003e syscall=2 success=yes exit=0 pid=1610 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000610.000:1610):
+type=SYSCALL msg=audit(1700000611.000:1611): arch=c000003e syscall=2 success=yes exit=0 pid=1611 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000611.000:1611):
+type=SYSCALL msg=audit(1700000612.000:1612): arch=c000003e syscall=2 success=yes exit=0 pid=1612 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000612.000:1612):
+type=SYSCALL msg=audit(1700000613.000:1613): arch=c000003e syscall=2 success=yes exit=0 pid=1613 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000613.000:1613):
+type=SYSCALL msg=audit(1700000614.000:1614): arch=c000003e syscall=2 success=yes exit=0 pid=1614 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000614.000:1614):
+type=SYSCALL msg=audit(1700000615.000:1615): arch=c000003e syscall=2 success=yes exit=0 pid=1615 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000615.000:1615):
+type=SYSCALL msg=audit(1700000616.000:1616): arch=c000003e syscall=2 success=yes exit=0 pid=1616 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000616.000:1616):
+type=SYSCALL msg=audit(1700000617.000:1617): arch=c000003e syscall=2 success=yes exit=0 pid=1617 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000617.000:1617):
+type=SYSCALL msg=audit(1700000618.000:1618): arch=c000003e syscall=2 success=yes exit=0 pid=1618 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000618.000:1618):
+type=SYSCALL msg=audit(1700000619.000:1619): arch=c000003e syscall=2 success=yes exit=0 pid=1619 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000619.000:1619):
+type=SYSCALL msg=audit(1700000620.000:1620): arch=c000003e syscall=2 success=yes exit=0 pid=1620 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000620.000:1620):
+type=SYSCALL msg=audit(1700000621.000:1621): arch=c000003e syscall=2 success=yes exit=0 pid=1621 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000621.000:1621):
+type=SYSCALL msg=audit(1700000622.000:1622): arch=c000003e syscall=2 success=yes exit=0 pid=1622 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000622.000:1622):
+type=SYSCALL msg=audit(1700000623.000:1623): arch=c000003e syscall=2 success=yes exit=0 pid=1623 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000623.000:1623):
+type=SYSCALL msg=audit(1700000624.000:1624): arch=c000003e syscall=2 success=yes exit=0 pid=1624 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000624.000:1624):
+type=SYSCALL msg=audit(1700000625.000:1625): arch=c000003e syscall=2 success=yes exit=0 pid=1625 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000625.000:1625):
+type=SYSCALL msg=audit(1700000626.000:1626): arch=c000003e syscall=2 success=yes exit=0 pid=1626 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000626.000:1626):
+type=SYSCALL msg=audit(1700000627.000:1627): arch=c000003e syscall=2 success=yes exit=0 pid=1627 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000627.000:1627):
+type=SYSCALL msg=audit(1700000628.000:1628): arch=c000003e syscall=2 success=yes exit=0 pid=1628 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000628.000:1628):
+type=SYSCALL msg=audit(1700000629.000:1629): arch=c000003e syscall=2 success=yes exit=0 pid=1629 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000629.000:1629):
+type=SYSCALL msg=audit(1700000630.000:1630): arch=c000003e syscall=2 success=yes exit=0 pid=1630 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000630.000:1630):
+type=SYSCALL msg=audit(1700000631.000:1631): arch=c000003e syscall=2 success=yes exit=0 pid=1631 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000631.000:1631):
+type=SYSCALL msg=audit(1700000632.000:1632): arch=c000003e syscall=2 success=yes exit=0 pid=1632 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000632.000:1632):
+type=SYSCALL msg=audit(1700000633.000:1633): arch=c000003e syscall=2 success=yes exit=0 pid=1633 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000633.000:1633):
+type=SYSCALL msg=audit(1700000634.000:1634): arch=c000003e syscall=2 success=yes exit=0 pid=1634 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000634.000:1634):
+type=SYSCALL msg=audit(1700000635.000:1635): arch=c000003e syscall=2 success=yes exit=0 pid=1635 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000635.000:1635):
+type=SYSCALL msg=audit(1700000636.000:1636): arch=c000003e syscall=2 success=yes exit=0 pid=1636 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000636.000:1636):
+type=SYSCALL msg=audit(1700000637.000:1637): arch=c000003e syscall=2 success=yes exit=0 pid=1637 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000637.000:1637):
+type=SYSCALL msg=audit(1700000638.000:1638): arch=c000003e syscall=2 success=yes exit=0 pid=1638 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000638.000:1638):
+type=SYSCALL msg=audit(1700000639.000:1639): arch=c000003e syscall=2 success=yes exit=0 pid=1639 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000639.000:1639):
+type=SYSCALL msg=audit(1700000640.000:1640): arch=c000003e syscall=2 success=yes exit=0 pid=1640 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000640.000:1640):
+type=SYSCALL msg=audit(1700000641.000:1641): arch=c000003e syscall=2 success=yes exit=0 pid=1641 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000641.000:1641):
+type=SYSCALL msg=audit(1700000642.000:1642): arch=c000003e syscall=2 success=yes exit=0 pid=1642 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000642.000:1642):
+type=SYSCALL msg=audit(1700000643.000:1643): arch=c000003e syscall=2 success=yes exit=0 pid=1643 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000643.000:1643):
+type=SYSCALL msg=audit(1700000644.000:1644): arch=c000003e syscall=2 success=yes exit=0 pid=1644 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000644.000:1644):
+type=SYSCALL msg=audit(1700000645.000:1645): arch=c000003e syscall=2 success=yes exit=0 pid=1645 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000645.000:1645):
+type=SYSCALL msg=audit(1700000646.000:1646): arch=c000003e syscall=2 success=yes exit=0 pid=1646 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000646.000:1646):
+type=SYSCALL msg=audit(1700000647.000:1647): arch=c000003e syscall=2 success=yes exit=0 pid=1647 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000647.000:1647):
+type=SYSCALL msg=audit(1700000648.000:1648): arch=c000003e syscall=2 success=yes exit=0 pid=1648 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000648.000:1648):
+type=SYSCALL msg=audit(1700000649.000:1649): arch=c000003e syscall=2 success=yes exit=0 pid=1649 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000649.000:1649):
+type=SYSCALL msg=audit(1700000650.000:1650): arch=c000003e syscall=2 success=yes exit=0 pid=1650 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000650.000:1650):
+type=SYSCALL msg=audit(1700000651.000:1651): arch=c000003e syscall=2 success=yes exit=0 pid=1651 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000651.000:1651):
+type=SYSCALL msg=audit(1700000652.000:1652): arch=c000003e syscall=2 success=yes exit=0 pid=1652 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000652.000:1652):
+type=SYSCALL msg=audit(1700000653.000:1653): arch=c000003e syscall=2 success=yes exit=0 pid=1653 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000653.000:1653):
+type=SYSCALL msg=audit(1700000654.000:1654): arch=c000003e syscall=2 success=yes exit=0 pid=1654 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000654.000:1654):
+type=SYSCALL msg=audit(1700000655.000:1655): arch=c000003e syscall=2 success=yes exit=0 pid=1655 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000655.000:1655):
+type=SYSCALL msg=audit(1700000656.000:1656): arch=c000003e syscall=2 success=yes exit=0 pid=1656 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000656.000:1656):
+type=SYSCALL msg=audit(1700000657.000:1657): arch=c000003e syscall=2 success=yes exit=0 pid=1657 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000657.000:1657):
+type=SYSCALL msg=audit(1700000658.000:1658): arch=c000003e syscall=2 success=yes exit=0 pid=1658 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000658.000:1658):
+type=SYSCALL msg=audit(1700000659.000:1659): arch=c000003e syscall=2 success=yes exit=0 pid=1659 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000659.000:1659):
+type=SYSCALL msg=audit(1700000660.000:1660): arch=c000003e syscall=2 success=yes exit=0 pid=1660 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000660.000:1660):
+type=SYSCALL msg=audit(1700000661.000:1661): arch=c000003e syscall=2 success=yes exit=0 pid=1661 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000661.000:1661):
+type=SYSCALL msg=audit(1700000662.000:1662): arch=c000003e syscall=2 success=yes exit=0 pid=1662 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000662.000:1662):
+type=SYSCALL msg=audit(1700000663.000:1663): arch=c000003e syscall=2 success=yes exit=0 pid=1663 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000663.000:1663):
+type=SYSCALL msg=audit(1700000664.000:1664): arch=c000003e syscall=2 success=yes exit=0 pid=1664 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000664.000:1664):
+type=SYSCALL msg=audit(1700000665.000:1665): arch=c000003e syscall=2 success=yes exit=0 pid=1665 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000665.000:1665):
+type=SYSCALL msg=audit(1700000666.000:1666): arch=c000003e syscall=2 success=yes exit=0 pid=1666 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000666.000:1666):
+type=SYSCALL msg=audit(1700000667.000:1667): arch=c000003e syscall=2 success=yes exit=0 pid=1667 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000667.000:1667):
+type=SYSCALL msg=audit(1700000668.000:1668): arch=c000003e syscall=2 success=yes exit=0 pid=1668 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000668.000:1668):
+type=SYSCALL msg=audit(1700000669.000:1669): arch=c000003e syscall=2 success=yes exit=0 pid=1669 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000669.000:1669):
+type=SYSCALL msg=audit(1700000670.000:1670): arch=c000003e syscall=2 success=yes exit=0 pid=1670 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000670.000:1670):
+type=SYSCALL msg=audit(1700000671.000:1671): arch=c000003e syscall=2 success=yes exit=0 pid=1671 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000671.000:1671):
+type=SYSCALL msg=audit(1700000672.000:1672): arch=c000003e syscall=2 success=yes exit=0 pid=1672 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000672.000:1672):
+type=SYSCALL msg=audit(1700000673.000:1673): arch=c000003e syscall=2 success=yes exit=0 pid=1673 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000673.000:1673):
+type=SYSCALL msg=audit(1700000674.000:1674): arch=c000003e syscall=2 success=yes exit=0 pid=1674 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000674.000:1674):
+type=SYSCALL msg=audit(1700000675.000:1675): arch=c000003e syscall=2 success=yes exit=0 pid=1675 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000675.000:1675):
+type=SYSCALL msg=audit(1700000676.000:1676): arch=c000003e syscall=2 success=yes exit=0 pid=1676 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000676.000:1676):
+type=SYSCALL msg=audit(1700000677.000:1677): arch=c000003e syscall=2 success=yes exit=0 pid=1677 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000677.000:1677):
+type=SYSCALL msg=audit(1700000678.000:1678): arch=c000003e syscall=2 success=yes exit=0 pid=1678 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000678.000:1678):
+type=SYSCALL msg=audit(1700000679.000:1679): arch=c000003e syscall=2 success=yes exit=0 pid=1679 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000679.000:1679):
+type=SYSCALL msg=audit(1700000680.000:1680): arch=c000003e syscall=2 success=yes exit=0 pid=1680 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000680.000:1680):
+type=SYSCALL msg=audit(1700000681.000:1681): arch=c000003e syscall=2 success=yes exit=0 pid=1681 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000681.000:1681):
+type=SYSCALL msg=audit(1700000682.000:1682): arch=c000003e syscall=2 success=yes exit=0 pid=1682 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000682.000:1682):
+type=SYSCALL msg=audit(1700000683.000:1683): arch=c000003e syscall=2 success=yes exit=0 pid=1683 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000683.000:1683):
+type=SYSCALL msg=audit(1700000684.000:1684): arch=c000003e syscall=2 success=yes exit=0 pid=1684 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000684.000:1684):
+type=SYSCALL msg=audit(1700000685.000:1685): arch=c000003e syscall=2 success=yes exit=0 pid=1685 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000685.000:1685):
+type=SYSCALL msg=audit(1700000686.000:1686): arch=c000003e syscall=2 success=yes exit=0 pid=1686 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000686.000:1686):
+type=SYSCALL msg=audit(1700000687.000:1687): arch=c000003e syscall=2 success=yes exit=0 pid=1687 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000687.000:1687):
+type=SYSCALL msg=audit(1700000688.000:1688): arch=c000003e syscall=2 success=yes exit=0 pid=1688 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000688.000:1688):
+type=SYSCALL msg=audit(1700000689.000:1689): arch=c000003e syscall=2 success=yes exit=0 pid=1689 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000689.000:1689):
+type=SYSCALL msg=audit(1700000690.000:1690): arch=c000003e syscall=2 success=yes exit=0 pid=1690 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000690.000:1690):
+type=SYSCALL msg=audit(1700000691.000:1691): arch=c000003e syscall=2 success=yes exit=0 pid=1691 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000691.000:1691):
+type=SYSCALL msg=audit(1700000692.000:1692): arch=c000003e syscall=2 success=yes exit=0 pid=1692 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000692.000:1692):
+type=SYSCALL msg=audit(1700000693.000:1693): arch=c000003e syscall=2 success=yes exit=0 pid=1693 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000693.000:1693):
+type=SYSCALL msg=audit(1700000694.000:1694): arch=c000003e syscall=2 success=yes exit=0 pid=1694 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000694.000:1694):
+type=SYSCALL msg=audit(1700000695.000:1695): arch=c000003e syscall=2 success=yes exit=0 pid=1695 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000695.000:1695):
+type=SYSCALL msg=audit(1700000696.000:1696): arch=c000003e syscall=2 success=yes exit=0 pid=1696 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000696.000:1696):
+type=SYSCALL msg=audit(1700000697.000:1697): arch=c000003e syscall=2 success=yes exit=0 pid=1697 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000697.000:1697):
+type=SYSCALL msg=audit(1700000698.000:1698): arch=c000003e syscall=2 success=yes exit=0 pid=1698 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000698.000:1698):
+type=SYSCALL msg=audit(1700000699.000:1699): arch=c000003e syscall=2 success=yes exit=0 pid=1699 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000699.000:1699):
+type=SYSCALL msg=audit(1700000700.000:1700): arch=c000003e syscall=2 success=yes exit=0 pid=1700 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000700.000:1700):
+type=SYSCALL msg=audit(1700000701.000:1701): arch=c000003e syscall=2 success=yes exit=0 pid=1701 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000701.000:1701):
+type=SYSCALL msg=audit(1700000702.000:1702): arch=c000003e syscall=2 success=yes exit=0 pid=1702 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000702.000:1702):
+type=SYSCALL msg=audit(1700000703.000:1703): arch=c000003e syscall=2 success=yes exit=0 pid=1703 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000703.000:1703):
+type=SYSCALL msg=audit(1700000704.000:1704): arch=c000003e syscall=2 success=yes exit=0 pid=1704 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000704.000:1704):
+type=SYSCALL msg=audit(1700000705.000:1705): arch=c000003e syscall=2 success=yes exit=0 pid=1705 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000705.000:1705):
+type=SYSCALL msg=audit(1700000706.000:1706): arch=c000003e syscall=2 success=yes exit=0 pid=1706 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000706.000:1706):
+type=SYSCALL msg=audit(1700000707.000:1707): arch=c000003e syscall=2 success=yes exit=0 pid=1707 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000707.000:1707):
+type=SYSCALL msg=audit(1700000708.000:1708): arch=c000003e syscall=2 success=yes exit=0 pid=1708 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000708.000:1708):
+type=SYSCALL msg=audit(1700000709.000:1709): arch=c000003e syscall=2 success=yes exit=0 pid=1709 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000709.000:1709):
+type=SYSCALL msg=audit(1700000710.000:1710): arch=c000003e syscall=2 success=yes exit=0 pid=1710 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000710.000:1710):
+type=SYSCALL msg=audit(1700000711.000:1711): arch=c000003e syscall=2 success=yes exit=0 pid=1711 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000711.000:1711):
+type=SYSCALL msg=audit(1700000712.000:1712): arch=c000003e syscall=2 success=yes exit=0 pid=1712 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000712.000:1712):
+type=SYSCALL msg=audit(1700000713.000:1713): arch=c000003e syscall=2 success=yes exit=0 pid=1713 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000713.000:1713):
+type=SYSCALL msg=audit(1700000714.000:1714): arch=c000003e syscall=2 success=yes exit=0 pid=1714 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000714.000:1714):
+type=SYSCALL msg=audit(1700000715.000:1715): arch=c000003e syscall=2 success=yes exit=0 pid=1715 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000715.000:1715):
+type=SYSCALL msg=audit(1700000716.000:1716): arch=c000003e syscall=2 success=yes exit=0 pid=1716 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000716.000:1716):
+type=SYSCALL msg=audit(1700000717.000:1717): arch=c000003e syscall=2 success=yes exit=0 pid=1717 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000717.000:1717):
+type=SYSCALL msg=audit(1700000718.000:1718): arch=c000003e syscall=2 success=yes exit=0 pid=1718 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000718.000:1718):
+type=SYSCALL msg=audit(1700000719.000:1719): arch=c000003e syscall=2 success=yes exit=0 pid=1719 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000719.000:1719):
+type=SYSCALL msg=audit(1700000720.000:1720): arch=c000003e syscall=2 success=yes exit=0 pid=1720 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000720.000:1720):
+type=SYSCALL msg=audit(1700000721.000:1721): arch=c000003e syscall=2 success=yes exit=0 pid=1721 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000721.000:1721):
+type=SYSCALL msg=audit(1700000722.000:1722): arch=c000003e syscall=2 success=yes exit=0 pid=1722 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000722.000:1722):
+type=SYSCALL msg=audit(1700000723.000:1723): arch=c000003e syscall=2 success=yes exit=0 pid=1723 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000723.000:1723):
+type=SYSCALL msg=audit(1700000724.000:1724): arch=c000003e syscall=2 success=yes exit=0 pid=1724 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000724.000:1724):
+type=SYSCALL msg=audit(1700000725.000:1725): arch=c000003e syscall=2 success=yes exit=0 pid=1725 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000725.000:1725):
+type=SYSCALL msg=audit(1700000726.000:1726): arch=c000003e syscall=2 success=yes exit=0 pid=1726 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000726.000:1726):
+type=SYSCALL msg=audit(1700000727.000:1727): arch=c000003e syscall=2 success=yes exit=0 pid=1727 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000727.000:1727):
+type=SYSCALL msg=audit(1700000728.000:1728): arch=c000003e syscall=2 success=yes exit=0 pid=1728 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000728.000:1728):
+type=SYSCALL msg=audit(1700000729.000:1729): arch=c000003e syscall=2 success=yes exit=0 pid=1729 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000729.000:1729):
+type=SYSCALL msg=audit(1700000730.000:1730): arch=c000003e syscall=2 success=yes exit=0 pid=1730 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000730.000:1730):
+type=SYSCALL msg=audit(1700000731.000:1731): arch=c000003e syscall=2 success=yes exit=0 pid=1731 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000731.000:1731):
+type=SYSCALL msg=audit(1700000732.000:1732): arch=c000003e syscall=2 success=yes exit=0 pid=1732 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000732.000:1732):
+type=SYSCALL msg=audit(1700000733.000:1733): arch=c000003e syscall=2 success=yes exit=0 pid=1733 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000733.000:1733):
+type=SYSCALL msg=audit(1700000734.000:1734): arch=c000003e syscall=2 success=yes exit=0 pid=1734 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000734.000:1734):
+type=SYSCALL msg=audit(1700000735.000:1735): arch=c000003e syscall=2 success=yes exit=0 pid=1735 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000735.000:1735):
+type=SYSCALL msg=audit(1700000736.000:1736): arch=c000003e syscall=2 success=yes exit=0 pid=1736 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000736.000:1736):
+type=SYSCALL msg=audit(1700000737.000:1737): arch=c000003e syscall=2 success=yes exit=0 pid=1737 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000737.000:1737):
+type=SYSCALL msg=audit(1700000738.000:1738): arch=c000003e syscall=2 success=yes exit=0 pid=1738 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000738.000:1738):
+type=SYSCALL msg=audit(1700000739.000:1739): arch=c000003e syscall=2 success=yes exit=0 pid=1739 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000739.000:1739):
+type=SYSCALL msg=audit(1700000740.000:1740): arch=c000003e syscall=2 success=yes exit=0 pid=1740 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000740.000:1740):
+type=SYSCALL msg=audit(1700000741.000:1741): arch=c000003e syscall=2 success=yes exit=0 pid=1741 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000741.000:1741):
+type=SYSCALL msg=audit(1700000742.000:1742): arch=c000003e syscall=2 success=yes exit=0 pid=1742 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000742.000:1742):
+type=SYSCALL msg=audit(1700000743.000:1743): arch=c000003e syscall=2 success=yes exit=0 pid=1743 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000743.000:1743):
+type=SYSCALL msg=audit(1700000744.000:1744): arch=c000003e syscall=2 success=yes exit=0 pid=1744 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000744.000:1744):
+type=SYSCALL msg=audit(1700000745.000:1745): arch=c000003e syscall=2 success=yes exit=0 pid=1745 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000745.000:1745):
+type=SYSCALL msg=audit(1700000746.000:1746): arch=c000003e syscall=2 success=yes exit=0 pid=1746 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000746.000:1746):
+type=SYSCALL msg=audit(1700000747.000:1747): arch=c000003e syscall=2 success=yes exit=0 pid=1747 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000747.000:1747):
+type=SYSCALL msg=audit(1700000748.000:1748): arch=c000003e syscall=2 success=yes exit=0 pid=1748 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000748.000:1748):
+type=SYSCALL msg=audit(1700000749.000:1749): arch=c000003e syscall=2 success=yes exit=0 pid=1749 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000749.000:1749):
+type=SYSCALL msg=audit(1700000750.000:1750): arch=c000003e syscall=2 success=yes exit=0 pid=1750 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000750.000:1750):
+type=SYSCALL msg=audit(1700000751.000:1751): arch=c000003e syscall=2 success=yes exit=0 pid=1751 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000751.000:1751):
+type=SYSCALL msg=audit(1700000752.000:1752): arch=c000003e syscall=2 success=yes exit=0 pid=1752 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000752.000:1752):
+type=SYSCALL msg=audit(1700000753.000:1753): arch=c000003e syscall=2 success=yes exit=0 pid=1753 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000753.000:1753):
+type=SYSCALL msg=audit(1700000754.000:1754): arch=c000003e syscall=2 success=yes exit=0 pid=1754 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000754.000:1754):
+type=SYSCALL msg=audit(1700000755.000:1755): arch=c000003e syscall=2 success=yes exit=0 pid=1755 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000755.000:1755):
+type=SYSCALL msg=audit(1700000756.000:1756): arch=c000003e syscall=2 success=yes exit=0 pid=1756 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000756.000:1756):
+type=SYSCALL msg=audit(1700000757.000:1757): arch=c000003e syscall=2 success=yes exit=0 pid=1757 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000757.000:1757):
+type=SYSCALL msg=audit(1700000758.000:1758): arch=c000003e syscall=2 success=yes exit=0 pid=1758 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000758.000:1758):
+type=SYSCALL msg=audit(1700000759.000:1759): arch=c000003e syscall=2 success=yes exit=0 pid=1759 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000759.000:1759):
+type=SYSCALL msg=audit(1700000760.000:1760): arch=c000003e syscall=2 success=yes exit=0 pid=1760 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000760.000:1760):
+type=SYSCALL msg=audit(1700000761.000:1761): arch=c000003e syscall=2 success=yes exit=0 pid=1761 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000761.000:1761):
+type=SYSCALL msg=audit(1700000762.000:1762): arch=c000003e syscall=2 success=yes exit=0 pid=1762 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000762.000:1762):
+type=SYSCALL msg=audit(1700000763.000:1763): arch=c000003e syscall=2 success=yes exit=0 pid=1763 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000763.000:1763):
+type=SYSCALL msg=audit(1700000764.000:1764): arch=c000003e syscall=2 success=yes exit=0 pid=1764 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000764.000:1764):
+type=SYSCALL msg=audit(1700000765.000:1765): arch=c000003e syscall=2 success=yes exit=0 pid=1765 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000765.000:1765):
+type=SYSCALL msg=audit(1700000766.000:1766): arch=c000003e syscall=2 success=yes exit=0 pid=1766 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000766.000:1766):
+type=SYSCALL msg=audit(1700000767.000:1767): arch=c000003e syscall=2 success=yes exit=0 pid=1767 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000767.000:1767):
+type=SYSCALL msg=audit(1700000768.000:1768): arch=c000003e syscall=2 success=yes exit=0 pid=1768 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000768.000:1768):
+type=SYSCALL msg=audit(1700000769.000:1769): arch=c000003e syscall=2 success=yes exit=0 pid=1769 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000769.000:1769):
+type=SYSCALL msg=audit(1700000770.000:1770): arch=c000003e syscall=2 success=yes exit=0 pid=1770 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000770.000:1770):
+type=SYSCALL msg=audit(1700000771.000:1771): arch=c000003e syscall=2 success=yes exit=0 pid=1771 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000771.000:1771):
+type=SYSCALL msg=audit(1700000772.000:1772): arch=c000003e syscall=2 success=yes exit=0 pid=1772 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000772.000:1772):
+type=SYSCALL msg=audit(1700000773.000:1773): arch=c000003e syscall=2 success=yes exit=0 pid=1773 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000773.000:1773):
+type=SYSCALL msg=audit(1700000774.000:1774): arch=c000003e syscall=2 success=yes exit=0 pid=1774 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000774.000:1774):
+type=SYSCALL msg=audit(1700000775.000:1775): arch=c000003e syscall=2 success=yes exit=0 pid=1775 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000775.000:1775):
+type=SYSCALL msg=audit(1700000776.000:1776): arch=c000003e syscall=2 success=yes exit=0 pid=1776 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000776.000:1776):
+type=SYSCALL msg=audit(1700000777.000:1777): arch=c000003e syscall=2 success=yes exit=0 pid=1777 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000777.000:1777):
+type=SYSCALL msg=audit(1700000778.000:1778): arch=c000003e syscall=2 success=yes exit=0 pid=1778 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000778.000:1778):
+type=SYSCALL msg=audit(1700000779.000:1779): arch=c000003e syscall=2 success=yes exit=0 pid=1779 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000779.000:1779):
+type=SYSCALL msg=audit(1700000780.000:1780): arch=c000003e syscall=2 success=yes exit=0 pid=1780 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000780.000:1780):
+type=SYSCALL msg=audit(1700000781.000:1781): arch=c000003e syscall=2 success=yes exit=0 pid=1781 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000781.000:1781):
+type=SYSCALL msg=audit(1700000782.000:1782): arch=c000003e syscall=2 success=yes exit=0 pid=1782 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000782.000:1782):
+type=SYSCALL msg=audit(1700000783.000:1783): arch=c000003e syscall=2 success=yes exit=0 pid=1783 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000783.000:1783):
+type=SYSCALL msg=audit(1700000784.000:1784): arch=c000003e syscall=2 success=yes exit=0 pid=1784 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000784.000:1784):
+type=SYSCALL msg=audit(1700000785.000:1785): arch=c000003e syscall=2 success=yes exit=0 pid=1785 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000785.000:1785):
+type=SYSCALL msg=audit(1700000786.000:1786): arch=c000003e syscall=2 success=yes exit=0 pid=1786 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000786.000:1786):
+type=SYSCALL msg=audit(1700000787.000:1787): arch=c000003e syscall=2 success=yes exit=0 pid=1787 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000787.000:1787):
+type=SYSCALL msg=audit(1700000788.000:1788): arch=c000003e syscall=2 success=yes exit=0 pid=1788 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000788.000:1788):
+type=SYSCALL msg=audit(1700000789.000:1789): arch=c000003e syscall=2 success=yes exit=0 pid=1789 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000789.000:1789):
+type=SYSCALL msg=audit(1700000790.000:1790): arch=c000003e syscall=2 success=yes exit=0 pid=1790 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000790.000:1790):
+type=SYSCALL msg=audit(1700000791.000:1791): arch=c000003e syscall=2 success=yes exit=0 pid=1791 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000791.000:1791):
+type=SYSCALL msg=audit(1700000792.000:1792): arch=c000003e syscall=2 success=yes exit=0 pid=1792 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000792.000:1792):
+type=SYSCALL msg=audit(1700000793.000:1793): arch=c000003e syscall=2 success=yes exit=0 pid=1793 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000793.000:1793):
+type=SYSCALL msg=audit(1700000794.000:1794): arch=c000003e syscall=2 success=yes exit=0 pid=1794 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000794.000:1794):
+type=SYSCALL msg=audit(1700000795.000:1795): arch=c000003e syscall=2 success=yes exit=0 pid=1795 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000795.000:1795):
+type=SYSCALL msg=audit(1700000796.000:1796): arch=c000003e syscall=2 success=yes exit=0 pid=1796 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000796.000:1796):
+type=SYSCALL msg=audit(1700000797.000:1797): arch=c000003e syscall=2 success=yes exit=0 pid=1797 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000797.000:1797):
+type=SYSCALL msg=audit(1700000798.000:1798): arch=c000003e syscall=2 success=yes exit=0 pid=1798 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000798.000:1798):
+type=SYSCALL msg=audit(1700000799.000:1799): arch=c000003e syscall=2 success=yes exit=0 pid=1799 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000799.000:1799):
+type=SYSCALL msg=audit(1700000800.000:1800): arch=c000003e syscall=2 success=yes exit=0 pid=1800 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000800.000:1800):
+type=SYSCALL msg=audit(1700000801.000:1801): arch=c000003e syscall=2 success=yes exit=0 pid=1801 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000801.000:1801):
+type=SYSCALL msg=audit(1700000802.000:1802): arch=c000003e syscall=2 success=yes exit=0 pid=1802 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000802.000:1802):
+type=SYSCALL msg=audit(1700000803.000:1803): arch=c000003e syscall=2 success=yes exit=0 pid=1803 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000803.000:1803):
+type=SYSCALL msg=audit(1700000804.000:1804): arch=c000003e syscall=2 success=yes exit=0 pid=1804 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000804.000:1804):
+type=SYSCALL msg=audit(1700000805.000:1805): arch=c000003e syscall=2 success=yes exit=0 pid=1805 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000805.000:1805):
+type=SYSCALL msg=audit(1700000806.000:1806): arch=c000003e syscall=2 success=yes exit=0 pid=1806 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000806.000:1806):
+type=SYSCALL msg=audit(1700000807.000:1807): arch=c000003e syscall=2 success=yes exit=0 pid=1807 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000807.000:1807):
+type=SYSCALL msg=audit(1700000808.000:1808): arch=c000003e syscall=2 success=yes exit=0 pid=1808 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000808.000:1808):
+type=SYSCALL msg=audit(1700000809.000:1809): arch=c000003e syscall=2 success=yes exit=0 pid=1809 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000809.000:1809):
+type=SYSCALL msg=audit(1700000810.000:1810): arch=c000003e syscall=2 success=yes exit=0 pid=1810 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000810.000:1810):
+type=SYSCALL msg=audit(1700000811.000:1811): arch=c000003e syscall=2 success=yes exit=0 pid=1811 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000811.000:1811):
+type=SYSCALL msg=audit(1700000812.000:1812): arch=c000003e syscall=2 success=yes exit=0 pid=1812 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000812.000:1812):
+type=SYSCALL msg=audit(1700000813.000:1813): arch=c000003e syscall=2 success=yes exit=0 pid=1813 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000813.000:1813):
+type=SYSCALL msg=audit(1700000814.000:1814): arch=c000003e syscall=2 success=yes exit=0 pid=1814 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000814.000:1814):
+type=SYSCALL msg=audit(1700000815.000:1815): arch=c000003e syscall=2 success=yes exit=0 pid=1815 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000815.000:1815):
+type=SYSCALL msg=audit(1700000816.000:1816): arch=c000003e syscall=2 success=yes exit=0 pid=1816 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000816.000:1816):
+type=SYSCALL msg=audit(1700000817.000:1817): arch=c000003e syscall=2 success=yes exit=0 pid=1817 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000817.000:1817):
+type=SYSCALL msg=audit(1700000818.000:1818): arch=c000003e syscall=2 success=yes exit=0 pid=1818 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000818.000:1818):
+type=SYSCALL msg=audit(1700000819.000:1819): arch=c000003e syscall=2 success=yes exit=0 pid=1819 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000819.000:1819):
+type=SYSCALL msg=audit(1700000820.000:1820): arch=c000003e syscall=2 success=yes exit=0 pid=1820 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000820.000:1820):
+type=SYSCALL msg=audit(1700000821.000:1821): arch=c000003e syscall=2 success=yes exit=0 pid=1821 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000821.000:1821):
+type=SYSCALL msg=audit(1700000822.000:1822): arch=c000003e syscall=2 success=yes exit=0 pid=1822 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000822.000:1822):
+type=SYSCALL msg=audit(1700000823.000:1823): arch=c000003e syscall=2 success=yes exit=0 pid=1823 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000823.000:1823):
+type=SYSCALL msg=audit(1700000824.000:1824): arch=c000003e syscall=2 success=yes exit=0 pid=1824 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000824.000:1824):
+type=SYSCALL msg=audit(1700000825.000:1825): arch=c000003e syscall=2 success=yes exit=0 pid=1825 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000825.000:1825):
+type=SYSCALL msg=audit(1700000826.000:1826): arch=c000003e syscall=2 success=yes exit=0 pid=1826 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000826.000:1826):
+type=SYSCALL msg=audit(1700000827.000:1827): arch=c000003e syscall=2 success=yes exit=0 pid=1827 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000827.000:1827):
+type=SYSCALL msg=audit(1700000828.000:1828): arch=c000003e syscall=2 success=yes exit=0 pid=1828 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000828.000:1828):
+type=SYSCALL msg=audit(1700000829.000:1829): arch=c000003e syscall=2 success=yes exit=0 pid=1829 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000829.000:1829):
+type=SYSCALL msg=audit(1700000830.000:1830): arch=c000003e syscall=2 success=yes exit=0 pid=1830 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000830.000:1830):
+type=SYSCALL msg=audit(1700000831.000:1831): arch=c000003e syscall=2 success=yes exit=0 pid=1831 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000831.000:1831):
+type=SYSCALL msg=audit(1700000832.000:1832): arch=c000003e syscall=2 success=yes exit=0 pid=1832 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000832.000:1832):
+type=SYSCALL msg=audit(1700000833.000:1833): arch=c000003e syscall=2 success=yes exit=0 pid=1833 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000833.000:1833):
+type=SYSCALL msg=audit(1700000834.000:1834): arch=c000003e syscall=2 success=yes exit=0 pid=1834 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000834.000:1834):
+type=SYSCALL msg=audit(1700000835.000:1835): arch=c000003e syscall=2 success=yes exit=0 pid=1835 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000835.000:1835):
+type=SYSCALL msg=audit(1700000836.000:1836): arch=c000003e syscall=2 success=yes exit=0 pid=1836 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000836.000:1836):
+type=SYSCALL msg=audit(1700000837.000:1837): arch=c000003e syscall=2 success=yes exit=0 pid=1837 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000837.000:1837):
+type=SYSCALL msg=audit(1700000838.000:1838): arch=c000003e syscall=2 success=yes exit=0 pid=1838 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000838.000:1838):
+type=SYSCALL msg=audit(1700000839.000:1839): arch=c000003e syscall=2 success=yes exit=0 pid=1839 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000839.000:1839):
+type=SYSCALL msg=audit(1700000840.000:1840): arch=c000003e syscall=2 success=yes exit=0 pid=1840 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000840.000:1840):
+type=SYSCALL msg=audit(1700000841.000:1841): arch=c000003e syscall=2 success=yes exit=0 pid=1841 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000841.000:1841):
+type=SYSCALL msg=audit(1700000842.000:1842): arch=c000003e syscall=2 success=yes exit=0 pid=1842 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000842.000:1842):
+type=SYSCALL msg=audit(1700000843.000:1843): arch=c000003e syscall=2 success=yes exit=0 pid=1843 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000843.000:1843):
+type=SYSCALL msg=audit(1700000844.000:1844): arch=c000003e syscall=2 success=yes exit=0 pid=1844 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000844.000:1844):
+type=SYSCALL msg=audit(1700000845.000:1845): arch=c000003e syscall=2 success=yes exit=0 pid=1845 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000845.000:1845):
+type=SYSCALL msg=audit(1700000846.000:1846): arch=c000003e syscall=2 success=yes exit=0 pid=1846 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000846.000:1846):
+type=SYSCALL msg=audit(1700000847.000:1847): arch=c000003e syscall=2 success=yes exit=0 pid=1847 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000847.000:1847):
+type=SYSCALL msg=audit(1700000848.000:1848): arch=c000003e syscall=2 success=yes exit=0 pid=1848 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000848.000:1848):
+type=SYSCALL msg=audit(1700000849.000:1849): arch=c000003e syscall=2 success=yes exit=0 pid=1849 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000849.000:1849):
+type=SYSCALL msg=audit(1700000850.000:1850): arch=c000003e syscall=2 success=yes exit=0 pid=1850 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000850.000:1850):
+type=SYSCALL msg=audit(1700000851.000:1851): arch=c000003e syscall=2 success=yes exit=0 pid=1851 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000851.000:1851):
+type=SYSCALL msg=audit(1700000852.000:1852): arch=c000003e syscall=2 success=yes exit=0 pid=1852 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000852.000:1852):
+type=SYSCALL msg=audit(1700000853.000:1853): arch=c000003e syscall=2 success=yes exit=0 pid=1853 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000853.000:1853):
+type=SYSCALL msg=audit(1700000854.000:1854): arch=c000003e syscall=2 success=yes exit=0 pid=1854 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000854.000:1854):
+type=SYSCALL msg=audit(1700000855.000:1855): arch=c000003e syscall=2 success=yes exit=0 pid=1855 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000855.000:1855):
+type=SYSCALL msg=audit(1700000856.000:1856): arch=c000003e syscall=2 success=yes exit=0 pid=1856 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000856.000:1856):
+type=SYSCALL msg=audit(1700000857.000:1857): arch=c000003e syscall=2 success=yes exit=0 pid=1857 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000857.000:1857):
+type=SYSCALL msg=audit(1700000858.000:1858): arch=c000003e syscall=2 success=yes exit=0 pid=1858 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000858.000:1858):
+type=SYSCALL msg=audit(1700000859.000:1859): arch=c000003e syscall=2 success=yes exit=0 pid=1859 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000859.000:1859):
+type=SYSCALL msg=audit(1700000860.000:1860): arch=c000003e syscall=2 success=yes exit=0 pid=1860 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000860.000:1860):
+type=SYSCALL msg=audit(1700000861.000:1861): arch=c000003e syscall=2 success=yes exit=0 pid=1861 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000861.000:1861):
+type=SYSCALL msg=audit(1700000862.000:1862): arch=c000003e syscall=2 success=yes exit=0 pid=1862 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000862.000:1862):
+type=SYSCALL msg=audit(1700000863.000:1863): arch=c000003e syscall=2 success=yes exit=0 pid=1863 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000863.000:1863):
+type=SYSCALL msg=audit(1700000864.000:1864): arch=c000003e syscall=2 success=yes exit=0 pid=1864 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000864.000:1864):
+type=SYSCALL msg=audit(1700000865.000:1865): arch=c000003e syscall=2 success=yes exit=0 pid=1865 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000865.000:1865):
+type=SYSCALL msg=audit(1700000866.000:1866): arch=c000003e syscall=2 success=yes exit=0 pid=1866 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000866.000:1866):
+type=SYSCALL msg=audit(1700000867.000:1867): arch=c000003e syscall=2 success=yes exit=0 pid=1867 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000867.000:1867):
+type=SYSCALL msg=audit(1700000868.000:1868): arch=c000003e syscall=2 success=yes exit=0 pid=1868 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000868.000:1868):
+type=SYSCALL msg=audit(1700000869.000:1869): arch=c000003e syscall=2 success=yes exit=0 pid=1869 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000869.000:1869):
+type=SYSCALL msg=audit(1700000870.000:1870): arch=c000003e syscall=2 success=yes exit=0 pid=1870 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000870.000:1870):
+type=SYSCALL msg=audit(1700000871.000:1871): arch=c000003e syscall=2 success=yes exit=0 pid=1871 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000871.000:1871):
+type=SYSCALL msg=audit(1700000872.000:1872): arch=c000003e syscall=2 success=yes exit=0 pid=1872 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000872.000:1872):
+type=SYSCALL msg=audit(1700000873.000:1873): arch=c000003e syscall=2 success=yes exit=0 pid=1873 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000873.000:1873):
+type=SYSCALL msg=audit(1700000874.000:1874): arch=c000003e syscall=2 success=yes exit=0 pid=1874 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000874.000:1874):
+type=SYSCALL msg=audit(1700000875.000:1875): arch=c000003e syscall=2 success=yes exit=0 pid=1875 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000875.000:1875):
+type=SYSCALL msg=audit(1700000876.000:1876): arch=c000003e syscall=2 success=yes exit=0 pid=1876 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000876.000:1876):
+type=SYSCALL msg=audit(1700000877.000:1877): arch=c000003e syscall=2 success=yes exit=0 pid=1877 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000877.000:1877):
+type=SYSCALL msg=audit(1700000878.000:1878): arch=c000003e syscall=2 success=yes exit=0 pid=1878 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000878.000:1878):
+type=SYSCALL msg=audit(1700000879.000:1879): arch=c000003e syscall=2 success=yes exit=0 pid=1879 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000879.000:1879):
+type=SYSCALL msg=audit(1700000880.000:1880): arch=c000003e syscall=2 success=yes exit=0 pid=1880 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000880.000:1880):
+type=SYSCALL msg=audit(1700000881.000:1881): arch=c000003e syscall=2 success=yes exit=0 pid=1881 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000881.000:1881):
+type=SYSCALL msg=audit(1700000882.000:1882): arch=c000003e syscall=2 success=yes exit=0 pid=1882 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000882.000:1882):
+type=SYSCALL msg=audit(1700000883.000:1883): arch=c000003e syscall=2 success=yes exit=0 pid=1883 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000883.000:1883):
+type=SYSCALL msg=audit(1700000884.000:1884): arch=c000003e syscall=2 success=yes exit=0 pid=1884 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000884.000:1884):
+type=SYSCALL msg=audit(1700000885.000:1885): arch=c000003e syscall=2 success=yes exit=0 pid=1885 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000885.000:1885):
+type=SYSCALL msg=audit(1700000886.000:1886): arch=c000003e syscall=2 success=yes exit=0 pid=1886 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000886.000:1886):
+type=SYSCALL msg=audit(1700000887.000:1887): arch=c000003e syscall=2 success=yes exit=0 pid=1887 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000887.000:1887):
+type=SYSCALL msg=audit(1700000888.000:1888): arch=c000003e syscall=2 success=yes exit=0 pid=1888 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000888.000:1888):
+type=SYSCALL msg=audit(1700000889.000:1889): arch=c000003e syscall=2 success=yes exit=0 pid=1889 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000889.000:1889):
+type=SYSCALL msg=audit(1700000890.000:1890): arch=c000003e syscall=2 success=yes exit=0 pid=1890 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000890.000:1890):
+type=SYSCALL msg=audit(1700000891.000:1891): arch=c000003e syscall=2 success=yes exit=0 pid=1891 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000891.000:1891):
+type=SYSCALL msg=audit(1700000892.000:1892): arch=c000003e syscall=2 success=yes exit=0 pid=1892 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000892.000:1892):
+type=SYSCALL msg=audit(1700000893.000:1893): arch=c000003e syscall=2 success=yes exit=0 pid=1893 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000893.000:1893):
+type=SYSCALL msg=audit(1700000894.000:1894): arch=c000003e syscall=2 success=yes exit=0 pid=1894 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000894.000:1894):
+type=SYSCALL msg=audit(1700000895.000:1895): arch=c000003e syscall=2 success=yes exit=0 pid=1895 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000895.000:1895):
+type=SYSCALL msg=audit(1700000896.000:1896): arch=c000003e syscall=2 success=yes exit=0 pid=1896 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000896.000:1896):
+type=SYSCALL msg=audit(1700000897.000:1897): arch=c000003e syscall=2 success=yes exit=0 pid=1897 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000897.000:1897):
+type=SYSCALL msg=audit(1700000898.000:1898): arch=c000003e syscall=2 success=yes exit=0 pid=1898 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000898.000:1898):
+type=SYSCALL msg=audit(1700000899.000:1899): arch=c000003e syscall=2 success=yes exit=0 pid=1899 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000899.000:1899):
+type=SYSCALL msg=audit(1700000900.000:1900): arch=c000003e syscall=2 success=yes exit=0 pid=1900 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000900.000:1900):
+type=SYSCALL msg=audit(1700000901.000:1901): arch=c000003e syscall=2 success=yes exit=0 pid=1901 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000901.000:1901):
+type=SYSCALL msg=audit(1700000902.000:1902): arch=c000003e syscall=2 success=yes exit=0 pid=1902 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000902.000:1902):
+type=SYSCALL msg=audit(1700000903.000:1903): arch=c000003e syscall=2 success=yes exit=0 pid=1903 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000903.000:1903):
+type=SYSCALL msg=audit(1700000904.000:1904): arch=c000003e syscall=2 success=yes exit=0 pid=1904 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000904.000:1904):
+type=SYSCALL msg=audit(1700000905.000:1905): arch=c000003e syscall=2 success=yes exit=0 pid=1905 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000905.000:1905):
+type=SYSCALL msg=audit(1700000906.000:1906): arch=c000003e syscall=2 success=yes exit=0 pid=1906 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000906.000:1906):
+type=SYSCALL msg=audit(1700000907.000:1907): arch=c000003e syscall=2 success=yes exit=0 pid=1907 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000907.000:1907):
+type=SYSCALL msg=audit(1700000908.000:1908): arch=c000003e syscall=2 success=yes exit=0 pid=1908 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000908.000:1908):
+type=SYSCALL msg=audit(1700000909.000:1909): arch=c000003e syscall=2 success=yes exit=0 pid=1909 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000909.000:1909):
+type=SYSCALL msg=audit(1700000910.000:1910): arch=c000003e syscall=2 success=yes exit=0 pid=1910 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000910.000:1910):
+type=SYSCALL msg=audit(1700000911.000:1911): arch=c000003e syscall=2 success=yes exit=0 pid=1911 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000911.000:1911):
+type=SYSCALL msg=audit(1700000912.000:1912): arch=c000003e syscall=2 success=yes exit=0 pid=1912 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000912.000:1912):
+type=SYSCALL msg=audit(1700000913.000:1913): arch=c000003e syscall=2 success=yes exit=0 pid=1913 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000913.000:1913):
+type=SYSCALL msg=audit(1700000914.000:1914): arch=c000003e syscall=2 success=yes exit=0 pid=1914 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000914.000:1914):
+type=SYSCALL msg=audit(1700000915.000:1915): arch=c000003e syscall=2 success=yes exit=0 pid=1915 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000915.000:1915):
+type=SYSCALL msg=audit(1700000916.000:1916): arch=c000003e syscall=2 success=yes exit=0 pid=1916 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000916.000:1916):
+type=SYSCALL msg=audit(1700000917.000:1917): arch=c000003e syscall=2 success=yes exit=0 pid=1917 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000917.000:1917):
+type=SYSCALL msg=audit(1700000918.000:1918): arch=c000003e syscall=2 success=yes exit=0 pid=1918 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000918.000:1918):
+type=SYSCALL msg=audit(1700000919.000:1919): arch=c000003e syscall=2 success=yes exit=0 pid=1919 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000919.000:1919):
+type=SYSCALL msg=audit(1700000920.000:1920): arch=c000003e syscall=2 success=yes exit=0 pid=1920 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000920.000:1920):
+type=SYSCALL msg=audit(1700000921.000:1921): arch=c000003e syscall=2 success=yes exit=0 pid=1921 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000921.000:1921):
+type=SYSCALL msg=audit(1700000922.000:1922): arch=c000003e syscall=2 success=yes exit=0 pid=1922 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000922.000:1922):
+type=SYSCALL msg=audit(1700000923.000:1923): arch=c000003e syscall=2 success=yes exit=0 pid=1923 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000923.000:1923):
+type=SYSCALL msg=audit(1700000924.000:1924): arch=c000003e syscall=2 success=yes exit=0 pid=1924 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000924.000:1924):
+type=SYSCALL msg=audit(1700000925.000:1925): arch=c000003e syscall=2 success=yes exit=0 pid=1925 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000925.000:1925):
+type=SYSCALL msg=audit(1700000926.000:1926): arch=c000003e syscall=2 success=yes exit=0 pid=1926 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000926.000:1926):
+type=SYSCALL msg=audit(1700000927.000:1927): arch=c000003e syscall=2 success=yes exit=0 pid=1927 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000927.000:1927):
+type=SYSCALL msg=audit(1700000928.000:1928): arch=c000003e syscall=2 success=yes exit=0 pid=1928 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000928.000:1928):
+type=SYSCALL msg=audit(1700000929.000:1929): arch=c000003e syscall=2 success=yes exit=0 pid=1929 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000929.000:1929):
+type=SYSCALL msg=audit(1700000930.000:1930): arch=c000003e syscall=2 success=yes exit=0 pid=1930 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000930.000:1930):
+type=SYSCALL msg=audit(1700000931.000:1931): arch=c000003e syscall=2 success=yes exit=0 pid=1931 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000931.000:1931):
+type=SYSCALL msg=audit(1700000932.000:1932): arch=c000003e syscall=2 success=yes exit=0 pid=1932 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000932.000:1932):
+type=SYSCALL msg=audit(1700000933.000:1933): arch=c000003e syscall=2 success=yes exit=0 pid=1933 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000933.000:1933):
+type=SYSCALL msg=audit(1700000934.000:1934): arch=c000003e syscall=2 success=yes exit=0 pid=1934 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000934.000:1934):
+type=SYSCALL msg=audit(1700000935.000:1935): arch=c000003e syscall=2 success=yes exit=0 pid=1935 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000935.000:1935):
+type=SYSCALL msg=audit(1700000936.000:1936): arch=c000003e syscall=2 success=yes exit=0 pid=1936 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000936.000:1936):
+type=SYSCALL msg=audit(1700000937.000:1937): arch=c000003e syscall=2 success=yes exit=0 pid=1937 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000937.000:1937):
+type=SYSCALL msg=audit(1700000938.000:1938): arch=c000003e syscall=2 success=yes exit=0 pid=1938 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000938.000:1938):
+type=SYSCALL msg=audit(1700000939.000:1939): arch=c000003e syscall=2 success=yes exit=0 pid=1939 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000939.000:1939):
+type=SYSCALL msg=audit(1700000940.000:1940): arch=c000003e syscall=2 success=yes exit=0 pid=1940 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000940.000:1940):
+type=SYSCALL msg=audit(1700000941.000:1941): arch=c000003e syscall=2 success=yes exit=0 pid=1941 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000941.000:1941):
+type=SYSCALL msg=audit(1700000942.000:1942): arch=c000003e syscall=2 success=yes exit=0 pid=1942 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000942.000:1942):
+type=SYSCALL msg=audit(1700000943.000:1943): arch=c000003e syscall=2 success=yes exit=0 pid=1943 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000943.000:1943):
+type=SYSCALL msg=audit(1700000944.000:1944): arch=c000003e syscall=2 success=yes exit=0 pid=1944 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000944.000:1944):
+type=SYSCALL msg=audit(1700000945.000:1945): arch=c000003e syscall=2 success=yes exit=0 pid=1945 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000945.000:1945):
+type=SYSCALL msg=audit(1700000946.000:1946): arch=c000003e syscall=2 success=yes exit=0 pid=1946 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000946.000:1946):
+type=SYSCALL msg=audit(1700000947.000:1947): arch=c000003e syscall=2 success=yes exit=0 pid=1947 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000947.000:1947):
+type=SYSCALL msg=audit(1700000948.000:1948): arch=c000003e syscall=2 success=yes exit=0 pid=1948 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000948.000:1948):
+type=SYSCALL msg=audit(1700000949.000:1949): arch=c000003e syscall=2 success=yes exit=0 pid=1949 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000949.000:1949):
+type=SYSCALL msg=audit(1700000950.000:1950): arch=c000003e syscall=2 success=yes exit=0 pid=1950 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000950.000:1950):
+type=SYSCALL msg=audit(1700000951.000:1951): arch=c000003e syscall=2 success=yes exit=0 pid=1951 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000951.000:1951):
+type=SYSCALL msg=audit(1700000952.000:1952): arch=c000003e syscall=2 success=yes exit=0 pid=1952 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000952.000:1952):
+type=SYSCALL msg=audit(1700000953.000:1953): arch=c000003e syscall=2 success=yes exit=0 pid=1953 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000953.000:1953):
+type=SYSCALL msg=audit(1700000954.000:1954): arch=c000003e syscall=2 success=yes exit=0 pid=1954 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000954.000:1954):
+type=SYSCALL msg=audit(1700000955.000:1955): arch=c000003e syscall=2 success=yes exit=0 pid=1955 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000955.000:1955):
+type=SYSCALL msg=audit(1700000956.000:1956): arch=c000003e syscall=2 success=yes exit=0 pid=1956 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000956.000:1956):
+type=SYSCALL msg=audit(1700000957.000:1957): arch=c000003e syscall=2 success=yes exit=0 pid=1957 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000957.000:1957):
+type=SYSCALL msg=audit(1700000958.000:1958): arch=c000003e syscall=2 success=yes exit=0 pid=1958 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000958.000:1958):
+type=SYSCALL msg=audit(1700000959.000:1959): arch=c000003e syscall=2 success=yes exit=0 pid=1959 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000959.000:1959):
+type=SYSCALL msg=audit(1700000960.000:1960): arch=c000003e syscall=2 success=yes exit=0 pid=1960 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000960.000:1960):
+type=SYSCALL msg=audit(1700000961.000:1961): arch=c000003e syscall=2 success=yes exit=0 pid=1961 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000961.000:1961):
+type=SYSCALL msg=audit(1700000962.000:1962): arch=c000003e syscall=2 success=yes exit=0 pid=1962 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000962.000:1962):
+type=SYSCALL msg=audit(1700000963.000:1963): arch=c000003e syscall=2 success=yes exit=0 pid=1963 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000963.000:1963):
+type=SYSCALL msg=audit(1700000964.000:1964): arch=c000003e syscall=2 success=yes exit=0 pid=1964 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000964.000:1964):
+type=SYSCALL msg=audit(1700000965.000:1965): arch=c000003e syscall=2 success=yes exit=0 pid=1965 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000965.000:1965):
+type=SYSCALL msg=audit(1700000966.000:1966): arch=c000003e syscall=2 success=yes exit=0 pid=1966 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000966.000:1966):
+type=SYSCALL msg=audit(1700000967.000:1967): arch=c000003e syscall=2 success=yes exit=0 pid=1967 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000967.000:1967):
+type=SYSCALL msg=audit(1700000968.000:1968): arch=c000003e syscall=2 success=yes exit=0 pid=1968 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000968.000:1968):
+type=SYSCALL msg=audit(1700000969.000:1969): arch=c000003e syscall=2 success=yes exit=0 pid=1969 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000969.000:1969):
+type=SYSCALL msg=audit(1700000970.000:1970): arch=c000003e syscall=2 success=yes exit=0 pid=1970 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000970.000:1970):
+type=SYSCALL msg=audit(1700000971.000:1971): arch=c000003e syscall=2 success=yes exit=0 pid=1971 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000971.000:1971):
+type=SYSCALL msg=audit(1700000972.000:1972): arch=c000003e syscall=2 success=yes exit=0 pid=1972 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000972.000:1972):
+type=SYSCALL msg=audit(1700000973.000:1973): arch=c000003e syscall=2 success=yes exit=0 pid=1973 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000973.000:1973):
+type=SYSCALL msg=audit(1700000974.000:1974): arch=c000003e syscall=2 success=yes exit=0 pid=1974 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000974.000:1974):
+type=SYSCALL msg=audit(1700000975.000:1975): arch=c000003e syscall=2 success=yes exit=0 pid=1975 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000975.000:1975):
+type=SYSCALL msg=audit(1700000976.000:1976): arch=c000003e syscall=2 success=yes exit=0 pid=1976 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000976.000:1976):
+type=SYSCALL msg=audit(1700000977.000:1977): arch=c000003e syscall=2 success=yes exit=0 pid=1977 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000977.000:1977):
+type=SYSCALL msg=audit(1700000978.000:1978): arch=c000003e syscall=2 success=yes exit=0 pid=1978 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000978.000:1978):
+type=SYSCALL msg=audit(1700000979.000:1979): arch=c000003e syscall=2 success=yes exit=0 pid=1979 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000979.000:1979):
+type=SYSCALL msg=audit(1700000980.000:1980): arch=c000003e syscall=2 success=yes exit=0 pid=1980 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000980.000:1980):
+type=SYSCALL msg=audit(1700000981.000:1981): arch=c000003e syscall=2 success=yes exit=0 pid=1981 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000981.000:1981):
+type=SYSCALL msg=audit(1700000982.000:1982): arch=c000003e syscall=2 success=yes exit=0 pid=1982 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000982.000:1982):
+type=SYSCALL msg=audit(1700000983.000:1983): arch=c000003e syscall=2 success=yes exit=0 pid=1983 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000983.000:1983):
+type=SYSCALL msg=audit(1700000984.000:1984): arch=c000003e syscall=2 success=yes exit=0 pid=1984 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000984.000:1984):
+type=SYSCALL msg=audit(1700000985.000:1985): arch=c000003e syscall=2 success=yes exit=0 pid=1985 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000985.000:1985):
+type=SYSCALL msg=audit(1700000986.000:1986): arch=c000003e syscall=2 success=yes exit=0 pid=1986 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000986.000:1986):
+type=SYSCALL msg=audit(1700000987.000:1987): arch=c000003e syscall=2 success=yes exit=0 pid=1987 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000987.000:1987):
+type=SYSCALL msg=audit(1700000988.000:1988): arch=c000003e syscall=2 success=yes exit=0 pid=1988 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000988.000:1988):
+type=SYSCALL msg=audit(1700000989.000:1989): arch=c000003e syscall=2 success=yes exit=0 pid=1989 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000989.000:1989):
+type=SYSCALL msg=audit(1700000990.000:1990): arch=c000003e syscall=2 success=yes exit=0 pid=1990 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000990.000:1990):
+type=SYSCALL msg=audit(1700000991.000:1991): arch=c000003e syscall=2 success=yes exit=0 pid=1991 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000991.000:1991):
+type=SYSCALL msg=audit(1700000992.000:1992): arch=c000003e syscall=2 success=yes exit=0 pid=1992 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000992.000:1992):
+type=SYSCALL msg=audit(1700000993.000:1993): arch=c000003e syscall=2 success=yes exit=0 pid=1993 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000993.000:1993):
+type=SYSCALL msg=audit(1700000994.000:1994): arch=c000003e syscall=2 success=yes exit=0 pid=1994 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000994.000:1994):
+type=SYSCALL msg=audit(1700000995.000:1995): arch=c000003e syscall=2 success=yes exit=0 pid=1995 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000995.000:1995):
+type=SYSCALL msg=audit(1700000996.000:1996): arch=c000003e syscall=2 success=yes exit=0 pid=1996 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000996.000:1996):
+type=SYSCALL msg=audit(1700000997.000:1997): arch=c000003e syscall=2 success=yes exit=0 pid=1997 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000997.000:1997):
+type=SYSCALL msg=audit(1700000998.000:1998): arch=c000003e syscall=2 success=yes exit=0 pid=1998 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000998.000:1998):
+type=SYSCALL msg=audit(1700000999.000:1999): arch=c000003e syscall=2 success=yes exit=0 pid=1999 uid=4999 auid=4999 comm="bench"
+type=EOE msg=audit(1700000999.000:1999):
