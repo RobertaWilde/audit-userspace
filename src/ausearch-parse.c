@@ -35,6 +35,10 @@
 #include <limits.h>	/* PATH_MAX */
 #include <ctype.h>
 #include <unistd.h>
+#include <sys/stat.h>
+#ifdef HAVE_ZLIB
+#include <zlib.h>
+#endif
 #include "libaudit.h"
 #include "ausearch-options.h"
 #include "ausearch-lookup.h"
@@ -2962,6 +2966,205 @@ static int read_first_ts(const char *file, time_t *sec, unsigned int *milli)
 	return 0;
 }
 
+static int append_log_info(struct audit_log_info **logs, size_t *count,
+			  size_t *capacity, const char *name, time_t sec,
+			  unsigned int milli)
+{
+	struct audit_log_info *grown;
+
+	if (*count == *capacity) {
+		size_t new_capacity = *capacity ? *capacity * 2 : 16;
+
+		grown = realloc(*logs, new_capacity * sizeof(*grown));
+		if (grown == NULL)
+			return -1;
+		*logs = grown;
+		*capacity = new_capacity;
+	}
+	(*logs)[*count].name = strdup(name);
+	if ((*logs)[*count].name == NULL)
+		return -1;
+	(*logs)[*count].sec = sec;
+	(*logs)[*count].milli = milli;
+	(*count)++;
+	return 0;
+}
+
+static int log_info_same_file(const char *left, const char *right)
+{
+	struct stat left_st, right_st;
+
+	if (strcmp(left, right) == 0)
+		return 1;
+	if (stat(left, &left_st) != 0 || stat(right, &right_st) != 0)
+		return 0;
+	return left_st.st_dev == right_st.st_dev &&
+		left_st.st_ino == right_st.st_ino;
+}
+
+static int log_info_cmp(const void *left, const void *right)
+{
+	const struct audit_log_info *a = left;
+	const struct audit_log_info *b = right;
+
+	if (a->sec != b->sec)
+		return a->sec < b->sec ? 1 : -1;
+	if (a->milli != b->milli)
+		return a->milli < b->milli ? 1 : -1;
+	return strcmp(a->name, b->name);
+}
+
+#ifdef HAVE_ZLIB
+static ssize_t gz_cookie_read(void *cookie, char *buffer, size_t size)
+{
+	int result = gzread((gzFile)cookie, buffer, (unsigned int)size);
+
+	return result < 0 ? -1 : (ssize_t)result;
+}
+
+static int gz_cookie_close(void *cookie)
+{
+	return gzclose((gzFile)cookie) == Z_OK ? 0 : EOF;
+}
+#endif
+
+FILE *audit_log_open_stream(const char *filename)
+{
+	size_t length;
+
+	if (filename == NULL) {
+		errno = EINVAL;
+		return NULL;
+	}
+	length = strlen(filename);
+	if (length >= 3 && strcmp(filename + length - 3, ".gz") == 0) {
+#ifdef HAVE_ZLIB
+		gzFile gz;
+		cookie_io_functions_t functions;
+		FILE *stream;
+
+		gz = gzopen(filename, "rb");
+		if (gz == NULL)
+			return NULL;
+		memset(&functions, 0, sizeof(functions));
+		functions.read = gz_cookie_read;
+		functions.close = gz_cookie_close;
+		stream = fopencookie(gz, "r", functions);
+		if (stream == NULL) {
+			(void)gzclose(gz);
+			return NULL;
+		}
+		return stream;
+#else
+		errno = ENOSYS;
+		return NULL;
+#endif
+	}
+	return fopen(filename, "rm");
+}
+
+/*
+ * append_indexed_archives - include segments listed in audit.log.index
+ * @basefile: current log path; index path is basefile plus ".index"
+ * @logs: log array being extended
+ * @count: current number of entries
+ * @capacity: allocated capacity of @logs
+ */
+static void append_indexed_archives(const char *basefile,
+				    struct audit_log_info **logs,
+				    size_t *count, size_t *capacity)
+{
+	char index_path[PATH_MAX];
+	char directory[PATH_MAX];
+	char full_path[PATH_MAX + 256];
+	char *line = NULL, *copy = NULL;
+	size_t line_capacity = 0;
+	ssize_t line_length;
+	FILE *index_fp;
+	const char *slash;
+	size_t directory_length;
+
+	if (snprintf(index_path, sizeof(index_path), "%s.index", basefile) >=
+	    (int)sizeof(index_path))
+		return;
+	index_fp = fopen(index_path, "r");
+	if (index_fp == NULL)
+		return;
+	slash = strrchr(basefile, '/');
+	if (slash != NULL) {
+		directory_length = (size_t)(slash - basefile);
+		if (directory_length >= sizeof(directory))
+			directory_length = sizeof(directory) - 1;
+		memcpy(directory, basefile, directory_length);
+		directory[directory_length] = '\0';
+	} else {
+		snprintf(directory, sizeof(directory), ".");
+	}
+	while ((line_length = getline(&line, &line_capacity, index_fp)) >= 0) {
+		char *saveptr = NULL;
+		char *token;
+		char *name;
+		char *first_time;
+		time_t first_sec = 0;
+		unsigned int first_milli = 0;
+		char *dot;
+		size_t i;
+		int duplicate = 0;
+
+		if (line_length > 0 && line[line_length - 1] == '\n')
+			line[line_length - 1] = '\0';
+		if (strncmp(line, "segment ", 8) != 0)
+			continue;
+		copy = strdup(line);
+		if (copy == NULL)
+			continue;
+		token = strtok_r(copy, " \t\r\n", &saveptr);
+		token = strtok_r(NULL, " \t\r\n", &saveptr);
+		name = strtok_r(NULL, " \t\r\n", &saveptr);
+		first_time = strtok_r(NULL, " \t\r\n", &saveptr);
+		if (name == NULL || first_time == NULL) {
+			free(copy);
+			copy = NULL;
+			continue;
+		}
+		dot = strchr(first_time, '.');
+		if (dot != NULL) {
+			*dot = '\0';
+			first_milli = (unsigned int)strtoul(dot + 1, NULL, 10);
+		}
+		first_sec = (time_t)strtoul(first_time, NULL, 10);
+		if (snprintf(full_path, sizeof(full_path), "%s/%s",
+			     directory, name) >= (int)sizeof(full_path)) {
+			free(copy);
+			copy = NULL;
+			continue;
+		}
+		if (access(full_path, R_OK) != 0) {
+			free(copy);
+			copy = NULL;
+			continue;
+		}
+		for (i = 0; i < *count; i++) {
+			if (log_info_same_file((*logs)[i].name, full_path)) {
+				duplicate = 1;
+				break;
+			}
+		}
+		if (!duplicate)
+			(void)append_log_info(logs, count, capacity,
+					      full_path, first_sec,
+					      first_milli);
+		free(copy);
+		copy = NULL;
+	}
+	free(line);
+	free(copy);
+	if (fclose(index_fp) != 0)
+		return;
+	if (*count > 1)
+		qsort(*logs, *count, sizeof((*logs)[0]), log_info_cmp);
+}
+
 /* audit_log_list - collect audit logs and their first timestamps
  * @basefile: base audit log file
  * @logs: returned array of log information
@@ -2974,8 +3177,9 @@ int audit_log_list(const char *basefile, struct audit_log_info **logs,
 {
 	char *filename;
 	size_t len;
-	int num = 0;
+	size_t num = 0, capacity = 0;
 	struct audit_log_info *list = NULL;
+	int rc = 0;
 
 	len = strlen(basefile) + 16;
 	filename = malloc(len);
@@ -2984,7 +3188,6 @@ int audit_log_list(const char *basefile, struct audit_log_info **logs,
 
 	snprintf(filename, len, "%s", basefile);
 	do {
-		struct audit_log_info *tmp;
 		time_t sec;
 		unsigned int milli;
 
@@ -2992,29 +3195,20 @@ int audit_log_list(const char *basefile, struct audit_log_info **logs,
 			break;
 		if (read_first_ts(filename, &sec, &milli))
 			sec = 0;
-		tmp = realloc(list, (num + 1) * sizeof(*list));
-		if (tmp == NULL) {
-			free(filename);
-			audit_log_free(list, num);
-			return -1;
+		if (append_log_info(&list, &num, &capacity, filename, sec,
+				    milli) != 0) {
+			rc = -1;
+			break;
 		}
-		list = tmp;
-		list[num].name = strdup(filename);
-		if (list[num].name == NULL) {
-			free(filename);
-			audit_log_free(list, num);
-			return -1;
-		}
-		list[num].sec = sec;
-		list[num].milli = milli;
-		num++;
-		snprintf(filename, len, "%s.%d", basefile, num);
+		snprintf(filename, len, "%s.%zu", basefile, num);
 	} while (1);
 
 	free(filename);
+	if (rc == 0)
+		append_indexed_archives(basefile, &list, &num, &capacity);
 	*logs = list;
 	*log_cnt = num;
-	return 0;
+	return rc;
 }
 
 /* audit_log_find_start - choose oldest log that may contain @start

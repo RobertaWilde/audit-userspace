@@ -26,6 +26,7 @@
 #define AUSEARCH_PARSE_HEADER
 
 #include "config.h"
+#include <stdio.h>
 #include "ausearch-llist.h"
 
 int extract_search_items(llist *l);
@@ -42,6 +43,7 @@ int audit_log_list(const char *basefile, struct audit_log_info **logs,
 unsigned audit_log_find_start(const struct audit_log_info *logs,
 			      size_t log_cnt, time_t start);
 void audit_log_free(struct audit_log_info *logs, size_t log_cnt);
+FILE *audit_log_open_stream(const char *filename);
 
 #endif
 

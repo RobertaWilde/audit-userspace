@@ -1,0 +1,2 @@
+Config file /etc/audit/auditd.conf doesn't exist, skipping
+NOTE - using logs in /tmp/auditarchive-check-KM5QCE/real-audit/audit.log

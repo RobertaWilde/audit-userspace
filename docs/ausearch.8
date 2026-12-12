@@ -98,6 +98,12 @@ Interpret numeric entities into text. For example, uid is converted to account n
 .TP
 .BR \-if ,\  \-\-input \ \fIfile-name\fP\ |\ \fIdirectory\fP
 Use the given \fIfile\fP or \fIdirectory\fP instead of the logs. This is to aid analysis where the logs have been moved to another machine or only part of a log was saved. The path length is limited to 4064 bytes.
+When the path is a directory containing an \fIaudit.log.index\fP manifest produced by
+.BR audit-archive (8),
+the numbered and indexed plain or gzip-compressed segments are included in
+chronological search order. A direct input file whose name ends in
+.B .gz
+is decompressed transparently when zlib support is available.
 .TP
 .BR \-\-input\-logs
 Use the log file location from auditd.conf as input for searching. This is needed if you are using ausearch from a cron job.

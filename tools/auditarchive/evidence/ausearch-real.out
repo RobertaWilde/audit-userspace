@@ -1,0 +1,2 @@
+type=SYSCALL msg=audit(1700000123.456:9001) arch=c03e syscall=2 success=yes exit=3 a0=ffffffffffffff9c a1=7ffd00000000 a2=1b6 a3=0 items=1 ppid=1 pid=4242 uid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1 comm="auditctl" exe="/usr/sbin/auditctl" key="regulatory-evidence"
+type=PATH msg=audit(1700000123.456:9001) item=0 name="/etc/audit/rules.d/30-stig.rules" inode=12345 dev=fd:00 mode=0640 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL

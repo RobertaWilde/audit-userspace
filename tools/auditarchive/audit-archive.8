@@ -1,0 +1,126 @@
+.TH AUDIT-ARCHIVE "8" "December 2026" "Audit Userspace" "System Administration Utilities"
+.SH NAME
+audit-archive \- index, verify, search, and retain rotated audit logs
+.SH SYNOPSIS
+.B audit-archive
+.I command
+.BI [ options ]
+.SH DESCRIPTION
+.B audit-archive
+maintains an indexed archive of Linux Audit records. It imports plain or
+gzip-compressed audit logs, seals active segments, records first and last
+timestamps and serial numbers together with SHA-256 digests in an atomic
+index, searches complete events, verifies integrity and continuity, compresses
+cold segments, and applies a storage budget by compressing or evicting the
+oldest segments.
+
+The same index is recognized by
+.BR ausearch (8)
+and
+.BR aureport (8)
+when the input is the archive directory. A compressed segment can also be
+passed directly to either tool.
+.SH COMMANDS
+.TP
+.B append
+Import audit records from
+.B \-\-input
+(use
+.B \-
+for stdin), or generate synthetic events with
+.BR \-\-count .
+.TP
+.B rotate
+Seal the active
+.B audit.log
+file into a numbered timestamped segment and update the index.
+.TP
+.B search
+Search indexed and active segments and print complete matching events.
+.TP
+.B verify
+Check segment presence, stored SHA-256 digests, record counts, and optional
+serial and timestamp continuity.
+.TP
+.B compact
+Compress the oldest plain segments until the configured byte target is met or
+all segments are compressed.
+.TP
+.B bench
+Measure sustained event append throughput and enforce a minimum rate.
+.TP
+.B soak
+Generate a multi-day rotation exercise and verify seven-day continuity.
+.SH COMMON OPTIONS
+.TP
+.BI \-d, \-\-dir " directory"
+Archive directory. This option is required for every command.
+.TP
+.BI \-b, \-\-base " name"
+Base log name. The default is
+.BR audit.log .
+.TP
+.B \-\-json
+Emit machine-readable JSON where supported.
+.SH SEARCH OPTIONS
+.TP
+.BI \-k, \-\-key " name"
+Match
+.BR key= "name" .
+.TP
+.BI \-m, \-\-type " type"
+Match a record type such as
+.BR SYSCALL .
+.TP
+.BI \-u, \-\-uid " uid"
+Match the numeric
+.B uid
+field.
+.TP
+.BI \-c, \-\-comm " name"
+Match the quoted
+.B comm
+field.
+.TP
+.BI \-s, \-\-serial " number"
+Match an audit event serial.
+.TP
+.BI \-S, \-\-start " seconds"
+Include events at or after the Unix timestamp.
+.TP
+.BI \-E, \-\-end " seconds"
+Include events at or before the Unix timestamp.
+.TP
+.BI \-g, \-\-grep " text"
+Match arbitrary text in the complete event.
+.SH RETENTION
+Use
+.BI \-\-max-bytes " bytes"
+with
+.B append
+or
+.B compact
+to set the stored-size budget. When the budget is exceeded, the manager first
+compresses oldest plain segments. If the budget is still exceeded, it removes
+the oldest indexed segments. Results report
+.B degraded
+and the numbers of compressed and evicted segments. Size the budget for the
+required retention period; eviction intentionally cannot preserve evidence
+beyond the available capacity.
+.SH FILES
+.TP
+.I audit.log
+Active append-only segment.
+.TP
+.I audit.log.index
+Atomic manifest containing segment metadata and SHA-256 digests.
+.TP
+.I .audit.log.lock
+Advisory lock used by concurrent archive processes.
+.SH "SEE ALSO"
+.BR ausearch (8),
+.BR aureport (8),
+.BR auditd (8),
+.BR auditd.conf (5)
+.SH AUTHOR
+Audit Userspace contributors

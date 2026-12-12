@@ -65,6 +65,9 @@ test-driver
 tools/aulast/aulast
 tools/aulastlog/aulastlog
 tools/ausyscall/ausyscall
+tools/auditarchive/audit-archive
+tools/auditarchive/audit-archive-test
+tools/auditarchive/*.log
 tools/auvirt/auvirt
 *.dirstamp
 *.trs

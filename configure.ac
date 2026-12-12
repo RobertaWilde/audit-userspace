@@ -356,6 +356,23 @@ AC_LINK_IFELSE([AC_LANG_PROGRAM([[]], [[]])],[WFLAGS="${WFLAGS} -Wno-unused-but-
 CFLAGS="${TMPCFLAGS}"
 AC_SUBST(WFLAGS)
 
+# Optional gzip support for cold audit-archive segments. The core archive
+# store remains usable without zlib; compression and .gz search are omitted.
+AC_CHECK_HEADER([zlib.h], [have_zlib_header=yes], [have_zlib_header=no])
+AC_CHECK_LIB([z], [gzopen], [have_zlib_library=yes], [have_zlib_library=no])
+if test "x$have_zlib_header" = xyes && test "x$have_zlib_library" = xyes; then
+	AC_DEFINE([HAVE_ZLIB], [1], [Define if zlib and gzip archive support are available.])
+	ZLIB_CFLAGS=""
+	ZLIB_LIBS="-lz"
+	AM_CONDITIONAL([HAVE_ZLIB], [true])
+else
+	ZLIB_CFLAGS=""
+	ZLIB_LIBS=""
+	AM_CONDITIONAL([HAVE_ZLIB], [false])
+fi
+AC_SUBST([ZLIB_CFLAGS])
+AC_SUBST([ZLIB_LIBS])
+
 AC_ARG_WITH([asan],
         [AS_HELP_STRING([--with-asan],
                         [build unit tests with AddressSanitizer instrumentation])],
@@ -528,7 +545,8 @@ AC_CONFIG_FILES([Makefile common/Makefile autls/Makefile lib/Makefile lib/audit.
        bindings/swig/Makefile bindings/swig/src/Makefile
        bindings/swig/python3/Makefile tools/Makefile tools/aulast/Makefile
        tools/aulast/test/Makefile init.d/augenrules
-       tools/aulastlog/Makefile tools/ausyscall/Makefile m4/Makefile])
+       tools/aulastlog/Makefile tools/ausyscall/Makefile
+       tools/auditarchive/Makefile m4/Makefile])
 AC_CONFIG_COMMANDS([chmod-auparse-tests],
 	[chmod +x auparse/test/run_auparse_tests.sh \
 		auparse/test/run_auparselol_test.sh])

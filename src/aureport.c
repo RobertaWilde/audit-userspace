@@ -225,18 +225,21 @@ static int process_logs(void)
 
 	/* Locate the starting file that is in range */
 	files_to_process = audit_log_find_start(logs, log_cnt, start_time);
-	audit_log_free(logs, log_cnt);
 
 	/* Got it, now process logs from last to first */
-	if (files_to_process > 0)
-		snprintf(filename, len, "%s.%d", config.log_file,
-			 files_to_process);
-	else
-		snprintf(filename, len, "%s", config.log_file);
 	do {
 		int ret;
-		if ((ret = process_file(filename))) {
+		const char *current_name = logs[files_to_process].name;
+
+		if ((size_t)files_to_process >= log_cnt) {
+			audit_log_free(logs, log_cnt);
 			free(filename);
+			free_config(&config);
+			return 1;
+		}
+		if ((ret = process_file((char *)current_name))) {
+			free(filename);
+			audit_log_free(logs, log_cnt);
 			free_config(&config);
 			return ret;
 		}
@@ -246,14 +249,9 @@ static int process_logs(void)
 
 		/* Get next log file */
 		files_to_process--;
-		if (files_to_process > 0)
-			snprintf(filename, len, "%s.%d",
-				 config.log_file, files_to_process);
-		else
-			snprintf(filename, len, "%s",
-				 config.log_file);
 	} while (1);
 	free(filename);
+	audit_log_free(logs, log_cnt);
 	free_config(&config);
 	return 0;
 }
@@ -345,7 +343,7 @@ static int process_stdin(void)
 
 static int process_file(char *filename)
 {
-	log_fd = fopen(filename, "rm");
+	log_fd = audit_log_open_stream(filename);
 	if (log_fd == NULL) {
 		fprintf(stderr, "Error opening %s (%s)\n", filename, 
 			strerror(errno));

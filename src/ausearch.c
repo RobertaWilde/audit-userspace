@@ -238,6 +238,8 @@ static int process_logs(void)
 	char *filename;
 	int len;
 	int ret;
+	struct audit_log_info *logs = NULL;
+	size_t log_cnt = 0;
 
 	if (user_file && userfile_is_dir) {
 		char dirname[MAXPATHLEN+1];
@@ -326,14 +328,12 @@ static int process_logs(void)
 		num--;
 		files_to_process = num;
 	} else { /* No checkpointing - do it the usual way */
-		struct audit_log_info *logs = NULL;
-		size_t log_cnt = 0;
-
 		/* Count logs */
 		if (audit_log_list(config.log_file, &logs, &log_cnt)) {
 			fprintf(stderr, "No memory\n");
 			free(filename);
 			free_config(&config);
+			audit_log_free(logs, log_cnt);
 			return 1;
 		}
 
@@ -349,7 +349,39 @@ static int process_logs(void)
 		/* Locate the starting file that's in range */
 		files_to_process = audit_log_find_start(logs, log_cnt,
 							start_time);
+	}
+
+	if (logs != NULL) {
+		const char *current_name;
+
+		if ((size_t)files_to_process >= log_cnt) {
+			fprintf(stderr, "Audit log list index is invalid\n");
+			audit_log_free(logs, log_cnt);
+			free(filename);
+			free_config(&config);
+			return 1;
+		}
+		do {
+			current_name = logs[files_to_process].name;
+			if ((ret = process_file((char *)current_name))) {
+				audit_log_free(logs, log_cnt);
+				free(filename);
+				free_config(&config);
+				return ret;
+			}
+			if (just_one && found)
+				break;
+			if (files_to_process == 0)
+				break;
+			files_to_process--;
+		} while (1);
+		if (checkpt_filename)
+			ret = set_ChkPtFileDetails(
+				(char *)logs[files_to_process].name);
 		audit_log_free(logs, log_cnt);
+		free(filename);
+		free_config(&config);
+		return 0;
 	}
 
 	/* Got it, now process logs from last to first */
@@ -584,7 +616,7 @@ static int process_stdin(void)
 
 static int process_file(char *filename)
 {
-	log_fd = fopen(filename, "rm");
+	log_fd = audit_log_open_stream(filename);
 	if (log_fd == NULL) {
 		fprintf(stderr, "Error opening %s (%s)\n", filename, 
 			strerror(errno));

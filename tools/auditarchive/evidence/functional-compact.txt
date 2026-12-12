@@ -1,0 +1,1 @@
+compact ok before_bytes=57584 after_bytes=1858 compressed=1 degraded=yes
